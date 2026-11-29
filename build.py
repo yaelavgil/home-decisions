@@ -1477,6 +1477,13 @@ CATS=[{"key":"all","label":"הכול","icon":"✦","slug":"all"},
       # room (per-item `places` array) — Yael asked for location × item type with one item able to
       # suit more than one room, which is exactly what `places` + the 📍 place filter already do.
       {"key":"אביזרי רחצה","label":"אביזרי חדרי רחצה","icon":"🚽","slug":"bath-accessories","group":"אמבטיה","multi":True,"subs":["מברשת אסלה","פח קטן","מתלה למגבת פנים וידיים","מתלי מגבות גוף","מחזיק נייר לקיר","מעמד רצפתי משולב — נייר + מברשת, בלי קידוח","קולבי דלת — מגבות וחלוקים","מראות הגדלה","סלסלות ואחסון","מדפים ואביזרי כיור"]},
+      # 29.11.2026: step stools / footstools for the parents' bathroom. The whole category hangs on ONE
+      # number -- the stool has to disappear under the vanity cabinet, i.e. <=15 cm STORED. That is two
+      # different criteria, not one: `hStore` (folded thickness for a folding stool, plain height for a
+      # rigid one, goal <=15) and `hUse` (how high it actually lifts you, goal >=20). A rigid 15 cm stool
+      # barely exists in Israel -- the market is 20-40 cm -- so the category is mostly folding stools that
+      # go flat to 3-4 cm and open to 20-40.
+      {"key":"דרגשים לחדר רחצה","label":"דרגשים והדומים לחדר רחצה","icon":"🪜","slug":"bath-stools","group":"אמבטיה","multi":True,"subs":["מתקפל — נכנס שטוח מתחת לארון","קשיח ונמוך — בלי מנגנון","טלסקופי — לישיבה, לא לעמידה"]},
       {"key":"שערי כדורגל לגור","label":"שני שערי כדורגל לגור","icon":"⚽","slug":"football-goals","group":"חוץ ופרגולה","multi":True,"subs":["זוגות בתוך התקציב","מעל התקציב — מה ₪500 לא קונה","רשתות כלבו — מחיר טוב, מפרט ריק"]},
       {"key":"משחקי חצר","label":"משחקי חצר","icon":"⚽","slug":"yard-games","group":"חוץ ופרגולה","multi":True,"subs":["טרמפולינה ריבועית / מלבנית — חצר קדמית","מתקן נינג׳ה (2×2 מ׳ עד 3×2.5 מ׳)","מתקני כושר וספורט בודדים בסגנון נינג׳ה (לגילאים שונים)","שער כדורגל עמיד / פריק / מתקפל — לחצר הקדמית"]},
       {"key":"ערסלים לגינה","label":"פינת ישיבה לגינה — ערסלים ומיטות רביצה","icon":"🛋️","slug":"garden-hammocks","group":"חוץ ופרגולה","multi":True,"subs":["פינת קפה — שולחן + 2 כסאות","כיסא תלוי / ערסל כיסא","ערסל תלייה — יחיד","ערסל זוגי","ערסל לשלושה / ספת תלייה","מיטת רביצה — טיק / עץ","מיטת רביצה — במבוק","מיטת רביצה — אלומיניום וראטן","שמשייה — הצללה לפינת הישיבה"]},
@@ -6065,6 +6072,17 @@ for _o in json.load(open(os.path.join(REPO,"bath-accessories.json"),encoding="ut
     _x=_ba["items"].get(_o["id"],{})
     _o["cat"]="אביזרי רחצה"; _o["type"]="product"
     _o["criteria"]=_ba["criteria"]
+    for _k in ("specs","stores","pick","pickWhy","points"):
+        if _k in _x: _o[_k]=_x[_k]
+    DATA.append(_o)
+# 29.11.2026: step stools for the parents' bathroom, stored under the vanity (<=15 cm stored).
+# Two separate height criteria -- stored vs in use -- because a folding stool is 3-4 cm flat and
+# 20-40 cm open, and conflating them would score the whole category wrong.
+_bst=json.load(open(os.path.join(REPO,"enrich","bath-stools.json"),encoding="utf-8"))
+for _o in json.load(open(os.path.join(REPO,"bath-stools.json"),encoding="utf-8")):
+    _x=_bst["items"].get(_o["id"],{})
+    _o["cat"]="דרגשים לחדר רחצה"; _o["type"]="product"
+    _o["criteria"]=_bst["criteria"]
     for _k in ("specs","stores","pick","pickWhy","points"):
         if _k in _x: _o[_k]=_x[_k]
     DATA.append(_o)
