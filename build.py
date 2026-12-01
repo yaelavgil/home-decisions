@@ -1455,6 +1455,11 @@ CATS=[{"key":"all","label":"הכול","icon":"✦","slug":"all"},
       {"key":"קמין","label":"קמין","icon":"🔥","slug":"fireplace","group":"סלון ומשפחה"},
       {"key":"סל כביסה","label":"סל כביסה למסתור","icon":"🧺","slug":"laundry-hamper"},
       {"key":"מזנון לטלוויזיה","label":"מזנון לטלוויזיה — יעד 205 ס״מ","icon":"📺","slug":"tv-console","group":"סלון ומשפחה","subs":["עומד על רגליים", "תלוי על הקיר"]},
+      # 1.12.2026: שולחן הסלון — יעל שלחה 7 דגמים (RICO ״סיירה״ + 6 מחותם), והשאר נמצאו במחקר
+      # של חנויות בוטיק בסגנון כפרי/נורדי. הקריטריון שמכריע הוא אורך המשטח, והוא עדיין לא ניתן
+      # לקביעה: **מידת הספה לא נמדדה**, ולכן היעד 110 ס״מ הוא רצפה זמנית שנגזרת מעומק אזור
+      # הסלון (400 ס״מ, מודפס בתוכנית הקרקע) ולא מהספה עצמה.
+      {"key":"שולחן סלון","label":"שולחן סלון — עץ מלא, כפרי/נורדי","icon":"🪵","slug":"living-table","group":"סלון ומשפחה","multi":True,"subs":["שולחן אחד","סט שולחנות","בהזמנה אישית / נגרות"]},
       {"key":"אינטרקום וידאו","label":"אינטרקום וידאו לכניסות","icon":"📹","slug":"video-intercom","group":"בית חכם"},
       {"key":"מנעול חכם","label":"מנעול חכם לדלתות","icon":"🔐","slug":"smart-lock","group":"בית חכם"},
       {"key":"ספות לפינת משפחה","label":"ספות לפינת משפחה","icon":"🛋️","slug":"family-sofas"},
@@ -6083,6 +6088,22 @@ for _o in json.load(open(os.path.join(REPO,"bath-stools.json"),encoding="utf-8")
     _x=_bst["items"].get(_o["id"],{})
     _o["cat"]="דרגשים לחדר רחצה"; _o["type"]="product"
     _o["criteria"]=_bst["criteria"]
+    for _k in ("specs","stores","pick","pickWhy","points"):
+        if _k in _x: _o[_k]=_x[_k]
+    DATA.append(_o)
+# 1.12.2026: living-room (coffee) table. Yael sent 7 models -- RICO "Sierra" plus six from Hootam,
+# the same shop where the dining table, bar stools, sideboard and mirror were bought on 30.11 --
+# and then asked for more boutique shops in the same rustic/Nordic vein, which is where LT8-LT14
+# come from. Two findings drive the criteria: (1) every page claims "solid wood" but only some say
+# it in the body text with a species named, and RICO's own sideboards already proved the tag can
+# contradict the materials field; (2) three pages illustrate the product with AI images and one has
+# no product photo at all, so "what the photos actually are" had to become a scored criterion.
+# The decisive number -- top length vs. the sofa -- CANNOT be settled yet: the sofa is not measured.
+_lt=json.load(open(os.path.join(REPO,"enrich","living-table.json"),encoding="utf-8"))
+for _o in json.load(open(os.path.join(REPO,"living-table.json"),encoding="utf-8")):
+    _x=_lt["items"].get(_o["id"],{})
+    _o["cat"]="שולחן סלון"; _o["type"]="product"
+    _o["criteria"]=_lt["criteria"]
     for _k in ("specs","stores","pick","pickWhy","points"):
         if _k in _x: _o[_k]=_x[_k]
     DATA.append(_o)
