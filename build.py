@@ -1810,6 +1810,23 @@ header{padding:clamp(8px,1.6vw,12px) 4px 0}
 .subrow-e input{flex:1;padding:6px 10px;border:1.5px solid var(--line-2);border-radius:9px;font:inherit}
 .subrow-e small{color:var(--muted);min-width:60px}
 .subrow-e button{background:none;border:0;cursor:pointer;font-size:16px}
+.lbdlg .db{max-height:74vh;padding:0}
+.lbBar{position:sticky;top:0;z-index:3;background:var(--paper);border-bottom:1.5px solid var(--line-2);padding:10px 14px 8px}
+.lbL{font-size:12px;font-weight:800;color:var(--muted);margin:2px 0 4px}
+.lbPlaces{max-height:132px;overflow:auto;margin:0 0 6px}
+.lbNew{display:inline-flex;gap:4px;align-items:center}.lbNew input{padding:4px 9px;border:1.5px dashed var(--line-2);border-radius:999px;font:inherit;font-size:12.5px;width:120px}
+.lbAct{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0}
+.lbAct .tbtn{padding:7px 12px;font-size:13px}.lbAct .tbtn[disabled]{opacity:.45;cursor:default}
+.lbQ{flex:1;min-width:160px;padding:7px 10px;border:1.5px solid var(--line-2);border-radius:9px;font:inherit;font-size:13px}
+.lbChk{font-size:12.5px;font-weight:600;display:flex;gap:5px;align-items:center}.lbCnt{font-size:12.5px;color:var(--brass-d)}
+.lbGrp{padding:0 14px 6px}.lbGh{display:flex;gap:7px;align-items:center;font-weight:800;font-size:13.5px;padding:10px 0 4px;position:sticky;top:0}
+.lbGh small{color:var(--muted);font-weight:600}
+.lbRow{display:flex;gap:9px;align-items:center;padding:5px 6px;border-radius:9px;cursor:pointer;border:1.5px solid transparent}
+.lbRow:hover{background:var(--brass-soft)}.lbRow.on{background:var(--brass-soft);border-color:var(--brass)}
+.lbRow img,.lbNoImg{width:44px;height:44px;border-radius:7px;object-fit:cover;flex:none;background:var(--line-2)}
+.lbN{flex:1;min-width:0;font-size:13px;font-weight:600;line-height:1.3}.lbN em{font-style:normal;color:var(--muted);font-weight:500;font-size:11.5px}
+.lbN small{display:block;color:var(--muted);font-weight:500;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mgr.warnb{border-color:#b57468;color:#8d4a3e}
 .placeGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 10px;margin:6px 0}
 .placeGrid label{display:flex;gap:6px;align-items:center;font-weight:600;font-size:13.5px}
 .loc .addloc{background:none;border:0;color:var(--brass-d);font:inherit;font-size:12.5px;font-weight:650;cursor:pointer;padding:0}
@@ -2863,6 +2880,11 @@ body:has(.cmpBar:not([hidden])) .qfabs{inset-block-end:calc(14px + env(safe-area
   <div class="df"><button class="tbtn primary" onclick="savePlaceDlg()">שמירה</button><button class="tbtn" onclick="document.getElementById('placeDlg').close()">ביטול</button></div>
 </dialog>
 
+<dialog id="lbDlg" class="catdlg featwide lbdlg"><div class="dh">📍 שיוך מרוכז — פריטים ללא מיקום</div>
+  <div class="db" id="lbBody"></div>
+  <div class="df"><button class="tbtn" onclick="openPlacesMgr()">✎ ניהול רשימת המקומות</button><button class="tbtn primary" onclick="closeLb()">סיום</button></div>
+</dialog>
+
 <dialog id="closeDlg" class="catdlg"><div class="dh">✅ סיימת עם הקטגוריה?</div>
   <div class="db" id="closeBody"></div>
   <div class="df" id="closeBtns"></div>
@@ -3885,10 +3907,10 @@ function savePartsDlg(){
 const DEFAULT_PLACES=[
  {n:'גינה קדמית'},{n:'סלון'},{n:'מטבח'},{n:'פינת אוכל'},{n:'פינת משפחה'},{n:'כניסה',alias:['כניסה']},{n:'מדרגות'},{n:'מסדרון'},
  {n:'חדר אורחים',alias:['אורחים']},{n:'ממ״ד',alias:['ממ"ד','ממ״ד']},{n:'חדר שינה הורים',alias:['שינה הורים','חדרי שינה (הורים']},{n:'חדר ארונות הורים',alias:['ארונות הורים']},
- {n:'חדר רחצה הורים',alias:['רחצה הורים']},{n:'חדר ילדים — לילי',alias:['לילי']},{n:'חדר ילדים — דני',alias:['דני']},{n:'חדר רחצה ילדים',alias:['רחצה ילדים']},
+ {n:'חדר רחצה הורים',alias:['רחצה הורים']},{n:'חדר ילדים — לילי',alias:['לילי']},{n:'חדר ילדים — דני',alias:['דני']},{n:'חדר ילדים — גור'},{n:'חדר רחצה ילדים',alias:['רחצה ילדים']},
  {n:'מקלחת אורחים'},{n:'חדר עבודה'},{n:'פרגולה'},{n:'גינה / חצר',alias:['חצר','גינה']},{n:'חזית וחניה',alias:['חניה']},{n:'מרפסת'}];
 const ALWAYS_PLACES=['מרפסת עליונה','מרפסת תחתונה'];
-function placesList(){ const p=shared&&shared.places; const base=(p&&Object.keys(p).length)?Object.values(p):DEFAULT_PLACES; const have=new Set(base.map(x=>x.n)); return base.concat(ALWAYS_PLACES.filter(n=>!have.has(n)).map(n=>({n}))); }
+function placesList(){ const p=shared&&shared.places; if(p&&Object.keys(p).length) return Object.values(p); const have=new Set(DEFAULT_PLACES.map(x=>x.n)); return DEFAULT_PLACES.concat(ALWAYS_PLACES.filter(n=>!have.has(n)).map(n=>({n}))); } /* 2.12: the custom list is final -- the two balconies used to be re-added on every load, so they could never be removed */
 function detectPlaces(loc){ if(!loc) return []; const out=[]; placesList().forEach(pl=>{ const keys=[pl.n,...(pl.alias||[])]; if(keys.some(k=>loc.includes(k))) out.push(pl.n); }); return out.filter(n=>!out.some(m=>m!==n&&m.includes(n))); }
 function itemPlaces(it){ const p=it.places&&Object.values(it.places); if(p&&p.length) return p.filter(x=>x!=='__none'); return detectPlaces(it.loc); }
 function locText(it){ const pl=itemPlaces(it); const has=it.places&&it.places.length; if(has&&!pl.length) return it.loc||''; if(has&&it.loc&&pl.every(x=>it.loc.includes(x))) return it.loc; return has?pl.join(' · ')+(it.loc?' — '+it.loc:''):(it.loc||''); }
@@ -3932,13 +3954,62 @@ function renderPlaceRow(){
   its.forEach(i=>{ const p=itemPlaces(i); if(!p.length) none++; p.forEach(n=>cnt.set(n,(cnt.get(n)||0)+1)); });
   const names=placesList().map(p=>p.n).filter(n=>cnt.has(n)||placef.has(n));
   const chip=(k,lab,n)=>`<button type="button" class="${placef.has(k)?'on':''}" data-k="${esc(k)}" onclick="togglePlaceF(this.dataset.k)">${esc(lab)}<small>${n}</small></button>`;
-  el.innerHTML=`<button type="button" class="mgr${qpMode?' on':''}" onclick="setQpMode(${!qpMode})" title="סימון מקומות ישירות על כל כרטיס — לחיצה אחת, בלי חלון">${qpMode?'✓ ':''}⚡ שיוך מהיר למקומות</button>`
+  el.innerHTML=`<button type="button" class="mgr${none?' warnb':''}" onclick="openLocBulk()" title="רשימה אחת של כל הפריטים ללא מיקום — מסמנים כמה, בוחרים מקום, שיוך">📍 שיוך מרוכז${none?' · '+none+' ללא מיקום':''}</button><button type="button" class="mgr" onclick="openPlacesMgr()" title="להוסיף, לשנות שם או להסיר מקומות מהרשימה">✎ ניהול מקומות</button>`
+    +`<button type="button" class="mgr${qpMode?' on':''}" onclick="setQpMode(${!qpMode})" title="סימון מקומות ישירות על כל כרטיס — לחיצה אחת, בלי חלון">${qpMode?'✓ ':''}⚡ שיוך מהיר למקומות</button>`
     +`<button type="button" class="${placef.size?'':'on'}" onclick="placef.clear();slotf.clear();renderPlaceRow();RE()">📍 כל המקומות<small>${its.length}</small></button>`
     +names.map(n=>chip(n,n,cnt.get(n)||0)).join('')
     +(none||placef.has('__none')?chip('__none','ללא מיקום',none).replace('<button type="button" class="','<button type="button" class="warn '):'');
-  el.style.display=(its.length&&(names.length>=2||placef.size||qpMode))?'flex':'none';
+  el.style.display=(its.length&&(names.length>=2||placef.size||qpMode||none))?'flex':'none';
 }
 function togglePlaceF(k){ placef.has(k)?placef.delete(k):placef.add(k); renderPlaceRow(); RE(); }
+
+/* ---------- 📍 שיוך מרוכז: כל הפריטים ללא מיקום ברשימה אחת (2.12.2026, בקשת יעל) ----------
+   בוחרים מקום אחד או יותר למעלה, מסמנים פריטים (גם טווח עם Shift, או כל קבוצה), לוחצים שייכי.
+   אפשר גם להוסיף מקום חדש בלי לצאת. הצעות אוטומטיות לפי טקסט המיקום (למשל "חדרי ילדים"). */
+let _lb={sel:new Set(),brush:new Set(),all:false,q:'',last:null};
+const LB_SUGGEST=[[/חדרי? ילדים/,['חדר ילדים — לילי','חדר ילדים — דני','חדר ילדים — גור']]];
+function lbSuggest(it){ const t=it.loc||''; for(const [re,pl] of LB_SUGGEST){ if(re.test(t)){ const have=new Set(placesList().map(p=>p.n)); return pl.filter(n=>have.has(n)); } } return []; }
+function lbItems(){ const q=_lb.q.trim().toLowerCase(); return ITEMS.filter(i=>!i.hidden&&!i.deleted&&i.decision!=='rejected'&&!itemPlaces(i).length&&(_lb.all||inCats(i))&&(!q||((i.name||'')+' '+(i.loc||'')+' '+(i.sub||'')).toLowerCase().includes(q))); }
+function openLocBulk(){ _lb={sel:new Set(),brush:new Set(),all:false,q:'',last:null}; renderLb(); const d=document.getElementById('lbDlg'); if(!d.open) d.showModal(); }
+function renderLb(){
+  const body=document.getElementById('lbBody'), keepY=body.scrollTop, its=lbItems(), ids=new Set(its.map(i=>i.id)); _lb.sel.forEach(id=>{ if(!ids.has(id)) _lb.sel.delete(id); });
+  const sugg=its.filter(i=>lbSuggest(i).length);
+  const byCat=new Map(); its.forEach(i=>{ if(!byCat.has(i.cat)) byCat.set(i.cat,[]); byCat.get(i.cat).push(i); });
+  const brushNames=[...placesList().map(p=>p.n).filter(n=>_lb.brush.has(n))];
+  let idx=0;
+  body.innerHTML=`<div class="lbBar">
+    <div class="lbL">1. בחרי מקום (אפשר כמה):</div>
+    <div class="qpBar lbPlaces">${placesList().map(p=>`<button type="button" class="qp${_lb.brush.has(p.n)?' on':''}" data-n="${esc(p.n)}" onclick="lbBrush(this.dataset.n)">${_lb.brush.has(p.n)?'✓ ':''}${esc(p.n)}</button>`).join('')}
+      <span class="lbNew"><input id="lbNew" placeholder="＋ מקום חדש" onkeydown="if(event.key==='Enter'){event.preventDefault();lbAddPlace();}"><button type="button" class="qp more" onclick="lbAddPlace()">הוסיפי</button></span></div>
+    <div class="lbL">2. סמני פריטים למטה, ו־3. לחצי שייכי:</div>
+    <div class="lbAct"><button type="button" class="tbtn primary" ${(_lb.sel.size&&_lb.brush.size)?'':'disabled'} onclick="lbApply()">שייכי ${_lb.sel.size} פריטים ל־${esc(brushNames.join(' + ')||'…')}</button>
+      <button type="button" class="tbtn" onclick="lbSelAll(true)">סמני הכול (${its.length})</button><button type="button" class="tbtn" onclick="lbSelAll(false)">נקי סימון</button>
+      ${sugg.length?`<button type="button" class="tbtn on" onclick="lbApplySugg()" title="לפי הטקסט שכתוב במיקום של כל פריט">✨ אשרי ${sugg.length} הצעות</button>`:''}</div>
+    <div class="lbAct"><input id="lbQ" class="lbQ" placeholder="🔎 חיפוש בשם / בטקסט המיקום" value="${esc(_lb.q)}" oninput="_lb.q=this.value;clearTimeout(lbQT);lbQT=setTimeout(renderLb,250)">
+      ${selCats.size?`<label class="lbChk"><input type="checkbox" ${_lb.all?'checked':''} onchange="_lb.all=this.checked;renderLb()"> גם קטגוריות אחרות</label>`:''}
+      <b class="lbCnt">${its.length} ללא מיקום</b></div></div>`
+  +(its.length?[...byCat.entries()].map(([cat,arr])=>{ const c=CATS.find(x=>x.key===cat)||{label:cat}; const allOn=arr.every(i=>_lb.sel.has(i.id));
+    return `<div class="lbGrp"><label class="lbGh"><input type="checkbox" ${allOn?'checked':''} data-cat="${esc(cat)}" onchange="lbSelCat(this.dataset.cat,this.checked)"> ${esc((c.icon||'')+' '+c.label)} <small>${arr.length}</small></label>`
+      +arr.map(i=>{ const sg=lbSuggest(i); return `<label class="lbRow${_lb.sel.has(i.id)?' on':''}"><input type="checkbox" data-id="${esc(i.id)}" data-i="${idx++}" ${_lb.sel.has(i.id)?'checked':''} onclick="lbTog(event,this)">${i.img?`<img loading="lazy" src="${esc(i.img)}" alt="">`:'<span class="lbNoImg"></span>'}<span class="lbN">${esc(i.name||'')}${i.sub?` <em>${esc(i.sub)}</em>`:''}${i.loc?`<small>${esc(i.loc)}</small>`:''}</span>${sg.length?`<button type="button" class="qp" title="${esc(sg.join(' · '))}" data-id="${esc(i.id)}" onclick="event.preventDefault();lbOne(this.dataset.id)">✨ ${esc(sg.length>1?sg.length+' חדרי ילדים':sg[0])}</button>`:''}</label>`; }).join('')+`</div>`; }).join('')
+    :'<p class="docnote" style="padding:18px;text-align:center">🎉 כל הפריטים כאן כבר משויכים למקום.</p>');
+  body.scrollTop=keepY;
+}
+let lbQT=null;
+function lbBrush(n){ _lb.brush.has(n)?_lb.brush.delete(n):_lb.brush.add(n); renderLb(); }
+function lbAddPlace(){ const inp=document.getElementById('lbNew'); const n=(inp.value||'').trim(); if(!n) return;
+  if(!placesList().some(p=>p.n===n)) savePlacesList([...placesList(),{n}]); _lb.brush.add(n); renderLb(); say('📍 נוסף: '+n,1400); }
+function lbTog(ev,cb){ const id=cb.dataset.id, i=+cb.dataset.i;
+  if(ev.shiftKey&&_lb.last!=null){ const a=Math.min(_lb.last,i), b=Math.max(_lb.last,i), on=cb.checked; document.querySelectorAll('#lbBody .lbRow input[data-i]').forEach(x=>{ const k=+x.dataset.i; if(k>=a&&k<=b) on?_lb.sel.add(x.dataset.id):_lb.sel.delete(x.dataset.id); }); }
+  else cb.checked?_lb.sel.add(id):_lb.sel.delete(id);
+  _lb.last=i; renderLb(); }
+function lbSelAll(on){ on?lbItems().forEach(i=>_lb.sel.add(i.id)):_lb.sel.clear(); renderLb(); }
+function lbSelCat(cat,on){ lbItems().filter(i=>i.cat===cat).forEach(i=>on?_lb.sel.add(i.id):_lb.sel.delete(i.id)); renderLb(); }
+function lbSet(it,pl){ it.places=pl; patchItem(it.id,{places:pl}); const c=els.get(it.id); if(c) paintLoc(c,it); }
+function lbApply(){ if(!_lb.sel.size||!_lb.brush.size) return; const pl=placesList().map(p=>p.n).filter(n=>_lb.brush.has(n)); const n=_lb.sel.size;
+  [..._lb.sel].forEach(id=>{ const it=byId[id]; if(it) lbSet(it,pl); }); _lb.sel.clear(); _lb.brush.clear(); _qpC=null; renderLb(); renderPlaceRow(); say('✓ שויכו '+n+' פריטים ל־'+pl.join(' + '),2200); }
+function lbOne(id){ const it=byId[id]; if(!it) return; const sg=lbSuggest(it); if(!sg.length) return; lbSet(it,sg); _qpC=null; renderLb(); renderPlaceRow(); say('✓ '+sg.join(' + '),1400); }
+function lbApplySugg(){ let n=0; lbItems().forEach(it=>{ const sg=lbSuggest(it); if(sg.length){ lbSet(it,sg); n++; } }); _qpC=null; renderLb(); renderPlaceRow(); say('✓ שויכו '+n+' פריטים לפי ההצעות',2200); }
+function closeLb(){ document.getElementById('lbDlg').close(); renderPlaceRow(); renderCatStrip&&renderCatStrip(); RE(); }
 
 
 /* ---------- מצב ניקוי: לסמן כמה פריטים ולמחוק את כולם בבת אחת ----------
@@ -4116,7 +4187,9 @@ saveSubMgr=function(){
   keep.forEach(r=>{ if(r.orig&&r.orig!==r.name) ITEMS.filter(i=>(i.places||[]).includes(r.orig)).forEach(i=>{ i.places=Object.values(i.places).map(x=>x===r.orig?r.name:x); patchItem(i.id,{places:i.places}); }); });
   const keptOrig=new Set(keep.map(r=>r.orig).filter(Boolean));
   rows.forEach(r=>{ if(r.orig&&!keptOrig.has(r.orig)) ITEMS.filter(i=>(i.places||[]).includes(r.orig)).forEach(i=>{ i.places=Object.values(i.places).filter(x=>x!==r.orig); patchItem(i.id,{places:i.places.length?i.places:null}); }); });
-  savePlacesList(keep.map(r=>{ const o=old.find(p=>p.n===(r.orig||r.name)); return {n:r.name,alias:(o&&o.alias)||undefined}; }));
+  const _seen=new Set(), _outList=[]; keep.forEach(r=>{ if(_seen.has(r.name)) return; _seen.add(r.name); const o=old.find(p=>p.n===(r.orig||r.name)); _outList.push({n:r.name,alias:(o&&o.alias)||undefined}); });
+  ITEMS.forEach(i=>{ if(i.places&&Object.values(i.places).length){ const u=[...new Set(Object.values(i.places))]; if(u.length!==Object.values(i.places).length){ i.places=u; patchItem(i.id,{places:u}); } } });
+  savePlacesList(_outList);
   _subKey=null; document.getElementById('subDlg').close(); ITEMS.forEach(i=>paintLoc(els.get(i.id),i)); renderSubRow(); RE();
 };
 
