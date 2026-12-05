@@ -1472,6 +1472,7 @@ CATS=[{"key":"all","label":"הכול","icon":"✦","slug":"all"},
       {"key":"בסיס על גלגלים","label":"בסיס על גלגלים","icon":"🛞","slug":"appliance-bases","group":"מטבח","multi":True,"subs":["מקרר גדול","מקרר קטן","מכונת כביסה","מייבש"]},
       {"key":"ריהוט מרפסת עליונה","label":"ריהוט למרפסת העליונה","icon":"☕","slug":"upper-balcony","group":"חוץ ופרגולה","multi":True,"subs":["פינת ישיבה (כורסאות + שולחן)","שזלונג / מרבץ / פוף רביצה (להתכרבל)","שולחן עבודה / ברים לליד הלפטופ","ספה / ספסל חוץ","שולחן צד / שרפרף / מאפרה"]},
       {"key":"שולחן אוכל לפרגולה","label":"שולחן אוכל לפרגולה","icon":"🍽️","slug":"pergola-dining","group":"חוץ ופרגולה","multi":True,"subs":["נפתח — עץ","נפתח — אלומיניום","קבוע / מתקפל"]},
+      {"key":"כסאות לשולחן הפרגולה","label":"כסאות לשולחן האוכל הישן שהוצא לפרגולה","icon":"🪑","slug":"pergola-chairs","group":"חוץ ופרגולה","multi":True,"subs":["זולים — עד ~₪250 לכסא","יקרים יותר — אלומיניום + טיק (₪350+)"]},
       {"key":"מגבים לרצפה","label":"מגבים לרצפה","icon":"🧽","slug":"mops","group":"אחר"},
       {"key":"שמש-ארץ-ירח","label":"דגם שמש־ארץ־ירח (אורריום / טלוריום)","icon":"🌍","slug":"orrery","group":"אחר","multi":True,"subs":["לבית — איכותי","מתנה לחנוכה — צעצועי"]},
       {"key":"מתנות לחנוכה","label":"מתנות לחנוכה — לכל ילד","icon":"🕎","slug":"hanukkah","group":"אחר","multi":True,"subs":["גור","לילי","דני","לכולם","אחיין"]},
@@ -6056,6 +6057,14 @@ for _f in ("pergola-dining2a.json","pergola-dining2b.json","pergola-dining2c.jso
     if os.path.exists(os.path.join(REPO,_f)):
         for _o in json.load(open(os.path.join(REPO,_f),encoding="utf-8")):
             DATA.append(_o)
+# 5.12.2026: chairs for the old dining table moved to the open pergola (outdoor-rated matters); enrich merged here
+_pce=json.load(open(os.path.join(REPO,"enrich","pergola-chairs.json"),encoding="utf-8"))
+for _o in json.load(open(os.path.join(REPO,"pergola-chairs.json"),encoding="utf-8")):
+    _x=_pce["items"].get(_o["id"],{})
+    _o["criteria"]=_pce["criteria"]
+    for _k in ("specs","stores","pick","pickWhy","points"):
+        if _k in _x: _o[_k]=_x[_k]
+    DATA.append(_o)
 for _o in json.load(open(os.path.join(REPO,"vanity.json"),encoding="utf-8")):
     DATA.append(_o)
 # 15.11.2026: mattresses for Lily (5 y/o, bed 90x190) from Pandazzz / Organic Bed / Aminach; enrich merged here (this file loads after the generic enrich pass)
