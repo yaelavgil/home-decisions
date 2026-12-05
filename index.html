@@ -3225,7 +3225,7 @@ function cardEl(it){
   const media=it.type==='color'
     ?`<div class="thumb swatch" style="background:${it.hex}" onclick="openLB('${it.id}')">${badge}</div>`
     :it.img
-      ?`<div class="thumb" onclick="openLB('${it.id}')">${badge}<img src="${it.img}" alt="${it.name}">${it.imgs&&it.imgs.length>1?`<span class="badge-n">📷 ${it.imgs.length}</span>`:''}</div>`
+      ?`<div class="thumb" onclick="openLB('${it.id}')">${badge}<img src="${it.img}" alt="${it.name}" loading="lazy" decoding="async">${it.imgs&&it.imgs.length>1?`<span class="badge-n">📷 ${it.imgs.length}</span>`:''}</div>`
       :`<div class="thumb ph" onclick="openLB('${it.id}')">${badge}<span class="phico">${(CATS.find(x=>x.key===it.cat)||{}).icon||'📦'}</span></div>`;
   const _tt=String(it.name||'').replace(/"/g,'&quot;').replace(/<[^>]*>/g,'');
   const nameEl=it.link?`<a class="name" href="${it.link}" target="_blank" rel="noopener" title="${_tt}">${it.name}</a>`:`<span class="name" title="${_tt}">${it.name}</span>`;
