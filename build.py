@@ -1455,6 +1455,8 @@ CATS=[{"key":"all","label":"הכול","icon":"✦","slug":"all"},
       {"key":"קמין","label":"קמין","icon":"🔥","slug":"fireplace","group":"סלון ומשפחה"},
       {"key":"סל כביסה","label":"סל כביסה למסתור","icon":"🧺","slug":"laundry-hamper"},
       {"key":"מזנון לטלוויזיה","label":"מזנון לטלוויזיה — יעד 205 ס״מ","icon":"📺","slug":"tv-console","group":"סלון ומשפחה","subs":["עומד על רגליים", "תלוי על הקיר"]},
+      # 6.12.2026: מזנון לפטיפון ולתקליטים בפינת המוזיקה בקומה 2 — עץ, 120–160 ס״מ (הטלוויזיה 108 ס״מ תלויה מעליו). נפרד מהמזנון בסלון (200 — חותם ״שקד״ הוזמן).
+      {"key":"מזנון פטיפון קומה 2","label":"מזנון פטיפון ותקליטים · קומה 2 — עץ, 120–160 ס״מ","icon":"🎵","slug":"turntable-console-2f","group":"סלון ומשפחה","multi":True,"subs":["בנויים לפטיפון ולתקליטים (תאי תקליטים)","מזנון נמוך פתוח / חצי פתוח — תקליטים שוכבים או בערימות"]},
       # 1.12.2026: שולחן הסלון — יעל שלחה 7 דגמים (RICO ״סיירה״ + 6 מחותם), והשאר נמצאו במחקר
       # של חנויות בוטיק בסגנון כפרי/נורדי. הקריטריון שמכריע הוא אורך המשטח, והוא עדיין לא ניתן
       # לקביעה: **מידת הספה לא נמדדה**, ולכן היעד 110 ס״מ הוא רצפה זמנית שנגזרת מעומק אזור
@@ -6231,6 +6233,32 @@ for _f in ("tvconsole2.json","tvconsole3.json"):
 _TV_TOO_NARROW={"TC7","TC8","TC9","TC10","TC13"}
 for _d in DATA:
     if _d["id"] in _TV_TOO_NARROW: _d["hidden"]=True
+# 6.12.2026: new category "turntable console, floor 2" (120-160 cm). TC7/TC8/TC10 (hidden in tv-console as too narrow
+# for the 205 target) MOVE here with their ids unchanged; TC9 (100 cm) / TC13 (178.8) stay hidden in tv-console.
+_tt=json.load(open(os.path.join(REPO,"enrich","turntable-console-2f.json"),encoding="utf-8"))
+_TT_MOVED={"TC7":"בנויים לפטיפון ולתקליטים (תאי תקליטים)","TC8":"בנויים לפטיפון ולתקליטים (תאי תקליטים)","TC10":"בנויים לפטיפון ולתקליטים (תאי תקליטים)"}
+_TT_LOC="קומה 2 (עליונה) · פינת המוזיקה · טלוויזיה 108 ס״מ רוחב תלויה מעל · רוחב הקיר, נקודות חשמל וגובה תחתית הטלוויזיה לא נמדדו"
+for _d in DATA:
+    if _d["id"] in _TT_MOVED:
+        _d["cat"]="מזנון פטיפון קומה 2"; _d["sub"]=_TT_MOVED[_d["id"]]; _d["loc"]=_TT_LOC
+        _d.pop("hidden",None)
+        _d["desc"]="↪ הועבר ב־6.12.2026 מהקטגוריה ״מזנון לטלוויזיה״ (שם היה מוסתר כצר מדי ל־205) — מתאים לפינת הפטיפון בקומה 2\n"+_d["desc"].replace("מיועד ל: סלון","מיועד ל: סלון / פינת מוזיקה")
+    elif _d["id"] in _tt["items"]:
+        _x=_tt["items"][_d["id"]]
+        _d["criteria"]=_tt["criteria"]
+        for _k in ("specs","stores","pick","pickWhy","points"):
+            if _k in _x: _d[_k]=_x[_k]
+for _d in DATA:
+    if _d["id"] in _TT_MOVED:
+        _x=_tt["items"][_d["id"]]; _d["criteria"]=_tt["criteria"]
+        for _k in ("specs","stores","pick","pickWhy","points"):
+            if _k in _x: _d[_k]=_x[_k]
+for _o in json.load(open(os.path.join(REPO,"turntable-console-2f.json"),encoding="utf-8")):
+    _x=_tt["items"].get(_o["id"],{})
+    _o["criteria"]=_tt["criteria"]
+    for _k in ("specs","stores","pick","pickWhy","points"):
+        if _k in _x: _o[_k]=_x[_k]
+    DATA.append(_o)
 for _o in json.load(open(os.path.join(REPO,"bathroom-heater2.json"),encoding="utf-8")):
     DATA.append(_o)
 for _o in json.load(open(os.path.join(REPO,"balcony-heater.json"),encoding="utf-8")):
