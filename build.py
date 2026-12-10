@@ -1481,6 +1481,7 @@ CATS=[{"key":"all","label":"הכול","icon":"✦","slug":"all"},
       {"key":"פתרונות אחסון","label":"פתרונות אחסון","icon":"🧺","slug":"storage","group":"אחר"},
       {"key":"כיסויי מיטה / כירבוליות","label":"כיסויי מיטה / כירבוליות","icon":"🛏️","slug":"bedspreads","group":"חדרי שינה וילדים"},
       {"key":"סל כדורסל לחצר","label":"סל כדורסל עומד לחצר","icon":"🏀","slug":"yard-hoop","group":"חוץ ופרגולה","multi":True,"subs":["48 אינץ׳ — הטווח הנכון לחצר","54 אינץ׳ ומעלה — מגרש אמיתי","קטן וזול — לילדים בלבד"]},
+      {"key":"בריכה לחצר","label":"בריכה עילית לחצר האחורית","icon":"🏊","slug":"backyard-pool","group":"חוץ ופרגולה","multi":True,"subs":["🏊 הבריכה — מה באמת נכנס לרצועה המזרחית","🔧 מה שלא בקרטון — וחייב להיקנות","🔴 המצע, המדידה והבטיחות — מה שגדול מהבריכה"]},
       # 25.11.2026: bathroom accessories for all three bathrooms. Split by item type (subs) and by
       # room (per-item `places` array) — Yael asked for location × item type with one item able to
       # suit more than one room, which is exactly what `places` + the 📍 place filter already do.
@@ -6150,6 +6151,25 @@ _yh=json.load(open(os.path.join(REPO,"enrich","yard-hoop.json"),encoding="utf-8"
 for _o in json.load(open(os.path.join(REPO,"yard-hoop.json"),encoding="utf-8")):
     _x=_yh["items"].get(_o["id"],{})
     _o["criteria"]=_yh["criteria"]
+    for _k in ("specs","stores","pick","pickWhy","points"):
+        if _k in _x: _o[_k]=_x[_k]
+    DATA.append(_o)
+# 10.12.2026: above-ground pool for the east synthetic-grass strip. Yael asked for a pools category
+# on 28.11 and again on 6.12 ("צור קטגוריה לבריכות") without naming a board, so it lands here beside
+# the other yard purchases. Three subs, because the pool itself is the SMALL part of this decision:
+#   1) the pools that fit, 2) what no package includes, 3) the groundwork — which costs more than
+#   the pool and is still only an estimate.
+# 🔴 Three corrections to the 24.11 research, all found on the live product pages while building:
+#   - 56946 ALREADY ships a sand pump (3,596 l/h). The research's one recommended upgrade
+#     (+₪900-1,400) is included, which is what makes it beat the ₪336-cheaper 56448.
+#   - 56670 is RECTANGULAR, not oval, and holds 11,532 l, not 13,300.
+#   - Assembled footprints differ from pool size: 56946 is 488×347 (supports add 42 cm), 56670 is
+#     527×284. The research computed every clearance off the pool size, so those numbers are wrong,
+#     and 527 against an UNMEASURED 540 leaves 13 cm. GR2 (measure with a tape) blocks ordering.
+_bp=json.load(open(os.path.join(REPO,"enrich","backyard-pool.json"),encoding="utf-8"))
+for _o in json.load(open(os.path.join(REPO,"backyard-pool.json"),encoding="utf-8")):
+    _x=_bp["items"].get(_o["id"],{})
+    _o["criteria"]=_bp["criteria"]
     for _k in ("specs","stores","pick","pickWhy","points"):
         if _k in _x: _o[_k]=_x[_k]
     DATA.append(_o)
