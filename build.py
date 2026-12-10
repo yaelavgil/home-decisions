@@ -1231,7 +1231,7 @@ TEAKB=[
   ["טיק מלא", "מתקפל", "הכי זול (קטן)", "40×35"],
   "✔ יש: טיק מלא בגימור טבעי, מתקפל ונשען על הקיר, מחיר נמוך · אחריות 12 חודשים\n✘ אין: מוצג לבית/מרפסת ולא לחדר רחצה · אספקה עד 45 ימי עסקים · ייצור סין · ישיבה לאחד ללא מדף · עומס/משקל/שמן לא צוינו\n📐 40×35×45 ס״מ · 💰 ₪525",
   "קטן ומעוצב — חדר רחצה הורים (באלי)","חדר רחצה הורים (ליד האמבטיה)"),
- ("TB6","RICO Home · סטול טיק בראשית · גזע מפוסל",648,
+ ("TB6","RICO Home · סטול טיק בראשית · גזע מפוסל",576,
   "https://rico-brand.com/products/%D7%A1%D7%98%D7%95%D7%9C-%D7%A2%D7%A5-%D7%98%D7%99%D7%A7-%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA-%D7%9E%D7%9B%D7%99%D7%A8%D7%94-%D7%9E%D7%95%D7%A7%D7%93%D7%9E%D7%AA",
   ["img/tb-bereshit1.jpg", "img/tb-bereshit2.jpg"],
   ["באלי", "פיסולי", "שרפרף", "30×40"],
@@ -6949,6 +6949,10 @@ def _apply_checks(_data):
             if _r["status"]=="ok" and _lp is not None and (_r.get("cur") or "ILS").upper() in ("ILS","NIS") and _r.get("conf")!="low" and _dl is not None and abs(_dl)<=0.35:
                 if _r["k"].startswith("store:"):
                     _i=int(_r["k"].split(":")[1])
+                    # match by URL, not position: adding a cheaper store at index 0 must not inherit another store's checked price
+                    _byurl=[_j for _j,_x in enumerate(_stores) if _x.get("l")==_r.get("url")]
+                    if _byurl: _i=_byurl[0]
+                    elif _i<len(_stores) and _stores[_i].get("l") and _r.get("url") and _stores[_i].get("l")!=_r.get("url"): continue
                     if _i<len(_stores) and _stores[_i].get("p")!=round(_lp):
                         _stores[_i]["p0"]=round(_stores[_i].get("p") or 0) if _stores[_i].get("p") is not None else None; _stores[_i]["p"]=round(_lp); _sp[_stores[_i].get("l")]=round(_lp)
                 elif _r["k"]=="link" and not _stores and not _d.get("parts") and _d.get("price")!=round(_lp):
