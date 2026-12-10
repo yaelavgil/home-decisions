@@ -1534,6 +1534,8 @@ CATS=[{"key":"all","label":"הכול","icon":"✦","slug":"all"},
       # 11.12.2026: small round side stool next to the parents' tub (candle, bath salts, a book) -- inspired by Yael's photo.
       # Separate from teak-bench (sitting/towels). Data: bath-side-stool.json + enrich/bath-side-stool.json
       {"key":"שרפרף צד ליד האמבטיה","label":"שרפרף צד ליד האמבטיה (נר, מלח וספר)","icon":"🕯️","slug":"bath-side-stool","group":"אמבטיה","multi":True,"subs":["זולים — עד ~₪400","יקרים יותר — ₪500 ומעלה"]},
+      # 11.12.2026: chunky natural rug for the parents' bathroom (from Yael's inspiration photo). Data: bath-rug.json + enrich/bath-rug.json
+      {"key":"שטיח לחדר רחצה הורים","label":"שטיח לחדר רחצה הורים — מראה אריג עבה וטבעי · 60–90×120–160 · כביסה/לחות","icon":"🧶","slug":"bath-rug","group":"אמבטיה","multi":True,"subs":["כביסה במכונה — שורד חדר רחצה","מראה חבל וג׳וט — זהירות מלחות"]},
       {"key":"שערי כדורגל לגור","label":"שני שערי כדורגל לגור","icon":"⚽","slug":"football-goals","group":"חוץ ופרגולה","multi":True,"subs":["זוגות בתוך התקציב","מעל התקציב — מה ₪500 לא קונה","רשתות כלבו — מחיר טוב, מפרט ריק"]},
       {"key":"משחקי חצר","label":"משחקי חצר","icon":"⚽","slug":"yard-games","group":"חוץ ופרגולה","multi":True,"subs":["טרמפולינה ריבועית / מלבנית — חצר קדמית","מתקן נינג׳ה (2×2 מ׳ עד 3×2.5 מ׳)","מתקני כושר וספורט בודדים בסגנון נינג׳ה (לגילאים שונים)","שער כדורגל עמיד / פריק / מתקפל — לחצר הקדמית"]},
       {"key":"ערסלים לגינה","label":"פינת ישיבה לגינה — ערסלים ומיטות רביצה","icon":"🛋️","slug":"garden-hammocks","group":"חוץ ופרגולה","multi":True,"subs":["פינת קפה — שולחן + 2 כסאות","כיסא תלוי / ערסל כיסא","ערסל תלייה — יחיד","ערסל זוגי","ערסל לשלושה / ספת תלייה","מיטת רביצה — טיק / עץ","מיטת רביצה — במבוק","מיטת רביצה — אלומיניום וראטן","שמשייה — הצללה לפינת הישיבה"]},
@@ -6242,6 +6244,15 @@ for _o in json.load(open(os.path.join(REPO,"bath-side-stool.json"),encoding="utf
     _x=_bss["items"].get(_o["id"],{})
     _o["cat"]="שרפרף צד ליד האמבטיה"; _o["type"]="product"
     _o["criteria"]=_bss["criteria"]
+    for _k in ("specs","stores","pick","pickWhy","points"):
+        if _k in _x: _o[_k]=_x[_k]
+    DATA.append(_o)
+# 11.12.2026: chunky natural rug for the parents' bathroom (Yael's inspiration photo).
+_br=json.load(open(os.path.join(REPO,"enrich","bath-rug.json"),encoding="utf-8"))
+for _o in json.load(open(os.path.join(REPO,"bath-rug.json"),encoding="utf-8")):
+    _x=_br["items"].get(_o["id"],{})
+    _o["cat"]="שטיח לחדר רחצה הורים"; _o["type"]="product"
+    _o["criteria"]=_br["criteria"]
     for _k in ("specs","stores","pick","pickWhy","points"):
         if _k in _x: _o[_k]=_x[_k]
     DATA.append(_o)
