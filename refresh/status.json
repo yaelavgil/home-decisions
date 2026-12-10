@@ -16305,7 +16305,7 @@
    ]
   },
   "TB1": {
-   "t": "2026-11-20T19:49:58+02:00",
+   "t": "2026-12-10T23:33:26+02:00",
    "name": "RICO Home · ספסל לואי · טיק ממוחזר 90 ס״מ",
    "cat": "ספסל טיק",
    "flags": [
@@ -16339,14 +16339,14 @@
    "live": 414.0
   },
   "TB2": {
-   "t": "2026-11-20T19:44:31+02:00",
+   "t": "2026-12-10T23:33:26+02:00",
    "name": "Kuala · SPOONY · ספסל טיק מלא פתוח · 90 ס״מ",
    "cat": "ספסל טיק",
    "flags": [
     {
-     "f": "price_down",
+     "f": "price_up",
      "k": "store:0",
-     "msg": "המחיר באתר ₪968 לעומת ₪1043 בלוח (-7%)"
+     "msg": "המחיר באתר ₪1192 לעומת ₪1043 בלוח (+14%)"
     }
    ],
    "refs": [
@@ -16355,26 +16355,30 @@
      "url": "https://kualastyle.com/products/spoony",
      "status": "ok",
      "http": 429,
-     "price": 968.5,
+     "price": 1192.0,
      "cur": "ILS",
-     "priceNis": 968.5,
+     "priceNis": 1192.0,
      "listed": 1043,
-     "delta": -0.071,
+     "delta": 0.143,
      "avail": "in",
      "how": "jsonld",
      "rec": true,
      "img": {
       "local": "ok",
       "match": "same",
-      "dist": 0
+      "dist": 41
      },
      "via": "chrome"
     }
    ],
-   "live": 968.5
+   "live": 1192.0,
+   "prev": {
+    "price": 968.5,
+    "t": "2026-11-20T19:44:31+02:00"
+   }
   },
   "TB3": {
-   "t": "2026-11-20T19:44:31+02:00",
+   "t": "2026-12-10T23:33:26+02:00",
    "name": "אמבט4יו · ספסל מלבני 76 ס״מ · טיק מלא למקלחת/אמבטיה",
    "cat": "ספסל טיק",
    "flags": [],
@@ -16402,7 +16406,7 @@
    "live": 1149.0
   },
   "TB4": {
-   "t": "2026-11-20T19:44:31+02:00",
+   "t": "2026-12-10T23:33:26+02:00",
    "name": "Hootam · ספסל טיק פסים · 80×35 · דגם מוגי",
    "cat": "ספסל טיק",
    "flags": [
@@ -16429,7 +16433,7 @@
      "img": {
       "local": "ok",
       "match": "same",
-      "dist": 0
+      "dist": 39
      },
      "via": "chrome"
     }
@@ -16437,14 +16441,14 @@
    "live": 893.0
   },
   "TB5": {
-   "t": "2026-11-20T19:44:31+02:00",
+   "t": "2026-12-10T23:33:26+02:00",
    "name": "Kuala · DROPLET · שרפרף טיק מלא מתקפל בצורת X",
    "cat": "ספסל טיק",
    "flags": [
     {
-     "f": "price_down",
+     "f": "price_up",
      "k": "store:0",
-     "msg": "המחיר באתר ₪488 לעומת ₪525 בלוח (-7%)"
+     "msg": "המחיר באתר ₪600 לעומת ₪525 בלוח (+14%)"
     }
    ],
    "refs": [
@@ -16453,54 +16457,77 @@
      "url": "https://kualastyle.com/products/droplet",
      "status": "ok",
      "http": 429,
-     "price": 487.5,
+     "price": 600.0,
      "cur": "ILS",
-     "priceNis": 487.5,
+     "priceNis": 600.0,
      "listed": 525,
-     "delta": -0.071,
+     "delta": 0.143,
      "avail": "in",
      "how": "jsonld",
      "rec": true,
      "img": {
       "local": "ok",
       "match": "same",
-      "dist": 0
+      "dist": 17
      },
      "via": "chrome"
     }
    ],
-   "live": 487.5
+   "live": 600.0,
+   "prev": {
+    "price": 487.5,
+    "t": "2026-11-20T19:44:31+02:00"
+   }
   },
   "TB6": {
-   "t": "2026-11-20T19:49:58+02:00",
+   "t": "2026-12-10T23:33:26+02:00",
    "name": "RICO Home · סטול טיק בראשית · גזע מפוסל",
    "cat": "ספסל טיק",
-   "flags": [],
+   "flags": [
+    {
+     "f": "noprice",
+     "k": "store:0",
+     "msg": "לא הצלחתי לקרוא מחיר מהעמוד"
+    },
+    {
+     "f": "img_diff",
+     "k": "store:0",
+     "msg": "התמונה בעמוד האתר נראית שונה מהתמונה בלוח"
+    }
+   ],
    "refs": [
     {
      "k": "store:0",
+     "url": "https://mexican-gallery.co.il/product/%d7%a1%d7%98%d7%95%d7%9c-%d7%a2%d7%a5-%d7%93%d7%a7%d7%95%d7%a8%d7%98%d7%99%d7%91%d7%99-%d7%93%d7%92%d7%9d-%d7%a9%d7%95%d7%a8%d7%a9-mms/",
+     "status": "noprice",
+     "http": 200,
+     "cur": "ILS",
+     "listed": 576,
+     "how": "meta",
+     "rec": true,
+     "img": {
+      "local": "ok",
+      "match": "different",
+      "dist": 59
+     }
+    },
+    {
+     "k": "store:1",
      "url": "https://rico-brand.com/products/%D7%A1%D7%98%D7%95%D7%9C-%D7%A2%D7%A5-%D7%98%D7%99%D7%A7-%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA-%D7%9E%D7%9B%D7%99%D7%A8%D7%94-%D7%9E%D7%95%D7%A7%D7%93%D7%9E%D7%AA",
      "status": "ok",
-     "http": 429,
+     "http": 200,
      "price": 648.0,
      "cur": "ILS",
      "priceNis": 648.0,
      "listed": 648,
      "delta": 0.0,
      "how": "meta",
-     "rec": true,
-     "img": {
-      "local": "ok",
-      "match": "same",
-      "dist": 0
-     },
-     "via": "chrome"
+     "rec": false
     }
-   ],
-   "live": 648.0
+   ]
   },
   "TB7": {
-   "t": "2026-11-20T19:49:58+02:00",
+   "t": "2026-12-10T23:33:26+02:00",
    "name": "RICO Home · סטול טיק FACE · מושב קעור",
    "cat": "ספסל טיק",
    "flags": [],
@@ -16528,7 +16555,7 @@
    "live": 693.0
   },
   "TB8": {
-   "t": "2026-11-20T19:44:31+02:00",
+   "t": "2026-12-10T23:33:26+02:00",
    "name": "אמבט4יו · ספסל T טיק מלא + מדף · 45/60 ס״מ",
    "cat": "ספסל טיק",
    "flags": [],
@@ -16556,7 +16583,7 @@
    "live": 845.0
   },
   "TB9": {
-   "t": "2026-11-20T19:44:31+02:00",
+   "t": "2026-12-10T23:33:26+02:00",
    "name": "אמבט4יו · ספסל פינתי משולש טיק מלא + מדף",
    "cat": "ספסל טיק",
    "flags": [],
@@ -16584,7 +16611,7 @@
    "live": 900.0
   },
   "TB10": {
-   "t": "2026-11-20T19:44:31+02:00",
+   "t": "2026-12-10T23:33:26+02:00",
    "name": "Hootam · ספסל טיק 60 ס״מ + מדף · דגם גורי",
    "cat": "ספסל טיק",
    "flags": [
@@ -32597,7 +32624,174 @@
     "price": 5580.0,
     "t": "2026-11-21T22:28:50+02:00"
    }
+  },
+  "TB11": {
+   "t": "2026-12-10T23:33:26+02:00",
+   "name": "באני בי · שרפרף עץ טיק · 43×21×38",
+   "cat": "ספסל טיק",
+   "flags": [],
+   "refs": [
+    {
+     "k": "link",
+     "url": "https://www.bunnybee.co.il/product/%d7%a9%d7%a8%d7%a4%d7%a8%d7%a3-%d7%a2%d7%a5-%d7%98%d7%99%d7%a7/",
+     "status": "ok",
+     "http": 200,
+     "price": 438.0,
+     "cur": "ILS",
+     "priceNis": 438.0,
+     "listed": 438,
+     "delta": 0.0,
+     "avail": "in",
+     "how": "jsonld",
+     "rec": true,
+     "img": {
+      "local": "ok",
+      "match": "unknown"
+     }
+    }
+   ],
+   "live": 438.0
+  },
+  "TB12": {
+   "t": "2026-12-10T23:33:26+02:00",
+   "name": "eBath · ספסל טיק Samoa Flower LS (JAN KURTZ) · 50×32×45",
+   "cat": "ספסל טיק",
+   "flags": [],
+   "refs": [
+    {
+     "k": "link",
+     "url": "https://www.ebath.co.il/product/%D7%A1%D7%A4%D7%A1%D7%9C-%D7%A2%D7%A5-%D7%98%D7%99%D7%A7-%D7%98%D7%91%D7%A2%D7%99-samoa-flower-ls",
+     "status": "ok",
+     "http": 200,
+     "price": 875.0,
+     "cur": "ILS",
+     "priceNis": 875.0,
+     "listed": 875,
+     "delta": 0.0,
+     "how": "itemprop",
+     "rec": true,
+     "img": {
+      "local": "ok",
+      "match": "unknown"
+     }
+    }
+   ],
+   "live": 875.0
+  },
+  "TB13": {
+   "t": "2026-12-10T23:33:26+02:00",
+   "name": "eBath · ספסל טיק Samoa Flower (JAN KURTZ) · 50×25×40",
+   "cat": "ספסל טיק",
+   "flags": [],
+   "refs": [
+    {
+     "k": "link",
+     "url": "https://www.ebath.co.il/product/%D7%A1%D7%A4%D7%A1%D7%9C-%D7%A2%D7%A5-%D7%98%D7%99%D7%A7-%D7%98%D7%91%D7%A2%D7%99-samoa-flower",
+     "status": "ok",
+     "http": 200,
+     "price": 450.0,
+     "cur": "ILS",
+     "priceNis": 450.0,
+     "listed": 450,
+     "delta": 0.0,
+     "how": "itemprop",
+     "rec": true,
+     "img": {
+      "local": "ok",
+      "match": "unknown"
+     }
+    }
+   ],
+   "live": 450.0
+  },
+  "TB14": {
+   "t": "2026-12-10T23:33:26+02:00",
+   "name": "eBath · ספסל טיק Samoa Flower L (JAN KURTZ) · 50×32×45",
+   "cat": "ספסל טיק",
+   "flags": [],
+   "refs": [
+    {
+     "k": "link",
+     "url": "https://www.ebath.co.il/product/%D7%A1%D7%A4%D7%A1%D7%9C-%D7%A2%D7%A5-%D7%98%D7%99%D7%A7-%D7%98%D7%91%D7%A2%D7%99-samoa-flower-l-0",
+     "status": "ok",
+     "http": 200,
+     "price": 590.0,
+     "cur": "ILS",
+     "priceNis": 590.0,
+     "listed": 590,
+     "delta": 0.0,
+     "how": "itemprop",
+     "rec": true,
+     "img": {
+      "local": "ok",
+      "match": "unknown"
+     }
+    }
+   ],
+   "live": 590.0
+  },
+  "TB15": {
+   "t": "2026-12-10T23:33:26+02:00",
+   "name": "יעד פרזול · ספסל במבוק עם מדף תחתון · 60×30×45",
+   "cat": "ספסל טיק",
+   "flags": [],
+   "refs": [
+    {
+     "k": "link",
+     "url": "https://pirzul.co.il/product/%D7%A1%D7%A4%D7%A1%D7%9C-%D7%91%D7%9E%D7%91%D7%95%D7%A7/",
+     "status": "ok",
+     "http": 200,
+     "price": 319.92,
+     "cur": "ILS",
+     "priceNis": 319.92,
+     "listed": 320,
+     "delta": -0.0,
+     "avail": "in",
+     "how": "jsonld",
+     "rec": true,
+     "img": {
+      "local": "ok",
+      "match": "same",
+      "dist": 1
+     }
+    }
+   ],
+   "live": 319.92
+  },
+  "TB16": {
+   "t": "2026-12-10T23:33:26+02:00",
+   "name": "יעד פרזול · מגש פינוק במבוק לאמבטיה · נשלף 75–109.5 ס״מ",
+   "cat": "ספסל טיק",
+   "flags": [
+    {
+     "f": "price_up",
+     "k": "link",
+     "msg": "המחיר באתר ₪135 לעומת ₪120 בלוח (+12%)"
+    }
+   ],
+   "refs": [
+    {
+     "k": "link",
+     "url": "https://pirzul.co.il/product/%d7%9e%d7%92%d7%a9-%d7%9e%d7%a4%d7%a0%d7%a7-%d7%9c%d7%90%d7%9e%d7%91%d7%98%d7%99%d7%94/",
+     "status": "ok",
+     "http": 200,
+     "price": 134.91,
+     "cur": "ILS",
+     "priceNis": 134.91,
+     "listed": 120,
+     "delta": 0.124,
+     "avail": "in",
+     "how": "jsonld",
+     "rec": true,
+     "img": {
+      "local": "ok",
+      "match": "same",
+      "dist": 1
+     }
+    }
+   ],
+   "live": 134.91
   }
  },
- "generated": "2026-11-22T15:59:04+02:00"
+ "generated": "2026-12-10T23:33:26+02:00"
 }
