@@ -1,4 +1,6 @@
 import json,os,sys,glob,hashlib
+import i18n
+from i18n import t, resolve
 
 REPO=os.path.dirname(os.path.abspath(__file__))
 BASE="https://yaelavgil.github.io/home-decisions/"
@@ -1112,7 +1114,7 @@ for k in DESKS:
 CRIT={}; _ENR={}
 for _f in sorted(glob.glob(os.path.join(REPO,"enrich","*.json"))):
     _e=json.load(open(_f,encoding="utf-8"))
-    if _e.get("criteria"): CRIT[_e["cat"]]=_e["criteria"]
+    if _e.get("criteria"): CRIT[resolve(_e["cat"])]=_e["criteria"]
     _ENR.update(_e.get("items") or {})
 for it in DATA:
     _x=_ENR.get(it["id"])
@@ -1605,7 +1607,7 @@ CATS=[{"key":"all","label":"הכול","icon":"✦","slug":"all"},
       {"key":"דרגשים לחדר רחצה","label":"דרגשים והדומים לחדר רחצה","icon":"🪜","slug":"bath-stools","group":"אמבטיה","multi":True,"subs":["קשיח ומעוצב — עץ מלא, עד 15 ס״מ","קשיח ונמוך — בלי מנגנון","מתקפל — נכנס שטוח מתחת לארון","טלסקופי — לישיבה, לא לעמידה"]},
       # 11.12.2026: small round side stool next to the parents' tub (candle, bath salts, a book) -- inspired by Yael's photo.
       # Separate from teak-bench (sitting/towels). Data: bath-side-stool.json + enrich/bath-side-stool.json
-      {"key":"שרפרף צד ליד האמבטיה","label":"שרפרף צד ליד האמבטיה (נר, מלח וספר)","icon":"🕯️","slug":"bath-side-stool","group":"אמבטיה","multi":True,"subs":["זולים — עד ~₪400","באמצע — ₪400–500","יקרים יותר — ₪500 ומעלה"]},
+      {"key":t(i18n.CATEGORY_BATH_SIDE_STOOL),"label":t(i18n.CATEGORY_BATH_SIDE_STOOL_LABEL),"icon":"🕯️","slug":"bath-side-stool","group":t(i18n.GROUP_BATHROOM),"multi":True,"subs":[t(i18n.SUB_BATH_SIDE_STOOL_BUDGET),t(i18n.SUB_BATH_SIDE_STOOL_MIDDLE),t(i18n.SUB_BATH_SIDE_STOOL_PREMIUM)]},
       # 11.12.2026: chunky natural rug for the parents' bathroom (from Yael's inspiration photo). Data: bath-rug.json + enrich/bath-rug.json
       {"key":"שטיח לחדר רחצה הורים","label":"שטיחון יציאה מהאמבטיה — חדר רחצה הורים · מראה אריג עבה וטבעי · 50–90×80–160 · כביסה/לחות","icon":"🧶","slug":"bath-rug","group":"אמבטיה","multi":True,"subs":["כביסה במכונה — שורד חדר רחצה","מראה חבל וג׳וט — זהירות מלחות"]},
       {"key":"שערי כדורגל לגור","label":"שני שערי כדורגל לגור","icon":"⚽","slug":"football-goals","group":"חוץ ופרגולה","multi":True,"subs":["זוגות בתוך התקציב","מעל התקציב — מה ₪500 לא קונה","רשתות כלבו — מחיר טוב, מפרט ריק"]},
@@ -6314,7 +6316,9 @@ for _o in json.load(open(os.path.join(REPO,"bath-stools.json"),encoding="utf-8")
 _bss=json.load(open(os.path.join(REPO,"enrich","bath-side-stool.json"),encoding="utf-8"))
 for _o in json.load(open(os.path.join(REPO,"bath-side-stool.json"),encoding="utf-8")):
     _x=_bss["items"].get(_o["id"],{})
-    _o["cat"]="שרפרף צד ליד האמבטיה"; _o["type"]="product"
+    _o["cat"]=t(i18n.CATEGORY_BATH_SIDE_STOOL); _o["type"]="product"
+    for _f in ("sub","loc"): _o[_f]=resolve(_o[_f])
+    _o["places"]=[resolve(_p) for _p in _o["places"]]
     _o["criteria"]=_bss["criteria"]
     for _k in ("specs","stores","pick","pickWhy","points"):
         if _k in _x: _o[_k]=_x[_k]
