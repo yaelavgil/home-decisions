@@ -3262,7 +3262,7 @@ function cardEl(it){
   const media=it.type==='color'
     ?`<div class="thumb swatch" style="background:${it.hex}" onclick="openLB('${it.id}')">${badge}</div>`
     :it.img
-      ?`<div class="thumb" onclick="openLB('${it.id}')">${badge}<img src="${it.img}" alt="${_tt}" loading="${els.size<10?'eager':'lazy'}" decoding="async" onerror="this.closest('.thumb').classList.add('imgfail')" onload="this.closest('.thumb').classList.add('imgok')">${it.imgs&&it.imgs.length>1?`<span class="badge-n">📷 ${it.imgs.length}</span>`:''}</div>`
+      ?`<div class="thumb" onclick="openLB('${it.id}')">${badge}<img src="${it.img}" alt="${String(it.name||'').replace(/"/g,'&quot;').replace(/<[^>]*>/g,'')}" loading="${els.size<10?'eager':'lazy'}" decoding="async" onerror="this.closest('.thumb').classList.add('imgfail')" onload="this.closest('.thumb').classList.add('imgok')">${it.imgs&&it.imgs.length>1?`<span class="badge-n">📷 ${it.imgs.length}</span>`:''}</div>`
       :`<div class="thumb ph" onclick="openLB('${it.id}')">${badge}<span class="phico">${(CATS.find(x=>x.key===it.cat)||{}).icon||'📦'}</span></div>`;
   const _tt=String(it.name||'').replace(/"/g,'&quot;').replace(/<[^>]*>/g,'');
   const _np=nameParts(it.name), _nh=_np[1]?`<span class="nm1">${_np[0]}</span><span class="nm2">${_np[1]}</span>`:it.name;
