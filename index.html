@@ -1211,6 +1211,14 @@ body:has(.cmpBar:not([hidden])) .qfabs{inset-block-end:calc(92px + env(safe-area
 #subRow>button small{background:var(--line);border-radius:99px;padding:0 6px;font-size:11px;font-weight:700;opacity:1;margin-inline-start:6px}
 #subRow>button.on small{background:var(--brass-soft)}
 #subRow>button.warn{color:#8a6a1f}
+.qfChips{gap:4px}
+.qfc{border:0;background:rgba(60,40,10,.06);border-radius:10px;padding:6px 12px;font-weight:650;white-space:nowrap}
+.qfc:hover:not(.on){background:rgba(60,40,10,.11)}
+.qfc.on{background:var(--brass-d);color:#fff;box-shadow:0 1px 3px rgba(60,40,10,.25)}
+.qfc small{background:rgba(60,40,10,.12);border-radius:99px;padding:0 6px;font-size:11px;opacity:1}
+.qfc.on small{background:rgba(255,255,255,.25)}
+.qfc.all{border:0;background:none;color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px;padding-inline:8px}
+.qfc.all.on{background:var(--brass-d);color:#fff;text-decoration:none}
 .cmsubs{display:block;padding:0 6px 4px 6px}
 .cmsubs>summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--muted);list-style:none;padding:2px 4px;width:max-content}
 .cmsubs>summary::-webkit-details-marker{display:none}
@@ -4449,7 +4457,8 @@ function qfRender(){
             :'<span class="qfNo">אין מאפיין שמתאים לחיפוש</span>')+'</div>'
           +(pins?'<button type="button" class="rst" data-act="unpin" data-f="'+id+'">↺ חזרה לשורה המהירה המקורית</button>':'')+'</div>'; }
       panels+='<div class="qfRow"><div class="qfChips"><button type="button" class="qfc all'+(S.size?'':' on')+'" data-f="'+id+'" data-k="">הכל</button>'
-        +shownV.map(v=>{ const n=cnt(v.k), on=S.has(v.k); return '<button type="button" class="qfc'+(on?' on':'')+(n===0&&!on?' zero':'')+'" data-f="'+id+'" data-k="'+esc(v.k)+'">'+esc(v.l)+'<small>'+n+'</small></button>'; }).join('')
+        +(()=>{ const SHM=id==='sub'?shortSubs(f.vals.map(x=>x.k)):null, lbl=v=>{ if(SHM&&SHM[v.k]) return SHM[v.k]; const t=String(v.l); return t.length>26?(t.slice(0,t.lastIndexOf(' ',24)>8?t.lastIndexOf(' ',24):24)+'…'):t; };
+          return shownV.map(v=>{ const n=cnt(v.k), on=S.has(v.k); return '<button type="button" class="qfc'+(on?' on':'')+(n===0&&!on?' zero':'')+'" data-f="'+id+'" data-k="'+esc(v.k)+'" title="'+esc(v.l)+'">'+esc(lbl(v))+'<small>'+n+'</small></button>'; }).join(''); })()
         +((f.vals.length>QF_HEAD||pins)?'<span class="qfMoreW"><button type="button" class="qfMore" data-act="more" data-f="'+id+'">⋯ '+(hidden>0?'עוד '+hidden:'בחירת מאפיינים')+'</button>'+pop+'</span>':'')
         +'</div></div>'; } });
   const avail=D.all.filter(f=>!ids.includes(f.id)&&(f.vals.length>=2||qfConfig(cat,D).includes(f.id)===false&&f.vals.length>=2));
