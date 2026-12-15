@@ -1190,6 +1190,33 @@ body:has(.cmpBar:not([hidden])) .qfabs{inset-block-end:calc(92px + env(safe-area
 .cb.rej:hover{border-color:#b35a4a;color:#b35a4a}.cb.rej.on{background:#b35a4a;border-color:#b35a4a;color:#fff}
 .cb.del{font-size:15px}.cb.del:hover{border-color:#9a2f2f;background:#fbeaea}
 .card.is-ordered .cbtns,.card.detail .cbtns{display:none}
+/* ===== UX pass 15.12.2026 — calm cards, tidy filter strip, collapsed category sub-lists ===== */
+.grid>.card .name{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;text-overflow:clip;line-height:1.3;min-height:2.6em;font-size:14.5px;font-weight:650}
+.grid>.card .name .nm2{display:none}
+.grid>.card .chkRow:not(.hasAlert){display:none}
+.grid>.card .chkRow .ckt{display:none}
+.grid>.card .chkRow .ckc[data-f="noprice"],.grid>.card .chkRow .ckc[data-f="unsure"],.grid>.card .chkRow .ckc[data-f="blocked"],.grid>.card .chkRow .ckc[data-f="img_bad"]{display:none}
+.grid>.card .thumb{background:linear-gradient(100deg,var(--paper) 30%,#fff 50%,var(--paper) 70%);background-size:220% 100%;animation:thumbSk 1.4s ease-in-out infinite}
+.grid>.card .thumb.imgok,.grid>.card .thumb.imgfail,.grid>.card .thumb.ph,.grid>.card .thumb.swatch{animation:none;background:transparent}
+.grid>.card .thumb:not(.imgok):not(.imgfail):not(.ph):not(.swatch) img{opacity:0}
+.grid>.card .thumb img{transition:opacity .25s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.grid>.card .thumb.imgfail img{display:none}
+.grid>.card .thumb.imgfail::after{content:"🖼";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:34px;opacity:.35}
+@keyframes thumbSk{0%{background-position:120% 0}100%{background-position:-120% 0}}
+#subRow{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:3px;gap:2px;flex-wrap:nowrap;align-items:center}
+.fg #subRow{flex-wrap:wrap}
+#subRow>button{border:0;background:none;border-radius:11px;padding:7px 13px;font-size:13px;font-weight:650;white-space:nowrap;color:var(--ink-soft)}
+#subRow>button:hover{background:rgba(0,0,0,.04)}
+#subRow>button.on{background:var(--card,#fff);color:var(--brass-d);box-shadow:0 1px 3px rgba(60,40,10,.18),0 0 0 1.5px var(--brass)}
+#subRow>button small{background:var(--line);border-radius:99px;padding:0 6px;font-size:11px;font-weight:700;opacity:1;margin-inline-start:6px}
+#subRow>button.on small{background:var(--brass-soft)}
+#subRow>button.warn{color:#8a6a1f}
+.cmsubs{display:block;padding:0 6px 4px 6px}
+.cmsubs>summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--muted);list-style:none;padding:2px 4px;width:max-content}
+.cmsubs>summary::-webkit-details-marker{display:none}
+.cmsubs>summary::after{content:" ▾"}
+.cmsubs[open]>summary::after{content:" ▴"}
+.cmsubs>div{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 .cmpb,.cmpBar{display:none!important}
 body:has(.cmpBar:not([hidden])) .qfabs{inset-block-end:calc(14px + env(safe-area-inset-bottom,0px))}
 </style>
@@ -1812,10 +1839,11 @@ function chkRow(it){
   const d=chkAgeDays(c.t); if(d==null) return '';
   const cls=d>30?'old':d>14?'mid':'ok', chips=[], seen=new Set();
   (c.fl||[]).forEach(([f,m])=>{ if(seen.has(f)) return; seen.add(f);
-    if(CHK_FL[f]) chips.push(`<span class="ckc bad" title="${esc(m)}">${CHK_FL[f][0]} ${CHK_FL[f][1]}</span>`);
+    if(CHK_FL[f]) chips.push(`<span class="ckc bad" data-f="${f}" title="${esc(m)}">${CHK_FL[f][0]} ${CHK_FL[f][1]}</span>`);
     else if(f==='sale') chips.push(`<span class="ckc sale" title="${esc(m)}">🏷 מבצע${c.was&&c.live?' −'+Math.round((1-c.live/c.was)*100)+'%':''}</span>`);
     else if(f==='price_up'||f==='price_down'){ const r=(it.stores||[]).find(s=>s.p0!=null); const was=r?r.p0:it.price0; if(was!=null) chips.push(`<span class="ckc ${f==='price_up'?'up':'dn'}" title="${esc(m)}">${f==='price_up'?'▲':'▼'} עודכן מ־${nis(was)}</span>`); else chips.push(`<span class="ckc" title="${esc(m)}">💲 המחיר שונה (${f==='price_up'?'עלה':'ירד'}) — לבדוק</span>`); } });
-  return `<div class="chkRow ${cls}" title="נבדק מול האתר ${esc(c.t.slice(0,10))}"><span class="ckt">${cls==='ok'?'✓':'⏳'} נבדק ${chkAgeTxt(d)}</span>${chips.join('')}</div>`;
+  const _alert=(c.fl||[]).some(([f])=>f==='sale'||f==='price_up'||f==='price_down'||f==='oos'||f==='dead'||f==='moved');
+  return `<div class="chkRow ${cls}${_alert?' hasAlert':''}" title="נבדק מול האתר ${esc(c.t.slice(0,10))}"><span class="ckt">${cls==='ok'?'✓':'⏳'} נבדק ${chkAgeTxt(d)}</span>${chips.join('')}</div>`;
 }
 function chkMark(it,x){
   const c=it.chk&&it.chk.u&&it.chk.u[x.l]; if(!c) return '';
@@ -2263,7 +2291,7 @@ function renderCatMenu(){
     const pp=Number(c.prio)||0, dr=menuMode!=='prio'&&!menuQ.trim();
     return `<div${dr?` draggable="true" ondragstart="prioDragStart(event,'${esc(c.key)}')" ondragend="prioDragEnd()" title="גררי לאזור הדחיפות למעלה"`:''}><button type="button" class="cmi" onclick="pickCat('${esc(c.key)}')"><span class="dot ${stt}"></span><span>${c.icon}</span><span class="pcyc" role="button" title="לחיצה משנה דחיפות: ⚪ ← 🔴 ← 🟠 ← 🟢" onclick="event.stopPropagation();cycleCatPrio('${esc(c.key)}')">${['⚪','🔴','🟠','🟢'][pp]}</span>${esc(c.label)}${sg?' 💡':''}<small class="cmb">${b.c?`<span class="cc c" title="נבחר — להזמין">🛒${b.c}</span>`:''}${b.o&&menuMode!=='prio'?`<span class="cc o" title="הוזמן">📦${b.o}</span>`:''}</small></button>`
       +(stt==='done'?`<button type="button" class="reopen" onclick="reopenCat('${esc(c.key)}')" title="להחזיר לממתין להחלטה — לקנות עוד או לרענן עם מוצרים חדשים">↩ להחזיר להחלטה</button>`:'')
-      +(subs.length?`<div class="cmsubs">${subs.map(x=>`<button type="button" onclick="pickCat('${esc(c.key)}','${esc(x)}')">${esc(x)}</button>`).join('')}</div>`:'')+`</div>`; };
+      +(subs.length?(()=>{ const SH=shortSubs(subs); return `<details class="cmsubs"${q?' open':''}><summary>${subs.length} סוגים</summary><div>${subs.map(x=>`<button type="button" title="${esc(x)}" onclick="pickCat('${esc(c.key)}','${esc(x)}')">${esc(SH[x])}</button>`).join('')}</div></details>`; })():'')+`</div>`; };
   let body='';
   if(menuMode==='prio'){
     const LV=[[1,'🔴 דחוף — לסגור ולהזמין קודם'],[2,'🟠 בקרוב'],[3,'🟢 אפשר לחכות'],[0,'⚪ עוד לא הוגדרה דחיפות']];
@@ -2554,7 +2582,7 @@ function renderSubRow(){
   let h='';
   if(subs.length){
     h+=`<button type="button" class="${!subf.size?'on':''}" onclick="subf.clear();renderSubRow();RE()">הכל<small>${its.length}</small></button>`
-      +subs.map(k=>`<button type="button" class="${subf.has(k)?'on':''}" data-k="${esc(k)}" onclick="toggleSubF(this.dataset.k)">${esc(k)}<small>${cnt(k)}</small></button>`).join('')
+      +(()=>{ const SH=shortSubs(subs); return subs.map(k=>`<button type="button" class="${subf.has(k)?'on':''}" data-k="${esc(k)}" title="${esc(k)}" onclick="toggleSubF(this.dataset.k)">${esc(SH[k])}<small>${cnt(k)}</small></button>`).join(''); })()
       +(none?`<button type="button" class="warn ${subf.has('__none')?'on':''}" data-k="__none" onclick="toggleSubF(this.dataset.k)">⚠ ללא שיוך<small>${none}</small></button><button type="button" class="mgr auto" onclick="autoAssignSubs('${esc(cat.key)}')">⚡ שיוך אוטומטי</button>`:'');
   }
   h+=featBarHTML(cat,its);
@@ -3218,6 +3246,14 @@ function storeRowHTML(it){
   if(href&&/^https?:/.test(href)) return `<a class="storeRow" href="${esc(href)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="פתיחת המוצר באתר החנות">${inner}<span class="slA">↗</span></a>`;
   return `<div class="storeRow">${inner}</div>`;
 }
+/* UX pass 15.12.2026 — short display labels (full text stays in tooltips / the item dialog) */
+function shortSub(s){ s=String(s||''); const _pm=s.match(/^(.+?)\s+[—–]\s+(.*₪.*)$/); if(_pm&&(_pm[1]+_pm[2]).length<=30) return _pm[1]+' · '+_pm[2]; let t=s.split(/\s+[—–]\s+/)[0].replace(/\s*\([^)]*\)\s*/g,' ').replace(/\s+/g,' ').trim();
+  if(t.length>22){ const p=t.split(/\s*\/\s*/)[0].trim(); if(p.length>=6) t=p; }
+  if(t.length>24){ let o=''; for(const w of t.split(' ')){ const n=(o?o+' ':'')+w; if(n.length>24) break; o=n; } t=o||(t.slice(0,22)+'…'); }
+  return t||s; }
+function shortSubs(list){ const m={}, seen={}; list.forEach(k=>{ const t=shortSub(k); (seen[t]=seen[t]||[]).push(k); });
+  list.forEach(k=>{ const t=shortSub(k); m[k]=seen[t].length>1?String(k).replace(/\s*\([^)]*\)\s*/g,' ').replace(/\s+/g,' ').trim():t; }); return m; }
+function nameParts(n){ n=String(n||''); if(n.includes('<')) return [n,'']; const i=n.indexOf(' · '); return i>5?[n.slice(0,i),n.slice(i)]:[n,'']; }
 function cardEl(it){
   if(els.has(it.id))return els.get(it.id);
   const c=document.createElement('div'); c.dataset.id=it.id;
@@ -3225,10 +3261,11 @@ function cardEl(it){
   const media=it.type==='color'
     ?`<div class="thumb swatch" style="background:${it.hex}" onclick="openLB('${it.id}')">${badge}</div>`
     :it.img
-      ?`<div class="thumb" onclick="openLB('${it.id}')">${badge}<img src="${it.img}" alt="${it.name}" loading="lazy" decoding="async">${it.imgs&&it.imgs.length>1?`<span class="badge-n">📷 ${it.imgs.length}</span>`:''}</div>`
+      ?`<div class="thumb" onclick="openLB('${it.id}')">${badge}<img src="${it.img}" alt="${_tt}" loading="${els.size<10?'eager':'lazy'}" decoding="async" onerror="this.closest('.thumb').classList.add('imgfail')" onload="this.closest('.thumb').classList.add('imgok')">${it.imgs&&it.imgs.length>1?`<span class="badge-n">📷 ${it.imgs.length}</span>`:''}</div>`
       :`<div class="thumb ph" onclick="openLB('${it.id}')">${badge}<span class="phico">${(CATS.find(x=>x.key===it.cat)||{}).icon||'📦'}</span></div>`;
   const _tt=String(it.name||'').replace(/"/g,'&quot;').replace(/<[^>]*>/g,'');
-  const nameEl=it.link?`<a class="name" href="${it.link}" target="_blank" rel="noopener" title="${_tt}">${it.name}</a>`:`<span class="name" title="${_tt}">${it.name}</span>`;
+  const _np=nameParts(it.name), _nh=_np[1]?`<span class="nm1">${_np[0]}</span><span class="nm2">${_np[1]}</span>`:it.name;
+  const nameEl=it.link?`<a class="name" href="${it.link}" target="_blank" rel="noopener" title="${_tt}">${_nh}</a>`:`<span class="name" title="${_tt}">${_nh}</span>`;
   const sub=it.type==='color'?`<div class="code">${it.code||''}</div>`
     :(it.price!=null?`<div class="priceRow"><div class="price">${nis(it.price)}</div></div>${storeLine(it)}${chkRow(it)}`:(it.cat==='מתנות לחנוכה'?'':`<div class="price muted">המחיר בחשבון שלך בחנות</div>`))+dimsRow(it)+pairChip(it)+featChips(it)+useLabel(it);
   const featRow=(it.featTags||[]).length?`<div class="featBadges">${(it.featTags||[]).map(t=>`<span class="featBadge${String(t).startsWith('🎁')?' credit':''}">${t}</span>`).join('')}</div>`:'';
@@ -3286,6 +3323,7 @@ function cardEl(it){
       </div>
     </div>`;
   c.querySelectorAll('.cmpb').forEach(e=>e.remove());
+  c.querySelectorAll('.thumb img').forEach(i=>{ if(i.complete&&i.naturalWidth) i.closest('.thumb').classList.add('imgok'); });
   if(it.type==='product'){ c.querySelectorAll('.selb,.editb').forEach(e=>e.remove()); const cbs=document.createElement('div'); cbs.className='cbtns';
     cbs.innerHTML=`<button type="button" class="cb sel" onclick="event.stopPropagation();selToggle('${it.id}')">✓</button><button type="button" class="cb rej" onclick="event.stopPropagation();cbReject('${it.id}')">✕</button><button type="button" class="cb del" title="מחיקה לצמיתות (אפשר לבטל מיד אחרי)" aria-label="מחיקה לצמיתות" onclick="event.stopPropagation();deleteItem('${it.id}')">🗑</button>`; c.appendChild(cbs); }
   els.set(it.id,c); grid.appendChild(c); paint(it.id,c); return c;
