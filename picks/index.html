@@ -1227,6 +1227,10 @@ body:has(.cmpBar:not([hidden])) .qfabs{inset-block-end:calc(92px + env(safe-area
 .cmsubs[open]>summary::after{content:" ▴"}
 .cmsubs>div{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 .cmpb,.cmpBar{display:none!important}
+.pgMore{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;padding:18px 8px 28px;color:var(--muted);font-size:13.5px}
+.pgMore button{min-height:44px;padding:0 20px;border-radius:99px;border:1.5px solid var(--line-2);background:var(--paper);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.pgMore button:first-of-type{background:var(--brass-d,#8a5a00);border-color:transparent;color:#fff}
+.pgMore .all{font-weight:600;color:var(--muted)}
 /* UX review 16.12.2026 step 1 (A1): 44px touch targets without growing the visuals; delete moved away from edit/select */
 .editb,.selb{overflow:visible}
 .editb::after,.selb::after{content:"";position:absolute;inset:-8px;border-radius:50%}
@@ -1270,7 +1274,7 @@ body:has(.cmpBar:not([hidden])) .qfabs{inset-block-end:calc(14px + env(safe-area
     <button class="vbtn" data-v="ordered" onclick="setView('ordered')">📦 הוזמנו<span class="vc" data-c="ordered"></span></button>
     <button class="vbtn" data-v="rejected" onclick="setView('rejected')">↩ הוסרו מההזמנה<span class="vc" data-c="rejected"></span></button>
   </div>
-    <div class="search"><span class="i">🔍</span><input id="q" placeholder="חיפוש…" oninput="RE()"></div>
+    <div class="search"><span class="i">🔍</span><input id="q" placeholder="חיפוש…" oninput="_pageLimit=PAGE_STEP;RE()"></div>
     <select id="sort" onchange="featSort=null;buildFeatSort();RE()" title="מיון">
       <option value="def">מיון</option>
       <option value="pa">מחיר ↑</option>
@@ -1601,6 +1605,7 @@ function rebuild(){
 }
 const els=new Map();
 const dlg=document.getElementById('dlg'), grid=document.getElementById('grid');
+const PAGE_STEP=48; let _pageLimit=PAGE_STEP; /* UX review step 2 (D2): only the first N cards are attached to the DOM; 'show more' raises the limit */
 const nis=n=>"₪"+(n||0).toLocaleString('en-US');
 const S=id=>st.s[id]||(st.s[id]={status:'none',note:'',qty:1});
 const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
@@ -1642,9 +1647,9 @@ function setCat(k){
   if(k==='all') selCats.clear();
   else if(selCats.has(k)) selCats.delete(k);
   else selCats.add(k);
-  tagf.clear();syncHash();buildChips();tabsHTML();RE(true);
+  tagf.clear();_pageLimit=PAGE_STEP;syncHash();buildChips();tabsHTML();RE(true);
 }
-window.addEventListener('hashchange',()=>{applyHash();buildChips();tabsHTML();RE(true);});
+window.addEventListener('hashchange',()=>{_pageLimit=PAGE_STEP;applyHash();buildChips();tabsHTML();RE(true);});
 
 /* ===== per-item status: ordered / chosen (to order) / discuss / rejected ===== */
 function itemStatus(it){
@@ -1877,7 +1882,10 @@ function refreshStripHTML(cat){
   const bad=its.filter(i=>i.chk&&(i.chk.fl||[]).some(f=>f[0] in CHK_FL)).length;
   const cls=(never||days>30)?'old':days>14?'mid':'ok';
   const txt=!checked?'טרם נבדקו':'נבדקו '+checked+' מתוך '+its.length+(never?'':' · הישן ביותר '+chkAgeTxt(days));
-  if(act) return `<div class="rsB">🔄 בקשת ${act.mode==='deep'?'רענון + חיפוש חלופות':'רענון'} ${act.status==='running'?'מתבצעת כרגע':'נשלחה וממתינה ל־Claude'} · לפני ${ago(act.at)} <button type="button" onclick="cancelResearch('${act.id}')">ביטול</button></div>`;
+  const _stale=act&&(Date.now()-act.at)>7*864e5;
+  if(act&&!_stale) return `<div class="rsB">🔄 בקשת ${act.mode==='deep'?'רענון + חיפוש חלופות':'רענון'} ${act.status==='running'?'מתבצעת כרגע':'נשלחה וממתינה ל־Claude'} · לפני ${ago(act.at)} <button type="button" onclick="cancelResearch('${act.id}')">ביטול</button></div>`;
+  if(!bad&&cls==='ok') return ''; // all checked recently, nothing to flag: the 🔄 action lives in the ⋯ menu
+  if(!bad&&cls==='mid'&&checked) return '';
   return `<div class="rfB ${cls}"><span class="rfT">🔄 <b>מחירים וחנויות</b>: ${txt}${bad?` · ⚠ ${bad} דורשים תשומת לב`:''}</span><button type="button" onclick="askRefresh('${esc(cat.key)}','check')" title="בדיקת קישורים, תמונות ומחירים מול האתרים">רענון</button><button type="button" onclick="askRefresh('${esc(cat.key)}','deep')" title="רענון + חיפוש חלופות טובות יותר בחנויות אחרות">רענון + חלופות</button></div>`;
 }
 function askRefresh(key,mode){
@@ -2016,7 +2024,7 @@ function renderRecents(){
       <div class="acts"><button type="button" class="go" onclick="rcOpen('${it.id}')">פתיחה בקטגוריה</button>${it.link?`<a class="tbtn" style="flex:none;padding:6px 10px;text-decoration:none" href="${esc(it.link)}" target="_blank" rel="noopener" title="לחנות">↗</a>`:''}</div></div></div>`; }).join('')+'</div>').join('');
 }
 function rcOpen(id){ const it=byId[id]; if(!it) return; closeRecents(); selCats=new Set([it.cat]); subf.clear(); placef.clear();slotf.clear(); featf=null; tagf.clear(); if(viewMode!=='all') setView('all'); syncHash(); buildChips(); tabsHTML(); RE(true);
-  setTimeout(()=>{ const c=els.get(id); if(c){ c.scrollIntoView({behavior:'smooth',block:'center'}); c.classList.add('flash'); setTimeout(()=>c.classList.remove('flash'),2000); } },250); }
+  setTimeout(()=>{ let c=els.get(id); if(c&&c.parentNode!==grid){ _pageLimit=1e9; RE(); } if(c){ c.scrollIntoView({behavior:'smooth',block:'center'}); c.classList.add('flash'); setTimeout(()=>c.classList.remove('flash'),2000); } },250); }
 function recordFirstSeen(){ // custom items created straight in Firebase have no build-time stamp: remember when first loaded
   try{ const seen=(shared&&shared.seen)||{}; ITEMS.forEach(i=>{ if(!i.addedAt&&!seen[i.id]){ seen[i.id]=Date.now(); shared.seen=seen; fetch(`${DB}/picks/_catalog/seen/${encodeURIComponent(i.id)}.json`,{method:'PUT',body:String(seen[i.id])}).catch(()=>{}); } }); }catch(e){} }
 function openHome(){ const d=document.getElementById('homeDlg'); if(!d.open) d.showModal(); }
@@ -2088,7 +2096,7 @@ function renderCatStrip(){
   const its=ITEMS.filter(i=>i.cat===cat.key&&!i.hidden);
   const ord=its.filter(i=>i.ordered).sort((a,b)=>(b.orderedAt||0)-(a.orderedAt||0));
   const stt=catState(cat), chosenN=its.filter(i=>!i.ordered&&i.decision==='chosen').length, stLab={open:'🔴 ממתין להחלטה',pick:'🟡 נבחר — צריך להזמין'+(chosenN>1?' ('+chosenN+')':''),done:'🟢 נקנה'}[stt]||'';
-  const goal=cat.due?`🎯 יעד קנייה: <b>${fmtDate(cat.due)}</b> ${stt==='done'?'':dueRel(cat.due)}`:(cat.wishlist?'💭 Wishlist — בלי תאריך':'⏳ אין יעד קנייה');
+  const goal=cat.due?`🎯 יעד קנייה: <b>${fmtDate(cat.due)}</b> ${stt==='done'?'':dueRel(cat.due)}`:(cat.wishlist?'💭 Wishlist — בלי תאריך':'');
   const dn=docsList('cat_'+cat.key).length;
   const vc=viewCounts();
   const fs=catFeats(cat.key), miss=fs.length?its.filter(i=>featMissing(i).length).length:0, nImg=imgDocs('cat_'+cat.key).length, subsN=(cat.subs||[]).length;
@@ -2097,6 +2105,7 @@ function renderCatStrip(){
     +mi(`shareCat('${esc(cat.key)}')`,'🔗 שיתוף הקטגוריה')
     +mi(`setQpMode(${!qpMode})`,qpMode?'✓ שיוך מהיר למקומות (פעיל)':'⚡ שיוך מהיר למקומות')
     +(stt!=='done'?mi(`closeCat('${esc(cat.key)}')`,'✅ סימון הקטגוריה כהוזמנה (סיימתי)'):'')
+    +mi(`askRefresh('${esc(cat.key)}','check')`,'🔄 בדיקת מחירים וחנויות')
     +mi(`openCatSettings('${esc(cat.key)}')`,'⚙ הגדרות הקטגוריה')
     +mi(`openReorg()`,'🧩 איחוד / פיצול קטגוריות')
     +mi(`archiveCat('${esc(cat.key)}')`,'🗄 מחיקת הקטגוריה (נשמרת בארכיון)')
@@ -2108,7 +2117,7 @@ function renderCatStrip(){
     +(nImg?mi(`openDocGallery('cat_${esc(cat.key)}','${esc(cat.label)} — תוכניות ותמונות')`,`🗺 תוכניות / תמונות (${nImg})`):'')
     +`</div></details>`;
   const sl=[vc.ordered?`<button class="o" onclick="setView('ordered')">📦 הוזמן ${vc.ordered}</button>`:'',vc.toorder?`<button class="c" onclick="setView('toorder')">🛒 להזמין ${vc.toorder}</button>`:'',vc.rejected?`<button class="r" onclick="setView('rejected')">↩ הוסרו ${vc.rejected}</button>`:''].join('');
-  let h=`<div class="csrow"><span class="st">${stLab}</span>${(stt!=='done'&&ord.length)?`<button type="button" class="reopen" onclick="closeCat('${esc(cat.key)}')" title="אין יותר מה להזמין בקטגוריה — מעביר אותה ל'הוזמן'">✅ סיימתי — הקטגוריה הוזמנה</button>`:''}${stt==='done'?`<button type="button" class="reopen" onclick="reopenCat('${esc(cat.key)}')" title="לקנות עוד מהקטגוריה או לרענן אותה במוצרים חדשים / דגשים אחרים">↩ להחזיר להחלטה</button>`:''}<span>${goal}</span>${sl?`<span class="statline">${sl}</span>`:''}${menu}</div>`;
+  let h=`<div class="csrow"><span class="st">${stLab}</span>${(stt!=='done'&&ord.length)?`<button type="button" class="reopen" onclick="closeCat('${esc(cat.key)}')" title="אין יותר מה להזמין בקטגוריה — מעביר אותה ל'הוזמן'">✅ סיימתי — הקטגוריה הוזמנה</button>`:''}${stt==='done'?`<button type="button" class="reopen" onclick="reopenCat('${esc(cat.key)}')" title="לקנות עוד מהקטגוריה או לרענן אותה במוצרים חדשים / דגשים אחרים">↩ להחזיר להחלטה</button>`:''}${goal?`<span>${goal}</span>`:''}${sl?`<span class="statline">${sl}</span>`:''}${menu}</div>`;
   h+=refreshStripHTML(cat)+researchStripHTML(cat);
   if(chosenN>1&&!cat.multi) h+=`<div class="warnB">⚠ שימי לב: נבחרו ${chosenN} פריטים בקטגוריה. אם זה מכוון (למשל כמה פריטים לאותו חלל), אפשר לאשר בהגדרות הקטגוריה — "מותר לבחור כמה".</div>`;
   el.innerHTML=h; el.style.display='flex'; renderPlaceRow();
@@ -3693,14 +3702,18 @@ function updateHiddenCount(){ const n=ITEMS.filter(i=>i.hidden).length; const el
 function RE(animate){
   const _y=window.scrollY; _qpC=null; ITEMS.forEach(it=>cardEl(it));
   ITEMS.forEach(it=>paint(it.id)); // re-apply ordered/status classes — cardEl() only paints once, at creation
-  const vis=visible(), visSet=new Set(vis.map(v=>v.id));
+  const vis=visible(); let _gb=''; try{ _gb=groupBy; }catch(e){}
+  const shown=(!_gb&&vis.length>_pageLimit+12)?vis.slice(0,_pageLimit):vis; // +12: never offer a 'show 5 more' button
+  const visSet=new Set(shown.map(v=>v.id));
   // FLIP: measure first
   const first=new Map();
   els.forEach((c,id)=>{if(!c.classList.contains('hidden'))first.set(id,c.getBoundingClientRect());});
   // reorder + toggle
   const _cur=[...grid.children].filter(c=>c.dataset&&c.dataset.id&&visSet.has(c.dataset.id)).map(c=>c.dataset.id);
-  if(!(_cur.length===vis.length&&_cur.every((id,i)=>id===vis[i].id))) vis.forEach(v=>grid.appendChild(els.get(v.id)));
-  els.forEach((c,id)=>c.classList.toggle('hidden',!visSet.has(id)));
+  if(!(_cur.length===shown.length&&_cur.every((id,i)=>id===shown[i].id))) shown.forEach(v=>grid.appendChild(els.get(v.id)));
+  els.forEach((c,id)=>{ const on=visSet.has(id); c.classList.toggle('hidden',!on); if(!on&&c.parentNode===grid) c.remove(); }); // detached cards cost nothing in layout / style recalculation
+  grid.querySelectorAll('.pgMore').forEach(x=>x.remove());
+  if(shown.length<vis.length){ const m=document.createElement('div'); m.className='pgMore'; m.innerHTML=`<span>מוצגים ${shown.length} מתוך ${vis.length}</span><button type="button" onclick="showMore()">הצג עוד ${Math.min(PAGE_STEP,vis.length-shown.length)}</button><button type="button" class="all" onclick="showMore(1e9)">הצג הכול</button>`; grid.appendChild(m); }
   // measure last + animate
   els.forEach((c,id)=>{
     if(c.classList.contains('hidden'))return;
@@ -3724,6 +3737,7 @@ function RE(animate){
   refreshSubSels(vis);
   if(!animate&&Math.abs(window.scrollY-_y)>40) window.scrollTo(0,_y);
 }
+function showMore(n){ _pageLimit+=(n||PAGE_STEP); RE(); }
 function updateSumm(vis){
   document.getElementById('summ').innerHTML=`מוצג: <b>${vis.length}</b> פריטים`;
 }
