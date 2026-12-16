@@ -29,6 +29,7 @@ CATEGORY_DANNY_CHAIR_LABEL = "category.danny_chair.label"
 CATEGORY_DANNY_CHAIR_DESC = "category.danny_chair.desc"
 CATEGORY_PANTRY_ORG_LABEL = "category.pantry_org.label"
 CATEGORY_PANTRY_ORG_DESC = "category.pantry_org.desc"
+EXPORT_PAGE_NAME = "ui.export_page.name"
 CATEGORY_DANNY_DESK_LABEL = "category.danny_desk.label"
 CATEGORY_DANNY_DESK_DESC = "category.danny_desk.desc"
 
@@ -46,6 +47,7 @@ MESSAGES = {
         CATEGORY_PANTRY_ORG_LABEL: "ארגון מגירות המטבח",
         CATEGORY_PANTRY_ORG_DESC: "ארגון מגירות המטבח (מזווה · אפייה · צלחות)",
         CATEGORY_DANNY_DESK_LABEL: "שולחן כתיבה ואיפור לדני",
+        EXPORT_PAGE_NAME: "ייצוא / סיכום",
         CATEGORY_DANNY_DESK_DESC: "שולחן לדני — כתיבה ואיפור (שולחן + מראה)",
         GROUP_BATHROOM: "אמבטיה",
         PLACE_MASTER_BATH: "חדר רחצה הורים",
