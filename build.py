@@ -1545,10 +1545,10 @@ CATS=[{"key":"all","label":"הכול","icon":"✦","slug":"all"},
       {"key":"פח","label":"פח","icon":"🗑️","slug":"bin","subs":["חיישן · 50 ל׳+ · על רגליים (מועדף)","חיישן · 50 ל׳+ · בלי רגליים / לא צוין","חיישן · מתחת ל־50 ל׳"]},
       {"key":"מקרר פרגולה","label":"מקרר פרגולה","icon":"🍦","slug":"pergola-fridge"},
       {"key":"תליה זמנית","label":"תליה זמנית","icon":"🧥","slug":"hanging"},
-      {"key":"שולחן לדני","label":"שולחן לדני — כתיבה ואיפור (שולחן + מראה)","icon":"💄","slug":"danny-desk","group":"חדרי שינה וילדים","multi":True,"subs":["שולחן + מראה מוארת מובנית","שולחן + מראה LED נפרדת","שידה / קונסולה עם אחסון","מראה משולשת מתקפלת מוארת","כיסא / שרפרף לפינת איפור","ידיות / כפתורים להחלפה"]},
+      {"key":"שולחן לדני","label":t(i18n.CATEGORY_DANNY_DESK_LABEL),"desc":t(i18n.CATEGORY_DANNY_DESK_DESC),"icon":"💄","slug":"danny-desk","group":"חדרי שינה וילדים","multi":True,"subs":["שולחן + מראה מוארת מובנית","שולחן + מראה LED נפרדת","שידה / קונסולה עם אחסון","מראה משולשת מתקפלת מוארת","כיסא / שרפרף לפינת איפור","ידיות / כפתורים להחלפה"]},
       {"key":"שולחן לימודים לדני","label":"שולחן לימודים (לעתיד)","icon":"📚","slug":"danny-study-desk","group":"חדרי שינה וילדים"},
-      {"key":"כסא לדני","label":"כסא־כורסא לדני — איפור, לימודים וישיבה בממ״ד","icon":"🪑","slug":"danny-chair","group":"חדרי שינה וילדים","multi":True,"subs":["כסא־כורסא מסתובב — מתחת לשולחן","כורסה קטנה עם ידיות עץ"]},
-      {"key":"רמקול לתופים","label":"רמקול למגבר תופים — לערכת Donner DED-70 של הבן","icon":"🥁","slug":"drum-speaker","group":"חדרי שינה וילדים","multi":True,"subs":["זול וקומפקטי (עד ~₪900)","חזק ואיכותי יותר (₪1,000+)"]},
+      {"key":"כסא לדני","label":t(i18n.CATEGORY_DANNY_CHAIR_LABEL),"desc":t(i18n.CATEGORY_DANNY_CHAIR_DESC),"icon":"🪑","slug":"danny-chair","group":"חדרי שינה וילדים","multi":True,"subs":["כסא־כורסא מסתובב — מתחת לשולחן","כורסה קטנה עם ידיות עץ"]},
+      {"key":"רמקול לתופים","label":t(i18n.CATEGORY_DRUM_SPEAKER_LABEL),"desc":t(i18n.CATEGORY_DRUM_SPEAKER_DESC),"icon":"🥁","slug":"drum-speaker","group":"חדרי שינה וילדים","multi":True,"subs":["זול וקומפקטי (עד ~₪900)","חזק ואיכותי יותר (₪1,000+)"]},
       {"key":"תוספות לאיקאה","label":"תוספות לאיקאה שכבר יש לנו","icon":"🪜","slug":"ikea-addons","group":"אחר","multi":True,"subs":["BESTA — יחידות 60 / 120 (3 בינוניות + 2 קטנות + 1 קטנה מאוד)", "BESTA מדפסת — הגבהה + נייר מתחת + כבלים", "BILLY גבוה — פינת איפור זמנית", "BILLY קטן — נעליים", "KALLAX 4×1 — אחסון אחורי בחדר הארונות"]},
       {"key":"וילון לממד","label":"וילון גלילה לממד (חדר דני)","icon":"🪟","slug":"mamad-blind","group":"חדרי שינה וילדים","multi":True,"subs":["זול ומהיר","מידה אישית — מראה טבעי","פרימיום — קסטה / דאבל / תעלות צד"]},
       {"key":"תנורי פרגולה","label":"תנורי פרגולה","icon":"🌡️","slug":"pergola-heater"},
@@ -1568,7 +1568,7 @@ CATS=[{"key":"all","label":"הכול","icon":"✦","slug":"all"},
       {"key":"סל כביסה","label":"סל כביסה למסתור","icon":"🧺","slug":"laundry-hamper"},
       {"key":"מזנון לטלוויזיה","label":"מזנון לטלוויזיה — יעד 205 ס״מ","icon":"📺","slug":"tv-console","group":"סלון ומשפחה","subs":["עומד על רגליים", "תלוי על הקיר"]},
       # 6.12.2026: מזנון לפטיפון ולתקליטים בפינת המוזיקה בקומה 2 — עץ, 120–160 ס״מ (הטלוויזיה 108 ס״מ תלויה מעליו). נפרד מהמזנון בסלון (200 — חותם ״שקד״ הוזמן).
-      {"key":"מזנון פטיפון קומה 2","label":"מזנון פטיפון ותקליטים · קומה 2 — עץ, 120–160 ס״מ · גובה עד ~55–60 (תחתית הטלוויזיה ב־85, שקעים עד 46) · פטיפון 60 ס״מ — אזור פתוח ≥62 · תקרה ₪2,000 כולל משלוח","icon":"🎵","slug":"turntable-console-2f","group":"סלון ומשפחה","multi":True,"subs":["בנויים לפטיפון ולתקליטים (תאי תקליטים)","מזנון נמוך פתוח / חצי פתוח — תקליטים שוכבים או בערימות"]},
+      {"key":"מזנון פטיפון קומה 2","label":t(i18n.CATEGORY_TURNTABLE_2F_LABEL),"desc":t(i18n.CATEGORY_TURNTABLE_2F_DESC),"icon":"🎵","slug":"turntable-console-2f","group":"סלון ומשפחה","multi":True,"subs":["בנויים לפטיפון ולתקליטים (תאי תקליטים)","מזנון נמוך פתוח / חצי פתוח — תקליטים שוכבים או בערימות"]},
       # 1.12.2026: שולחן הסלון — יעל שלחה 7 דגמים (RICO ״סיירה״ + 6 מחותם), והשאר נמצאו במחקר
       # של חנויות בוטיק בסגנון כפרי/נורדי. הקריטריון שמכריע הוא אורך המשטח, והוא עדיין לא ניתן
       # לקביעה: **מידת הספה לא נמדדה**, ולכן היעד 110 ס״מ הוא רצפה זמנית שנגזרת מעומק אזור
@@ -1609,14 +1609,14 @@ CATS=[{"key":"all","label":"הכול","icon":"✦","slug":"all"},
       # Separate from teak-bench (sitting/towels). Data: bath-side-stool.json + enrich/bath-side-stool.json
       {"key":t(i18n.CATEGORY_BATH_SIDE_STOOL),"label":t(i18n.CATEGORY_BATH_SIDE_STOOL_LABEL),"icon":"🕯️","slug":"bath-side-stool","group":t(i18n.GROUP_BATHROOM),"multi":True,"subs":[t(i18n.SUB_BATH_SIDE_STOOL_BUDGET),t(i18n.SUB_BATH_SIDE_STOOL_MIDDLE),t(i18n.SUB_BATH_SIDE_STOOL_PREMIUM)]},
       # 11.12.2026: chunky natural rug for the parents' bathroom (from Yael's inspiration photo). Data: bath-rug.json + enrich/bath-rug.json
-      {"key":"שטיח לחדר רחצה הורים","label":"שטיחון יציאה מהאמבטיה — חדר רחצה הורים · מראה אריג עבה וטבעי · 50–90×80–160 · כביסה/לחות","icon":"🧶","slug":"bath-rug","group":"אמבטיה","multi":True,"subs":["כביסה במכונה — שורד חדר רחצה","מראה חבל וג׳וט — זהירות מלחות"]},
+      {"key":"שטיח לחדר רחצה הורים","label":t(i18n.CATEGORY_BATH_RUG_LABEL),"desc":t(i18n.CATEGORY_BATH_RUG_DESC),"icon":"🧶","slug":"bath-rug","group":"אמבטיה","multi":True,"subs":["כביסה במכונה — שורד חדר רחצה","מראה חבל וג׳וט — זהירות מלחות"]},
       {"key":"שערי כדורגל לגור","label":"שני שערי כדורגל לגור","icon":"⚽","slug":"football-goals","group":"חוץ ופרגולה","multi":True,"subs":["זוגות בתוך התקציב","מעל התקציב — מה ₪500 לא קונה","רשתות כלבו — מחיר טוב, מפרט ריק"]},
       {"key":"משחקי חצר","label":"משחקי חצר","icon":"⚽","slug":"yard-games","group":"חוץ ופרגולה","multi":True,"subs":["טרמפולינה ריבועית / מלבנית — חצר קדמית","מתקן נינג׳ה (2×2 מ׳ עד 3×2.5 מ׳)","מתקני כושר וספורט בודדים בסגנון נינג׳ה (לגילאים שונים)","שער כדורגל עמיד / פריק / מתקפל — לחצר הקדמית"]},
       {"key":"ערסלים לגינה","label":"פינת ישיבה לגינה — ערסלים ומיטות רביצה","icon":"🛋️","slug":"garden-hammocks","group":"חוץ ופרגולה","multi":True,"subs":["פינת קפה — שולחן + 2 כסאות","כיסא תלוי / ערסל כיסא","ערסל תלייה — יחיד","ערסל זוגי","ערסל לשלושה / ספת תלייה","מיטת רביצה — טיק / עץ","מיטת רביצה — במבוק","מיטת רביצה — אלומיניום וראטן","שמשייה — הצללה לפינת הישיבה"]},
       {"key":"גלגלת צינור","label":"גלגלת צינור","icon":"🧵","slug":"hose-reel","group":"חוץ ופרגולה","multi":True,"subs":["אוטומטית מתכנסת — קיר","ידנית — מסגרת / קיר","עגלה ניידת"]},
       {"key":"מחסן לכביסה ומייבש","label":"מחסן לכביסה ומייבש","icon":"🧺","slug":"laundry-shed","group":"חוץ ופרגולה","multi":True,"subs":["מחסן פלדה","מעטפת אטומה / ארון חוץ","DIY / חלופה זולה"]},
       {"key":"קוטל יתושים","label":"קוטל יתושים","icon":"🦟","slug":"mosquito-killer","group":"חוץ ופרגולה","multi":True},
-      {"key":"ארגון מזווה","label":"ארגון מגירות המטבח (מזווה · אפייה · צלחות)","icon":"🧺","slug":"pantry-organizers","group":"מטבח","multi":True,"subs":["Home Center — אקריליות AJAMI (הסגנון שאהבת)","Home Center — פלסטיק זול (₪10)","KSP — חלופות","IKEA — חלופות","מגירות ארון 7/8 — סכו״ם, כלי אפייה (IKEA / KSP)","אביזרים למגירה","מיכלי מזון — IKEA 365+ · Golf & Co · Castro · AliExpress"]}]
+      {"key":"ארגון מזווה","label":t(i18n.CATEGORY_PANTRY_ORG_LABEL),"desc":t(i18n.CATEGORY_PANTRY_ORG_DESC),"icon":"🧺","slug":"pantry-organizers","group":"מטבח","multi":True,"subs":["Home Center — אקריליות AJAMI (הסגנון שאהבת)","Home Center — פלסטיק זול (₪10)","KSP — חלופות","IKEA — חלופות","מגירות ארון 7/8 — סכו״ם, כלי אפייה (IKEA / KSP)","אביזרים למגירה","מיכלי מזון — IKEA 365+ · Golf & Co · Castro · AliExpress"]}]
 
 # first-seen timestamps (ms) per item id -> "recently added" view. added.json is a read-only baseline (committed);
 # items added later are stamped by the page itself in Firebase (/picks/_catalog/seen/<id>) the first time anyone loads the board.
@@ -2904,6 +2904,15 @@ body:has(.cmpBar:not([hidden])) .qfabs{inset-block-end:calc(92px + env(safe-area
 .cmsubs[open]>summary::after{content:" ▴"}
 .cmsubs>div{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 .cmpb,.cmpBar{display:none!important}
+/* UX review 16.12.2026 step 1 (A1): 44px touch targets without growing the visuals; delete moved away from edit/select */
+.editb,.selb{overflow:visible}
+.editb::after,.selb::after{content:"";position:absolute;inset:-8px;border-radius:50%}
+.editb{width:32px;height:32px}
+.selb{width:36px;height:36px}
+.delb{inset-inline-end:auto;inset-inline-start:9px;opacity:.4}
+.delb:hover,.delb:focus-visible{opacity:1}
+.cstars .cs>button{height:44px;min-width:32px}
+.cstars .cs button:focus-visible,.editb:focus-visible,.selb:focus-visible{outline:2px solid var(--brass-d,#8a5a00);outline-offset:2px}
 body:has(.cmpBar:not([hidden])) .qfabs{inset-block-end:calc(14px + env(safe-area-inset-bottom,0px))}
 </style>
 </head>
@@ -3441,7 +3450,7 @@ function tabsHTML(){
     if(stt==='done') done++;
     if(c.key!=='all'&&!sel) return; // no long scrolling strip: the full list lives in the ☰ קטגוריות menu; here only 'all' + the selected category
     const n=c.key==='all'?ITEMS.filter(i=>!i.hidden).length:ITEMS.filter(i=>i.cat===c.key&&!i.hidden).length;
-    const b=document.createElement('button'); b.className="tab"+(sel?" on":"");
+    const b=document.createElement('button'); b.className="tab"+(sel?" on":""); if(c.desc) b.title=c.desc;
     b.innerHTML=(stt==='open'||stt==='pick'?`<span class="dot${stt==='pick'?' pick':''}"></span>`:'')+`<span>${c.icon}</span>${c.label}${(c.key!=='all'&&catSuggs(c.key).length)?'<span title="הצעות חדשות">💡</span>':''}<span class="c">${n}</span>${(()=>{ if(c.key==='all') return ''; const ch=ITEMS.filter(i=>i.cat===c.key&&!i.hidden&&itemStatus(i)==='chosen').length; return ch?`<span class="c ch" title="נבחר — צריך להזמין">🛒${ch}</span>`:''; })()}${(sel&&c.key!=='all')?'<span class="x" title="ניקוי הקטגוריה">✕</span>':''}`;
     b.onclick=()=>setCat(c.key);
     t.appendChild(b);
@@ -3975,7 +3984,7 @@ function renderCatMenu(){
   const item=c=>{ const n=ITEMS.filter(i=>i.cat===c.key&&!i.hidden).length, stt=catState(c), sg=catSuggs?catSuggs(c.key).length:0, b=brk[c.key]||{d:0,c:0,o:0};
     const subs=menuMode==='prio'?[]:(c.subs||[]).filter(x=>!q||hnorm(c.label).includes(nq)||hnorm(x).includes(nq));
     const pp=Number(c.prio)||0, dr=menuMode!=='prio'&&!menuQ.trim();
-    return `<div${dr?` draggable="true" ondragstart="prioDragStart(event,'${esc(c.key)}')" ondragend="prioDragEnd()" title="גררי לאזור הדחיפות למעלה"`:''}><button type="button" class="cmi" onclick="pickCat('${esc(c.key)}')"><span class="dot ${stt}"></span><span>${c.icon}</span><span class="pcyc" role="button" title="לחיצה משנה דחיפות: ⚪ ← 🔴 ← 🟠 ← 🟢" onclick="event.stopPropagation();cycleCatPrio('${esc(c.key)}')">${['⚪','🔴','🟠','🟢'][pp]}</span>${esc(c.label)}${sg?' 💡':''}<small class="cmb">${b.c?`<span class="cc c" title="נבחר — להזמין">🛒${b.c}</span>`:''}${b.o&&menuMode!=='prio'?`<span class="cc o" title="הוזמן">📦${b.o}</span>`:''}</small></button>`
+    return `<div${dr?` draggable="true" ondragstart="prioDragStart(event,'${esc(c.key)}')" ondragend="prioDragEnd()" title="גררי לאזור הדחיפות למעלה"`:''}><button type="button" class="cmi"${c.desc?` title="${esc(c.desc)}"`:''} onclick="pickCat('${esc(c.key)}')"><span class="dot ${stt}"></span><span>${c.icon}</span><span class="pcyc" role="button" title="לחיצה משנה דחיפות: ⚪ ← 🔴 ← 🟠 ← 🟢" onclick="event.stopPropagation();cycleCatPrio('${esc(c.key)}')">${['⚪','🔴','🟠','🟢'][pp]}</span>${esc(c.label)}${sg?' 💡':''}<small class="cmb">${b.c?`<span class="cc c" title="נבחר — להזמין">🛒${b.c}</span>`:''}${b.o&&menuMode!=='prio'?`<span class="cc o" title="הוזמן">📦${b.o}</span>`:''}</small></button>`
       +(stt==='done'?`<button type="button" class="reopen" onclick="reopenCat('${esc(c.key)}')" title="להחזיר לממתין להחלטה — לקנות עוד או לרענן עם מוצרים חדשים">↩ להחזיר להחלטה</button>`:'')
       +(subs.length?(()=>{ const SH=shortSubs(subs); return `<details class="cmsubs"${q?' open':''}><summary>${subs.length} סוגים</summary><div>${subs.map(x=>`<button type="button" title="${esc(x)}" onclick="pickCat('${esc(c.key)}','${esc(x)}')">${esc(SH[x])}</button>`).join('')}</div></details>`; })():'')+`</div>`; };
   let body='';

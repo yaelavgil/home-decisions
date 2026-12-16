@@ -19,9 +19,34 @@ SUB_BATH_SIDE_STOOL_PREMIUM = "sub.bath_side_stool.premium"
 LOCATION_NOTE_BATH_SIDE_STOOL = "location_note.bath_side_stool"
 LOCATION_NOTE_BATH_SIDE_STOOL_SHORT = "location_note.bath_side_stool.short"
 
+CATEGORY_TURNTABLE_2F_LABEL = "category.turntable_2f.label"
+CATEGORY_TURNTABLE_2F_DESC = "category.turntable_2f.desc"
+CATEGORY_BATH_RUG_LABEL = "category.bath_rug.label"
+CATEGORY_BATH_RUG_DESC = "category.bath_rug.desc"
+CATEGORY_DRUM_SPEAKER_LABEL = "category.drum_speaker.label"
+CATEGORY_DRUM_SPEAKER_DESC = "category.drum_speaker.desc"
+CATEGORY_DANNY_CHAIR_LABEL = "category.danny_chair.label"
+CATEGORY_DANNY_CHAIR_DESC = "category.danny_chair.desc"
+CATEGORY_PANTRY_ORG_LABEL = "category.pantry_org.label"
+CATEGORY_PANTRY_ORG_DESC = "category.pantry_org.desc"
+CATEGORY_DANNY_DESK_LABEL = "category.danny_desk.label"
+CATEGORY_DANNY_DESK_DESC = "category.danny_desk.desc"
+
 # --- catalog -----------------------------------------------------------------------------------
 MESSAGES = {
     "he": {
+        CATEGORY_TURNTABLE_2F_LABEL: "מזנון פטיפון · קומה 2",
+        CATEGORY_TURNTABLE_2F_DESC: "מזנון פטיפון ותקליטים · קומה 2 — עץ, 120–160 ס״מ · גובה עד ~55–60 (תחתית הטלוויזיה ב־85, שקעים עד 46) · פטיפון 60 ס״מ — אזור פתוח ≥62 · תקרה ₪2,000 כולל משלוח",
+        CATEGORY_BATH_RUG_LABEL: "שטיחון יציאה מהאמבטיה",
+        CATEGORY_BATH_RUG_DESC: "שטיחון יציאה מהאמבטיה — חדר רחצה הורים · מראה אריג עבה וטבעי · 50–90×80–160 · כביסה/לחות",
+        CATEGORY_DRUM_SPEAKER_LABEL: "רמקול למגבר תופים",
+        CATEGORY_DRUM_SPEAKER_DESC: "רמקול למגבר תופים — לערכת Donner DED-70 של הבן",
+        CATEGORY_DANNY_CHAIR_LABEL: "כסא־כורסא לדני",
+        CATEGORY_DANNY_CHAIR_DESC: "כסא־כורסא לדני — איפור, לימודים וישיבה בממ״ד",
+        CATEGORY_PANTRY_ORG_LABEL: "ארגון מגירות המטבח",
+        CATEGORY_PANTRY_ORG_DESC: "ארגון מגירות המטבח (מזווה · אפייה · צלחות)",
+        CATEGORY_DANNY_DESK_LABEL: "שולחן כתיבה ואיפור לדני",
+        CATEGORY_DANNY_DESK_DESC: "שולחן לדני — כתיבה ואיפור (שולחן + מראה)",
         GROUP_BATHROOM: "אמבטיה",
         PLACE_MASTER_BATH: "חדר רחצה הורים",
         CATEGORY_BATH_SIDE_STOOL: "שרפרף צד ליד האמבטיה",

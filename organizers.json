@@ -350,8 +350,8 @@
   "price": 20,
   "link": "https://www.homecenter.co.il/products/6766611697?variant=44424417444087",
   "imgs": [
-   "org-canvas-1.jpg",
-   "org-canvas-2.jpg"
+   "img/org-canvas-1.jpg",
+   "img/org-canvas-2.jpg"
   ],
   "tags": [
    "קנבס",
@@ -370,7 +370,7 @@
   "price": 329,
   "link": "https://www.zarahome.com/il/%D7%A1%D7%9C-%D7%91%D7%9E%D7%91%D7%95%D7%A7-%D7%A2%D7%9D-%D7%A2%D7%99%D7%98%D7%95%D7%A8-%D7%AA%D7%97%D7%A8%D7%94-l43582049",
   "imgs": [
-   "org-bk1-1.jpg"
+   "img/org-bk1-1.jpg"
   ],
   "tags": [
    "במבוק",
@@ -389,7 +389,7 @@
   "price": 45.68,
   "link": "https://www.keter.com/he-il/style-box-l-v2-cur-205851.html",
   "imgs": [
-   "org-bk2-1.jpg"
+   "img/org-bk2-1.jpg"
   ],
   "tags": [
    "פלסטיק",
@@ -407,9 +407,9 @@
   "price": 69,
   "link": "https://www.ikea.com/il/he/p/knagglig-box-pine-70292359/",
   "imgs": [
-   "org-bk3-1.jpg",
-   "org-bk3-2.jpg",
-   "org-bk3-3.jpg"
+   "img/org-bk3-1.jpg",
+   "img/org-bk3-2.jpg",
+   "img/org-bk3-3.jpg"
   ],
   "tags": [
    "אורן",
