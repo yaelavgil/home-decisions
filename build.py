@@ -1901,6 +1901,24 @@ header{padding:clamp(8px,1.6vw,12px) 4px 0}
 .cmi{display:flex;align-items:center;gap:7px;width:100%;text-align:start;background:none;border:0;padding:6px 6px;border-radius:9px;font:inherit;font-size:14px;font-weight:650;color:var(--ink);cursor:pointer}
 .cmi:hover{background:var(--brass-soft)}
 .cmi small{margin-inline-start:auto;color:var(--muted);font-weight:700}
+.triBtn .triBadge{background:#d9534f;color:#fff;border-radius:99px;font-size:11px;padding:1px 7px;margin-inline-start:4px}
+.triFull{position:fixed;inset:0;z-index:80;background:var(--bg);display:flex;flex-direction:column}.triFull[hidden]{display:none}
+.triHead{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1.5px solid var(--line);background:var(--paper)}.triHead b{font-size:18px}.triProg{margin-inline-start:auto;color:var(--ink-soft);font-weight:700}
+.triX{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line-2);background:var(--paper);font-size:18px;cursor:pointer}
+.triBar{height:5px;background:var(--line-2)}.triBar i{display:block;height:100%;background:var(--brass-d);transition:width .25s}
+.triBody{flex:1;overflow:auto;padding:18px 16px 28px;max-width:640px;width:100%;margin:0 auto;box-sizing:border-box}
+.triCat{display:flex;gap:14px;align-items:center}.triIc{font-size:44px;line-height:1}.triCat h2{margin:0;font-size:24px}.triCat small{color:var(--ink-soft)}
+.triStats{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.triStats span{background:var(--brass-soft);color:var(--brass-d);border-radius:99px;padding:3px 11px;font-size:13px;font-weight:700}
+.triThumbs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.triThumbs img{width:84px;height:84px;object-fit:contain;border-radius:10px;background:#fbf8f2;flex:none}
+.triNames{font-size:13px;color:var(--ink-soft);margin-top:6px}
+.triQ{font-weight:800;font-size:16px;margin:20px 0 10px}
+.triGrid,.triPrio{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.triB{display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 14px;border:1.5px solid var(--line-2);background:var(--paper);border-radius:14px;font:inherit;font-weight:750;font-size:16px;cursor:pointer;color:var(--ink);text-align:start}
+.triB .ti{font-size:22px}.triB:hover{border-color:var(--brass)}.triB.go,.triB.on{background:var(--brass-d);border-color:var(--brass-d);color:#fff}
+.triB.del{color:#8d4a3e}.triB.del.armed{background:#8d4a3e;border-color:#8d4a3e;color:#fff}.triB.cur{outline:2.5px solid var(--brass)}
+.triNav{display:flex;gap:10px;justify-content:space-between;margin-top:26px}.triNav .tbtn{min-height:44px}
+.triNote{color:var(--ink-soft);font-size:12.5px;margin-top:18px}
+.triDone{text-align:center;padding-top:30px}.triDone ul{list-style:none;padding:0;font-size:16px;line-height:2}
 .cmi .dot.parked{background:#b9b2a6}
 .cmFold>summary{list-style:none;cursor:pointer}.cmFold>summary::-webkit-details-marker{display:none}.cmFold>summary h5{display:inline-block;margin:0}.cmFold>summary::after{content:' ⌄';color:var(--ink-soft)}.cmFold[open]>summary::after{content:' ⌃'}
 .cmArch{margin:14px 0 4px;text-align:center}.cmArch button{font:inherit;font-size:13px;border:0;background:none;color:var(--ink-soft);text-decoration:underline;cursor:pointer;padding:8px 12px}
@@ -2953,7 +2971,7 @@ body:has(.cmpBar:not([hidden])) .qfabs{inset-block-end:calc(14px + env(safe-area
 </header>
 
 <div class="deck">
-  <div class="catrow"><button type="button" class="rcBtn" id="rcBtn" onclick="openRecents()" aria-label="נוספו לאחרונה">🕒 <span class="t">חדשים</span><b id="rcBadge" hidden></b></button><button type="button" class="spendMini" onclick="openSpend()" title="הוצאות על הלבשת הבית והחצר">💰 <b id="spendTot2"></b></button><button type="button" class="allcats prioBtn" onclick="menuMode='prio';toggleCatMenu(true)" title="סדר קטגוריות לפי דחיפות — מה לסגור ולהזמין קודם">🎯 <span>מה דחוף</span></button><button type="button" class="allcats" onclick="toggleCatMenu()">☰ <span>קטגוריות</span><span class="doneN" id="doneN"></span></button><div class="tabs" id="tabs"></div><div class="catMenu" id="catMenu" hidden></div></div>
+  <div class="catrow"><button type="button" class="rcBtn" id="rcBtn" onclick="openRecents()" aria-label="נוספו לאחרונה">🕒 <span class="t">חדשים</span><b id="rcBadge" hidden></b></button><button type="button" class="spendMini" onclick="openSpend()" title="הוצאות על הלבשת הבית והחצר">💰 <b id="spendTot2"></b></button><button type="button" class="allcats prioBtn" onclick="menuMode='prio';toggleCatMenu(true)" title="סדר קטגוריות לפי דחיפות — מה לסגור ולהזמין קודם">🎯 <span>מה דחוף</span></button><button type="button" class="allcats triBtn" id="triBtn" onclick="openTriage()" title="מעבר על הקטגוריות שעוד ממתינות להכרעה: הוזמנו / להזמין / ארכיון / מחיקה + דחיפות">🧭 <span>מעבר</span><b id="triN"></b></button><button type="button" class="allcats" onclick="toggleCatMenu()">☰ <span>קטגוריות</span><span class="doneN" id="doneN"></span></button><div class="tabs" id="tabs"></div><div class="catMenu" id="catMenu" hidden></div></div>
   <div class="tools">
     <div class="views" id="views">
     <button class="vbtn on" data-v="all" onclick="setView('all')">הכל<span class="vc" data-c="all"></span></button>
@@ -3474,6 +3492,7 @@ function tabsHTML(){
     b.onclick=()=>setCat(c.key);
     t.appendChild(b);
   });
+  try{ triUpdateBtn(); }catch(e){}
   const dn=document.getElementById('doneN'); if(dn){ dn.textContent='✓ '+done+' הוזמנו'; dn.style.display=done?'inline':'none'; }
   t.scrollLeft=keepScroll;
   const on=t.querySelector('.tab.on');
@@ -3987,7 +4006,7 @@ function prioDrop(e,targetKey,lv){
 }
 function cycleCatPrio(key){
   const c=CATS.find(x=>x.key===key); if(!c) return;
-  const cur=Number(c.prio)||0, nxt={0:1,1:2,2:3,3:0}[cur];
+  const cur=Number(c.prio)||0, nxt={0:1,1:2,2:3,3:4,4:0}[cur];
   setCatMeta(key,{prio:nxt}); renderCatMenu();
 }
 function pickCat(key,sub){
@@ -4013,13 +4032,13 @@ function renderCatMenu(){
   const item=c=>{ const n=ITEMS.filter(i=>i.cat===c.key&&!i.hidden).length, stt=catState(c), sg=catSuggs?catSuggs(c.key).length:0, b=brk[c.key]||{d:0,c:0,o:0};
     const subs=menuMode==='prio'?[]:(c.subs||[]).filter(x=>!q||hnorm(c.label).includes(nq)||hnorm(x).includes(nq));
     const pp=Number(c.prio)||0, dr=menuMode!=='prio'&&!menuQ.trim();
-    return `<div${dr?` draggable="true" ondragstart="prioDragStart(event,'${esc(c.key)}')" ondragend="prioDragEnd()" title="גררי לאזור הדחיפות למעלה"`:''}><button type="button" class="cmi"${c.desc?` title="${esc(c.desc)}"`:''} onclick="pickCat('${esc(c.key)}')"><span class="dot ${stt}"></span><span>${c.icon}</span><span class="pcyc" role="button" title="לחיצה משנה דחיפות: ⚪ ← 🔴 ← 🟠 ← 🟢" onclick="event.stopPropagation();cycleCatPrio('${esc(c.key)}')">${['⚪','🔴','🟠','🟢'][pp]}</span>${esc(c.label)}${sg?' 💡':''}<small class="cmb">${b.c?`<span class="cc c" title="נבחר — להזמין">🛒${b.c}</span>`:''}${b.o&&menuMode!=='prio'?`<span class="cc o" title="הוזמן">📦${b.o}</span>`:''}</small></button>`
+    return `<div${dr?` draggable="true" ondragstart="prioDragStart(event,'${esc(c.key)}')" ondragend="prioDragEnd()" title="גררי לאזור הדחיפות למעלה"`:''}><button type="button" class="cmi"${c.desc?` title="${esc(c.desc)}"`:''} onclick="pickCat('${esc(c.key)}')"><span class="dot ${stt}"></span><span>${c.icon}</span><span class="pcyc" role="button" title="לחיצה משנה דחיפות: ⚪ ← 🔴 ← 🟠 ← 🟢" onclick="event.stopPropagation();cycleCatPrio('${esc(c.key)}')">${PRIO_ICON[pp]}</span>${esc(c.label)}${sg?' 💡':''}<small class="cmb">${b.c?`<span class="cc c" title="נבחר — להזמין">🛒${b.c}</span>`:''}${b.o&&menuMode!=='prio'?`<span class="cc o" title="הוזמן">📦${b.o}</span>`:''}</small></button>`
       +(stt==='done'?`<button type="button" class="reopen" onclick="reopenCat('${esc(c.key)}')" title="להחזיר לממתין להחלטה — לקנות עוד או לרענן עם מוצרים חדשים">↩ להחזיר להחלטה</button>`:'')
       +(stt==='parked'?`<button type="button" class="reopen" onclick="unparkCat('${esc(c.key)}')" title="להחזיר לקטגוריות שמיועדות להזמנה">↩ להחזיר להזמנה</button>`:'')
       +(subs.length?(()=>{ const SH=shortSubs(subs); return `<details class="cmsubs"${q?' open':''}><summary>${subs.length} סוגים</summary><div>${subs.map(x=>`<button type="button" title="${esc(x)}" onclick="pickCat('${esc(c.key)}','${esc(x)}')">${esc(SH[x])}</button>`).join('')}</div></details>`; })():'')+`</div>`; };
   let body='';
   if(menuMode==='prio'){
-    const LV=[[1,'🔴 דחוף — לסגור ולהזמין קודם'],[2,'🟠 בקרוב'],[3,'🟢 אפשר לחכות'],[0,'⚪ עוד לא הוגדרה דחיפות']];
+    const LV=[[1,'🔴 דחוף — לסגור ולהזמין קודם'],[2,'🟠 בקרוב'],[3,'🟢 לא דחוף'],[4,'🔵 מתישהו'],[0,'⚪ עוד לא הוגדרה דחיפות']];
     const rank=c=>({pick:0,open:1}[catState(c)]??2);
     const chN=c=>ITEMS.filter(i=>i.cat===c.key&&!i.hidden&&!i.ordered&&i.decision==='chosen').length;
     const live=cats.filter(c=>catState(c)!=='done'&&catState(c)!=='parked'&&ITEMS.some(i=>i.cat===c.key&&!i.hidden));
@@ -4028,7 +4047,7 @@ function renderCatMenu(){
       const on=(brk[c.key]||{}).o||0;
       const hint=[st==='pick'?`🟡 נבחר — צריך להזמין${cn>1?' ('+cn+')':''}`:'', on?`<span class="phOrd">✓ כבר הוזמנו ${on} פריטים — הקטגוריה נשארת פתוחה להמשך</span>`:''].filter(Boolean).join(' · ');
       const k=esc(c.key);
-      return `<div class="prow" draggable="true" data-k="${k}" ondragstart="prioDragStart(event,'${k}')" ondragend="prioDragEnd()" ondragover="prioDragOver(event)" ondragleave="this.classList.remove('dropB','dropA')" ondrop="prioDrop(event,'${k}',${pr})"><span class="pgrip" title="גרירה לשינוי סדר / דחיפות">⋮⋮</span><span class="pPillWrap"><button type="button" class="pPill p${pr}" onclick="event.stopPropagation();prioPop=(prioPop==='${k}'?null:'${k}');renderCatMenu()" title="בחירת דרגת דחיפות">${['⚪','🔴','🟠','🟢'][pr]}</button>${prioPop===c.key?`<div class="pPop" onclick="event.stopPropagation()">${[[1,'🔴 דחוף'],[2,'🟠 בקרוב'],[3,'🟢 אפשר לחכות'],[0,'⚪ ללא דחיפות']].map(([v,l])=>`<button type="button" class="${v===pr?'on':''}" onclick="setCatPrio('${k}',${v})">${l}</button>`).join('')}</div>`:''}</span><div class="pmain">${item(c)}${hint?`<small class="phint">${hint}</small>`:''}</div><span class="pmv"><button type="button" title="למעלה" onclick="moveCatPrio('${k}',-1)">▲</button><button type="button" title="למטה" onclick="moveCatPrio('${k}',1)">▼</button></span></div>`; };
+      return `<div class="prow" draggable="true" data-k="${k}" ondragstart="prioDragStart(event,'${k}')" ondragend="prioDragEnd()" ondragover="prioDragOver(event)" ondragleave="this.classList.remove('dropB','dropA')" ondrop="prioDrop(event,'${k}',${pr})"><span class="pgrip" title="גרירה לשינוי סדר / דחיפות">⋮⋮</span><span class="pPillWrap"><button type="button" class="pPill p${pr}" onclick="event.stopPropagation();prioPop=(prioPop==='${k}'?null:'${k}');renderCatMenu()" title="בחירת דרגת דחיפות">${PRIO_ICON[pr]}</button>${prioPop===c.key?`<div class="pPop" onclick="event.stopPropagation()">${[[1,'🔴 דחוף'],[2,'🟠 בקרוב'],[3,'🟢 לא דחוף'],[4,'🔵 מתישהו'],[0,'⚪ ללא דחיפות']].map(([v,l])=>`<button type="button" class="${v===pr?'on':''}" onclick="setCatPrio('${k}',${v})">${l}</button>`).join('')}</div>`:''}</span><div class="pmain">${item(c)}${hint?`<small class="phint">${hint}</small>`:''}</div><span class="pmv"><button type="button" title="למעלה" onclick="moveCatPrio('${k}',-1)">▲</button><button type="button" title="למטה" onclick="moveCatPrio('${k}',1)">▼</button></span></div>`; };
     const sortFn=(a,b)=>((a.pord==null?1e9:+a.pord)-(b.pord==null?1e9:+b.pord))||rank(a)-rank(b)||chN(b)-chN(a)||a.label.localeCompare(b.label,'he');
     const liveV=prioHideOrd?live.filter(c=>!((brk[c.key]||{}).o)):live, hidOrd=live.length-liveV.length, ordN=live.filter(c=>(brk[c.key]||{}).o).length;
     window._prioLv=lv=>liveV.filter(c=>(Number(c.prio)||0)===lv).sort(sortFn);
@@ -4045,7 +4064,7 @@ function renderCatMenu(){
     sorted.forEach(c=>{ const L=c.label.trim()[0]||'#'; (byL[L]=byL[L]||[]).push(c); });
     body=Object.keys(byL).map(L=>`<div class="cmg"><h5>${esc(L)}</h5>${byL[L].map(item).join('')}</div>`).join('');
   }
-  if(menuMode!=='prio') body=`<div class="prioBar"><span>↕ גררי קטגוריה לכאן, או לחצי על העיגול שלידה לשינוי דחיפות:</span>${[[1,'🔴 דחוף'],[2,'🟠 בקרוב'],[3,'🟢 אפשר לחכות'],[0,'⚪ ללא']].map(([lv,l])=>`<div class="pz" ondragover="prioDragOver(event);this.classList.add('over')" ondragleave="this.classList.remove('over')" ondrop="this.classList.remove('over');prioDrop(event,null,${lv})">${l}</div>`).join('')}<button type="button" onclick="menuMode='prio';renderCatMenu()">🎯 סדר מלא</button></div>`+body;
+  if(menuMode!=='prio') body=`<div class="prioBar"><span>↕ גררי קטגוריה לכאן, או לחצי על העיגול שלידה לשינוי דחיפות:</span>${[[1,'🔴 דחוף'],[2,'🟠 בקרוב'],[3,'🟢 לא דחוף'],[4,'🔵 מתישהו'],[0,'⚪ ללא']].map(([lv,l])=>`<div class="pz" ondragover="prioDragOver(event);this.classList.add('over')" ondragleave="this.classList.remove('over')" ondrop="this.classList.remove('over');prioDrop(event,null,${lv})">${l}</div>`).join('')}<button type="button" onclick="menuMode='prio';renderCatMenu()">🎯 סדר מלא</button></div>`+body;
   if(!cats.length) body='<p class="docnote">לא נמצאה קטגוריה בשם הזה.</p>';
   if(menuState==='archive') body='<div class="cmg" style="column-span:all"><h5>🗄 ארכיון הקטגוריות — לא מופיעות ברשימה ובסינונים</h5>'+(ARCHIVED_CATS.length?ARCHIVED_CATS.filter(c=>!q||hnorm(c.label).includes(nq)).map(c=>`<div class="doneRow"><span class="cmi" style="cursor:default"><span>${c.icon}</span>${esc(c.label)}<small class="cmb">${ARCHIVED_ITEMS.filter(i=>i.cat===c.key).length} פריטים</small></span><button type="button" class="reopen" onclick="restoreCat('${esc(c.key)}')">↩ שחזור</button></div>`).join(''):'<p class="docnote">הארכיון ריק.</p>')+'</div>';
   m.innerHTML=`<div class="cmTop"><input id="cmQ" placeholder="🔍 חיפוש קטגוריה או נושא…" value="${esc(menuQ)}" oninput="menuQ=this.value;renderCatMenu();"><span class="seg2"><button type="button" class="${menuMode==='prio'?'on':''}" onclick="menuMode='prio';renderCatMenu()">🎯 לפי דחיפות</button><button type="button" class="${menuMode==='topic'?'on':''}" onclick="menuMode='topic';renderCatMenu()">🗂 לפי נושא</button><button type="button" class="${menuMode==='alpha'?'on':''}" onclick="menuMode='alpha';renderCatMenu()">א–ת</button></span><button type="button" class="cmi" style="width:auto" onclick="pickCat('all')">✦ הכל</button><button type="button" class="cmi" style="width:auto" onclick="openReorg()" title="איחוד, פיצול ותתי־קטגוריות">🧩 ארגון</button></div>
@@ -4534,6 +4553,86 @@ function deleteCat(key){
   renderCatMenu();
   undoToast('🗑 "'+c.label+'" נמחקה',()=>{ setCatMeta(key,{deleted:null}); renderCatMenu(); });
 }
+/* ===== מעבר על הקטגוריות: החלטה לכל קטגוריה (הוזמנו / להזמין + דחיפות / לא להזמנה / ארכיון / מחיקה) ===== */
+const PRIO_ICON=['⚪','🔴','🟠','🟢','🔵'], PRIO_NAME={1:'דחוף',2:'בקרוב',3:'לא דחוף',4:'מתישהו'};
+let tri=null;
+function triPending(all){
+  const go=GROUP_ORDER; const gi=c=>{ const i=go.indexOf(c.group||''); return i<0?99:i; };
+  return CATS.filter(c=>c.key!=='all'&&(catState(c)==='open'||catState(c)==='pick')&&(all||!c.tri)).sort((a,b)=>gi(a)-gi(b)||String(a.label).localeCompare(b.label,'he'));
+}
+function triUpdateBtn(){ const n=triPending().length, b=document.getElementById('triN'); if(b){ b.textContent=n?n:''; b.className=n?'triBadge':''; } }
+function openTriage(all,dry){
+  const q=triPending(all).map(c=>c.key); if(!q.length){ say('אין קטגוריות שממתינות להכרעה 🎉',2500); return; }
+  tri={q,i:0,hist:[],pick:null,delArm:false,dry:!!dry,total:q.length};
+  let el=document.getElementById('triFull'); if(!el){ el=document.createElement('div'); el.id='triFull'; el.className='triFull'; document.body.appendChild(el); }
+  el.hidden=false; document.body.style.overflow='hidden'; toggleCatMenu(false); renderTriage();
+}
+function closeTriage(){
+  const el=document.getElementById('triFull'); if(el) el.hidden=true; document.body.style.overflow=''; tri=null;
+  rebuild(); tabsHTML(); renderCatStrip(); RE(); triUpdateBtn();
+}
+function triSave(key,patch,label){
+  const c=CATS.find(x=>x.key===key); if(!c) return; const prev={};
+  Object.keys(patch).forEach(k=>prev[k]=(c[k]===undefined?null:c[k]));
+  tri.hist.push({key,prev,label}); Object.assign(c,patch);
+  shared.cats=shared.cats||{}; shared.cats[key]={...(shared.cats[key]||{}),key,...patch};
+  if(!tri.dry) fetch(`${DB}/picks/_catalog/cats/${encodeURIComponent(key)}.json`,{method:'PATCH',body:JSON.stringify({key,...patch})}).catch(()=>{});
+}
+function triNext(){ tri.i++; tri.pick=null; tri.delArm=false; renderTriage(); }
+function triPrev(){ if(tri.i>0){ tri.i--; tri.pick=null; tri.delArm=false; renderTriage(); } }
+function triUndo(){
+  const h=tri.hist.pop(); if(!h){ return; }
+  const c=CATS.find(x=>x.key===h.key); if(c) Object.assign(c,h.prev);
+  shared.cats[h.key]={...(shared.cats[h.key]||{}),key:h.key,...h.prev};
+  if(!tri.dry) fetch(`${DB}/picks/_catalog/cats/${encodeURIComponent(h.key)}.json`,{method:'PATCH',body:JSON.stringify({key:h.key,...h.prev})}).catch(()=>{});
+  const ix=tri.q.indexOf(h.key); if(ix>=0) tri.i=ix; tri.pick=null; tri.delArm=false; renderTriage();
+}
+function triDecide(kind,prio){
+  const key=tri.q[tri.i], c=CATS.find(x=>x.key===key); if(!c) return;
+  const ordN=ITEMS.filter(i=>i.cat===key&&i.ordered).length, now=Date.now();
+  if((kind==='archive'||kind==='delete')&&ordN){ say('בקטגוריה יש '+ordN+' פריטים שכבר הוזמנו (נספרים בהוצאות) — אפשר רק "הוזמנו"',4500); return; }
+  if(kind==='order'&&prio==null){ tri.pick='order'; renderTriage(); return; }
+  if(kind==='delete'&&!tri.delArm){ tri.delArm=true; renderTriage(); return; }
+  if(kind==='ordered') triSave(key,{closed:true,parked:null,tri:now},'📦 הוזמנו');
+  else if(kind==='order') triSave(key,{parked:null,prio:prio,tri:now},'🛒 להזמין · '+PRIO_ICON[prio]+' '+PRIO_NAME[prio]);
+  else if(kind==='park') triSave(key,{parked:true,tri:now},'⏸ לא להזמנה');
+  else if(kind==='archive') triSave(key,{archived:true,tri:now},'🗄 ארכיון');
+  else if(kind==='delete') triSave(key,{deleted:true,tri:now},'🗑 נמחקה');
+  triNext();
+}
+function renderTriage(){
+  const el=document.getElementById('triFull'); if(!el||!tri) return;
+  const total=tri.q.length, done=Math.min(tri.i,total);
+  if(tri.i>=total){
+    const by={}; tri.hist.forEach(h=>{ by[h.label]=(by[h.label]||0)+1; });
+    el.innerHTML=`<div class="triHead"><b>🧭 סיימנו את המעבר</b><button type="button" class="triX" onclick="closeTriage()" aria-label="סגירה">✕</button></div>
+      <div class="triBody"><div class="triDone"><div style="font-size:46px">✅</div><h2>עברנו על ${total} קטגוריות</h2>
+      <ul>${Object.keys(by).map(k=>`<li>${esc(k)} — <b>${by[k]}</b></li>`).join('')||'<li>לא שונה כלום</li>'}</ul>
+      <div class="triNav"><button type="button" class="tbtn" onclick="triUndo()"${tri.hist.length?'':' disabled'}>↩ ביטול ההחלטה האחרונה</button><button type="button" class="tbtn primary" onclick="closeTriage()">חזרה ללוח</button></div></div></div>`;
+    return;
+  }
+  const key=tri.q[tri.i], c=CATS.find(x=>x.key===key)||{label:key,icon:'📦'};
+  const its=ITEMS.filter(i=>i.cat===key&&!i.hidden), ordN=its.filter(i=>i.ordered).length, chN=its.filter(i=>!i.ordered&&i.decision==='chosen').length;
+  const thumbs=its.filter(i=>i.img).slice(0,6).map(i=>`<img src="${esc(i.img)}" alt="" title="${esc(String(i.name||'').replace(/<[^>]*>/g,''))}" loading="lazy">`).join('');
+  const names=its.slice(0,4).map(i=>nameParts(String(i.name||'').replace(/<[^>]*>/g,''))[0]).join(' · ');
+  const cur=Number(c.prio)||0;
+  const btn=(k,ic,lab,cls)=>`<button type="button" class="triB ${cls||''}${tri.pick&&k==='order'?' on':''}" onclick="triDecide('${k}')"><span class="ti">${ic}</span>${lab}</button>`;
+  const delB=tri.delArm?`<button type="button" class="triB del armed" onclick="triDecide('delete')"><span class="ti">🗑</span>בטוחה? כן, למחוק לגמרי</button>`:btn('delete','🗑','מחיקה','del');
+  el.innerHTML=`<div class="triHead"><b>🧭 מעבר על הקטגוריות</b><span class="triProg">${done+1} מתוך ${total}</span><button type="button" class="triX" onclick="closeTriage()" aria-label="סגירה — ההחלטות כבר נשמרו">✕</button></div>
+    <div class="triBar"><i style="width:${Math.round(done/total*100)}%"></i></div>
+    <div class="triBody">
+      <div class="triCat"><div class="triIc">${c.icon||'📦'}</div><div><h2>${esc(c.label)}</h2><small>${esc(c.group||'')}${c.desc&&c.desc!==c.label?' · '+esc(c.desc):''}</small></div></div>
+      <div class="triStats"><span>${its.length} פריטים</span>${chN?`<span>🛒 ${chN} נבחרו</span>`:''}${ordN?`<span>✓ ${ordN} הוזמנו</span>`:''}${cur?`<span>דחיפות נוכחית: ${PRIO_ICON[cur]} ${PRIO_NAME[cur]}</span>`:''}</div>
+      ${thumbs?`<div class="triThumbs">${thumbs}</div>`:''}${names?`<div class="triNames">${esc(names)}</div>`:''}
+      <div class="triQ">מה עם הקטגוריה הזו?</div>
+      <div class="triGrid">${btn('ordered','📦','הוזמנו')}${btn('order','🛒','להזמין','go')}${btn('park','⏸','לא להזמנה (בצד)')}${btn('archive','🗄','ארכיון')}${delB}</div>
+      ${tri.pick==='order'?`<div class="triQ">עד כמה דחוף?</div><div class="triPrio">${[1,2,3,4].map(p=>`<button type="button" class="triB p${p}${cur===p?' cur':''}" onclick="triDecide('order',${p})"><span class="ti">${PRIO_ICON[p]}</span>${PRIO_NAME[p]}</button>`).join('')}</div>`:''}
+      <div class="triNav"><button type="button" class="tbtn" onclick="triPrev()"${tri.i?'':' disabled'}>→ הקודמת</button><button type="button" class="tbtn" onclick="triUndo()"${tri.hist.length?'':' disabled'}>↩ ביטול</button><button type="button" class="tbtn" onclick="triNext()">דילוג ←</button></div>
+      <p class="triNote">כל החלטה נשמרת מיד. אפשר לצאת (✕) ולהמשיך אחר כך — קטגוריות שכבר עברנו עליהן לא יחזרו.</p>
+    </div>`;
+  const b=el.querySelector('.triBody'); if(b) b.scrollTop=0;
+}
+
 function restoreCat(key){ setCatMeta(key,{archived:null}); renderCatMenu(); say('↩ הקטגוריה חזרה לרשימה',2500); }
 function closeCat(key){
   const c=CATS.find(x=>x.key===key); if(!c) return; const prev=c.closed;
