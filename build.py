@@ -1901,6 +1901,9 @@ header{padding:clamp(8px,1.6vw,12px) 4px 0}
 .cmi{display:flex;align-items:center;gap:7px;width:100%;text-align:start;background:none;border:0;padding:6px 6px;border-radius:9px;font:inherit;font-size:14px;font-weight:650;color:var(--ink);cursor:pointer}
 .cmi:hover{background:var(--brass-soft)}
 .cmi small{margin-inline-start:auto;color:var(--muted);font-weight:700}
+.cmi .dot.parked{background:#b9b2a6}
+.cmFold>summary{list-style:none;cursor:pointer}.cmFold>summary::-webkit-details-marker{display:none}.cmFold>summary h5{display:inline-block;margin:0}.cmFold>summary::after{content:' ⌄';color:var(--ink-soft)}.cmFold[open]>summary::after{content:' ⌃'}
+.cmArch{margin:14px 0 4px;text-align:center}.cmArch button{font:inherit;font-size:13px;border:0;background:none;color:var(--ink-soft);text-decoration:underline;cursor:pointer;padding:8px 12px}
 .cmi .dot{width:8px;height:8px;border-radius:50%;background:#d98b7c;flex:none}.cmi .dot.pick{background:#d9b24f}.cmi .dot.done{background:#5f8f5c}
 .cmsubs{display:flex;flex-wrap:wrap;gap:4px;padding:0 6px 6px 6px}
 .cmsubs button{font:inherit;font-size:12px;border:1px solid var(--line-2);background:var(--paper);border-radius:99px;padding:2px 9px;cursor:pointer;color:var(--ink-soft)}
@@ -3274,7 +3277,8 @@ function rebuild(){
   st.custom.cats.forEach(c=>{if(c&&c.key)cm[c.key]={...(cm[c.key]||{}),...c};});
   Object.values(shared.cats||{}).forEach(c=>{if(c&&c.key)cm[c.key]={...(cm[c.key]||{}),...c};});
   ITEMS=Object.values(im).filter(i=>!i.deleted); CATS=Object.values(cm).filter(c=>c&&typeof c.label==='string'&&c.label); /* ghost entries in shared meta (e.g. a renamed category's leftover prio/order) have no label and used to crash every search */
-  { const _ar=new Set(CATS.filter(c=>c.archived).map(c=>c.key)); ARCHIVED_CATS=CATS.filter(c=>_ar.has(c.key)); ARCHIVED_ITEMS=ITEMS.filter(i=>_ar.has(i.cat)); CATS=CATS.filter(c=>!_ar.has(c.key)); ITEMS=ITEMS.filter(i=>!_ar.has(i.cat)); }
+  { const _del=new Set(CATS.filter(c=>c.deleted===true).map(c=>c.key)); if(_del.size){ CATS=CATS.filter(c=>!_del.has(c.key)); ITEMS=ITEMS.filter(i=>!_del.has(i.cat)); }
+  const _ar=new Set(CATS.filter(c=>c.archived).map(c=>c.key)); ARCHIVED_CATS=CATS.filter(c=>_ar.has(c.key)); ARCHIVED_ITEMS=ITEMS.filter(i=>_ar.has(i.cat)); CATS=CATS.filter(c=>!_ar.has(c.key)); ITEMS=ITEMS.filter(i=>!_ar.has(i.cat)); }
   /* a sub-category list the user edited in the app (stored in shared.cats) is the source of truth: names she deleted
      must not come back from the built-in list or from item data that still carries the old name */
   const _managed=new Set(Object.values(shared.cats||{}).filter(c=>c&&c.key&&c.subs!==undefined).map(c=>c.key));
@@ -3448,6 +3452,7 @@ function renderRejNote(){
 }
 function catState(c){
   if(c.key==='all') return 'all';
+  if(c.parked===true) return 'parked'; /* לא מיועדת להזמנה (ויתרתי / רק כדי להתקדם) — לא נספרת כממתינה */
   const its=ITEMS.filter(i=>i.cat===c.key&&!i.hidden);
   const ord=its.filter(i=>i.ordered).length, ch=its.filter(i=>!i.ordered&&i.decision==='chosen').length;
   if(c.closed===true) return 'done';
@@ -3562,6 +3567,7 @@ function chkMark(it,x){
   return m?`<span class="sTag ck ${c}" title="${m[1]}">${m[0]} ${m[1]}</span>`:'';
 }
 function refreshStripHTML(cat){
+  if(catState(cat)==='parked') return '';
   const its=ITEMS.filter(i=>i.cat===cat.key&&!i.hidden&&i.type==='product'&&!i.ordered&&(i.link||(i.stores&&i.stores.length)));
   if(!its.length) return '';
   const act=catReqs(cat.key).find(r=>r.reason==='refresh'&&(r.status==='pending'||r.status==='running'));
@@ -3784,7 +3790,7 @@ function renderCatStrip(){
   if(!cat){ el.style.display='none'; el.innerHTML=''; return; }
   const its=ITEMS.filter(i=>i.cat===cat.key&&!i.hidden);
   const ord=its.filter(i=>i.ordered).sort((a,b)=>(b.orderedAt||0)-(a.orderedAt||0));
-  const stt=catState(cat), chosenN=its.filter(i=>!i.ordered&&i.decision==='chosen').length, stLab={open:'🔴 ממתין להחלטה',pick:'🟡 נבחר — צריך להזמין'+(chosenN>1?' ('+chosenN+')':''),done:'🟢 נקנה'}[stt]||'';
+  const stt=catState(cat), chosenN=its.filter(i=>!i.ordered&&i.decision==='chosen').length, stLab={open:'🔴 ממתין להחלטה',pick:'🟡 נבחר — צריך להזמין'+(chosenN>1?' ('+chosenN+')':''),done:'🟢 נקנה',parked:'⏸ לא מיועדת להזמנה'}[stt]||'';
   const goal=cat.due?`🎯 יעד קנייה: <b>${fmtDate(cat.due)}</b> ${stt==='done'?'':dueRel(cat.due)}`:(cat.wishlist?'💭 Wishlist — בלי תאריך':'');
   const dn=docsList('cat_'+cat.key).length;
   const vc=viewCounts();
@@ -3793,11 +3799,13 @@ function renderCatStrip(){
   const menu=`<details class="more"><summary title="עוד פעולות בקטגוריה">⋯ עוד</summary><div class="moreBox">`
     +mi(`shareCat('${esc(cat.key)}')`,'🔗 שיתוף הקטגוריה')
     +mi(`setQpMode(${!qpMode})`,qpMode?'✓ שיוך מהיר למקומות (פעיל)':'⚡ שיוך מהיר למקומות')
-    +(stt!=='done'?mi(`closeCat('${esc(cat.key)}')`,'✅ סימון הקטגוריה כהוזמנה (סיימתי)'):'')
+    +(stt!=='done'&&stt!=='parked'?mi(`closeCat('${esc(cat.key)}')`,'✅ סימון הקטגוריה כהוזמנה (סיימתי)'):'')
+    +(stt==='parked'?mi(`unparkCat('${esc(cat.key)}')`,'↩ להחזיר להזמנה'):mi(`parkCat('${esc(cat.key)}')`,'⏸ לא רלוונטית להזמנה (נשארת נגישה)'))
     +mi(`askRefresh('${esc(cat.key)}','check')`,'🔄 בדיקת מחירים וחנויות')
     +mi(`openCatSettings('${esc(cat.key)}')`,'⚙ הגדרות הקטגוריה')
     +mi(`openReorg()`,'🧩 איחוד / פיצול קטגוריות')
-    +mi(`archiveCat('${esc(cat.key)}')`,'🗄 מחיקת הקטגוריה (נשמרת בארכיון)')
+    +mi(`archiveCat('${esc(cat.key)}')`,'🗄 העברה לארכיון (לא תופיע בתפריט)')
+    +mi(`deleteCat('${esc(cat.key)}')`,'🗑 מחיקה לגמרי')
     +mi(`openSubMgr('${esc(cat.key)}')`,subsN?'✎ ניהול תתי־קטגוריות':'＋ הוספת תת־קטגוריה')
     +(fs.length?mi(`openFeatDlg('${esc(cat.key)}')`,'🏷 שיוך מהיר של פיצ\'רים'+(miss?` (${miss} חסרים)`:'')):'')
     +mi(`openFeatMgr('${esc(cat.key)}')`,fs.length?'⚙ ניהול פיצ\'רים':'＋ פיצ\'רים / לייבלים')
@@ -3997,23 +4005,24 @@ function renderCatMenu(){
      לתחילת השדה, ו"יעל" נכתב "לעי". */
   const hadFocus=document.activeElement&&document.activeElement.id==='cmQ';
   const caret=hadFocus?document.activeElement.selectionStart:null;
-  const allCats=CATS.filter(c=>c.key!=='all'); const stc={open:0,pick:0,done:0}; let remChoose=0, remOrder=0; const brk={};
+  const allCats=CATS.filter(c=>c.key!=='all'); const stc={open:0,pick:0,done:0,parked:0}; let remChoose=0, remOrder=0; const brk={};
   allCats.forEach(c=>{ stc[catState(c)]++; const its=ITEMS.filter(i=>i.cat===c.key&&!i.hidden); const b={d:0,c:0,o:0}; its.forEach(i=>{ const t=itemStatus(i); if(t==='discuss')b.d++; else if(t==='chosen')b.c++; else if(t==='ordered')b.o++; }); brk[c.key]=b; remChoose+=catState(c)==='open'?1:0; remOrder+=b.c; });
   const nq=hnorm(q);
   const itemHit=c=>ITEMS.some(i=>i.cat===c.key&&!i.hidden&&hnorm(i.name).includes(nq));
-  const cats=allCats.filter(c=>!menuState||catState(c)===menuState).filter(c=>!q||hnorm(c.label).includes(nq)||hnorm(c.group).includes(nq)||(c.subs||[]).some(x=>hnorm(x).includes(nq))||itemHit(c));
+  const cats=allCats.filter(c=>menuState?catState(c)===menuState:(q||catState(c)!=='parked')).filter(c=>!q||hnorm(c.label).includes(nq)||hnorm(c.group).includes(nq)||(c.subs||[]).some(x=>hnorm(x).includes(nq))||itemHit(c));
   const item=c=>{ const n=ITEMS.filter(i=>i.cat===c.key&&!i.hidden).length, stt=catState(c), sg=catSuggs?catSuggs(c.key).length:0, b=brk[c.key]||{d:0,c:0,o:0};
     const subs=menuMode==='prio'?[]:(c.subs||[]).filter(x=>!q||hnorm(c.label).includes(nq)||hnorm(x).includes(nq));
     const pp=Number(c.prio)||0, dr=menuMode!=='prio'&&!menuQ.trim();
     return `<div${dr?` draggable="true" ondragstart="prioDragStart(event,'${esc(c.key)}')" ondragend="prioDragEnd()" title="גררי לאזור הדחיפות למעלה"`:''}><button type="button" class="cmi"${c.desc?` title="${esc(c.desc)}"`:''} onclick="pickCat('${esc(c.key)}')"><span class="dot ${stt}"></span><span>${c.icon}</span><span class="pcyc" role="button" title="לחיצה משנה דחיפות: ⚪ ← 🔴 ← 🟠 ← 🟢" onclick="event.stopPropagation();cycleCatPrio('${esc(c.key)}')">${['⚪','🔴','🟠','🟢'][pp]}</span>${esc(c.label)}${sg?' 💡':''}<small class="cmb">${b.c?`<span class="cc c" title="נבחר — להזמין">🛒${b.c}</span>`:''}${b.o&&menuMode!=='prio'?`<span class="cc o" title="הוזמן">📦${b.o}</span>`:''}</small></button>`
       +(stt==='done'?`<button type="button" class="reopen" onclick="reopenCat('${esc(c.key)}')" title="להחזיר לממתין להחלטה — לקנות עוד או לרענן עם מוצרים חדשים">↩ להחזיר להחלטה</button>`:'')
+      +(stt==='parked'?`<button type="button" class="reopen" onclick="unparkCat('${esc(c.key)}')" title="להחזיר לקטגוריות שמיועדות להזמנה">↩ להחזיר להזמנה</button>`:'')
       +(subs.length?(()=>{ const SH=shortSubs(subs); return `<details class="cmsubs"${q?' open':''}><summary>${subs.length} סוגים</summary><div>${subs.map(x=>`<button type="button" title="${esc(x)}" onclick="pickCat('${esc(c.key)}','${esc(x)}')">${esc(SH[x])}</button>`).join('')}</div></details>`; })():'')+`</div>`; };
   let body='';
   if(menuMode==='prio'){
     const LV=[[1,'🔴 דחוף — לסגור ולהזמין קודם'],[2,'🟠 בקרוב'],[3,'🟢 אפשר לחכות'],[0,'⚪ עוד לא הוגדרה דחיפות']];
     const rank=c=>({pick:0,open:1}[catState(c)]??2);
     const chN=c=>ITEMS.filter(i=>i.cat===c.key&&!i.hidden&&!i.ordered&&i.decision==='chosen').length;
-    const live=cats.filter(c=>catState(c)!=='done'&&ITEMS.some(i=>i.cat===c.key&&!i.hidden));
+    const live=cats.filter(c=>catState(c)!=='done'&&catState(c)!=='parked'&&ITEMS.some(i=>i.cat===c.key&&!i.hidden));
     const doneN=cats.filter(c=>catState(c)==='done').length;
     const row=c=>{ const pr=Number(c.prio)||0, st=catState(c), cn=chN(c);
       const on=(brk[c.key]||{}).o||0;
@@ -4024,7 +4033,8 @@ function renderCatMenu(){
     const liveV=prioHideOrd?live.filter(c=>!((brk[c.key]||{}).o)):live, hidOrd=live.length-liveV.length, ordN=live.filter(c=>(brk[c.key]||{}).o).length;
     window._prioLv=lv=>liveV.filter(c=>(Number(c.prio)||0)===lv).sort(sortFn);
     body=(ordN?`<label class="prioOpt"><input type="checkbox" ${prioHideOrd?'checked':''} onchange="prioHideOrd=this.checked;try{localStorage.setItem('prioHideOrd',this.checked?'1':'')}catch(e){}renderCatMenu()"> הסתר קטגוריות שכבר הוזמן בהן משהו (${ordN})</label>`:'')+LV.map(([lv,lab])=>{ const arr=window._prioLv(lv); if(!arr.length&&lv===0) return ''; return `<div class="cmg" ondragover="prioDragOver(event)" ondrop="prioDrop(event,null,${lv})"><h5>${lab} <small>(${arr.length})</small></h5>${arr.length?arr.map(row).join(''):'<div class="pEmpty">גררי לכאן קטגוריה</div>'}</div>`; }).join('')
-      +(doneN?`<div class="cmg"><h5>✅ הוזמנו / הושלמו (${doneN}) <small>— לחיצה על ↩ מחזירה לממתין להחלטה</small></h5>${cats.filter(c=>catState(c)==='done').map(c=>`<div class="doneRow"><button type="button" class="cmi" onclick="pickCat('${esc(c.key)}')"><span>${c.icon}</span>${esc(c.label)}<small class="cmb"><span class="cc o">✓ הוזמנו ${(brk[c.key]||{}).o||0}</span></small></button><button type="button" class="reopen" onclick="reopenCat('${esc(c.key)}')" title="להחזיר לממתין להחלטה — לקנות עוד או לרענן עם מוצרים חדשים">↩ להחלטה</button></div>`).join('')}</div>`:'')
+      +(doneN?`<details class="cmg cmFold"${menuState==='done'?' open':''}><summary><h5>✅ הוזמנו / הושלמו (${doneN}) <small>— ↩ מחזירה לממתין להחלטה</small></h5></summary>${cats.filter(c=>catState(c)==='done').map(c=>`<div class="doneRow"><button type="button" class="cmi" onclick="pickCat('${esc(c.key)}')"><span>${c.icon}</span>${esc(c.label)}<small class="cmb"><span class="cc o">✓ הוזמנו ${(brk[c.key]||{}).o||0}</span></small></button><button type="button" class="reopen" onclick="reopenCat('${esc(c.key)}')" title="להחזיר לממתין להחלטה — לקנות עוד או לרענן עם מוצרים חדשים">↩ להחלטה</button></div>`).join('')}</details>`:'')
+      +(()=>{ const pk=allCats.filter(c=>catState(c)==='parked'&&(!q||hnorm(c.label).includes(nq)||hnorm(c.group).includes(nq))); if(!pk.length||(menuState&&menuState!=='parked')) return ''; return `<details class="cmg cmFold"${(menuState==='parked'||q)?' open':''}><summary><h5>⏸ לא מיועדות להזמנה (${pk.length}) <small>— נשארות נגישות, ↩ מחזירה להזמנה</small></h5></summary>${pk.map(c=>`<div class="doneRow"><button type="button" class="cmi" onclick="pickCat('${esc(c.key)}')"><span>${c.icon}</span>${esc(c.label)}<small class="cmb">${ITEMS.filter(i=>i.cat===c.key&&!i.hidden).length} פריטים</small></button><button type="button" class="reopen" onclick="unparkCat('${esc(c.key)}')" title="להחזיר לקטגוריות שמיועדות להזמנה">↩ להזמנה</button></div>`).join('')}</details>`; })()
       +'<p class="docnote">💡 לחצי על העיגול הצבעוני כדי לבחור דרגת דחיפות, או גררי קטגוריה (⋮⋮) למקום אחר — גם בתוך אותה דרגה. בנייד: החצים ▲▼.</p>';
   } else if(menuMode==='topic'){
     const groups={}; cats.forEach(c=>{ (groups[c.group||'אחר']=groups[c.group||'אחר']||[]).push(c); });
@@ -4043,11 +4053,11 @@ function renderCatMenu(){
       <button type="button" class="${menuState==='open'?'on':''}" onclick="menuState=menuState==='open'?null:'open';renderCatMenu()">🔴 ממתינות להחלטה <b>${stc.open}</b></button>
       <button type="button" class="${menuState==='pick'?'on':''}" onclick="menuState=menuState==='pick'?null:'pick';renderCatMenu()">🟡 נבחר, צריך להזמין <b>${stc.pick}</b></button>
       <button type="button" class="${menuState==='done'?'on':''}" onclick="menuState=menuState==='done'?null:'done';renderCatMenu()">🟢 הוזמנו <b>${stc.done}</b></button>
-      ${ARCHIVED_CATS.length?`<button type="button" class="${menuState==='archive'?'on':''}" onclick="menuState=menuState==='archive'?null:'archive';renderCatMenu()">🗄 ארכיון <b>${ARCHIVED_CATS.length}</b></button>`:''}
+      ${stc.parked?`<button type="button" class="${menuState==='parked'?'on':''}" onclick="menuState=menuState==='parked'?null:'parked';renderCatMenu()">⏸ לא להזמנה <b>${stc.parked}</b></button>`:''}
       ${(menuState||menuQ.trim())?`<button type="button" class="cmClear" onclick="clearMenuFilters()">✕ ניקוי הסינון</button>`:''}
       <span class="cmTot">🛒 ${remOrder} פריטים נבחרו ועוד לא הוזמנו</span></div>
-    ${menuState||menuQ.trim()?`<div class="cmNow">מוצג בתפריט: ${menuState?({open:'🔴 ממתינות להחלטה',pick:'🟡 נבחר, צריך להזמין',done:'🟢 הוזמנו',archive:'🗄 ארכיון'}[menuState]):''}${menuState&&menuQ.trim()?' · ':''}${menuQ.trim()?'חיפוש ״'+esc(menuQ.trim())+'״':''} — ${cats.length} קטגוריות</div>`:''}
-    <div class="cmCols">${body}</div>`;
+    ${menuState||menuQ.trim()?`<div class="cmNow">מוצג בתפריט: ${menuState?({open:'🔴 ממתינות להחלטה',pick:'🟡 נבחר, צריך להזמין',done:'🟢 הוזמנו',parked:'⏸ לא מיועדות להזמנה',archive:'🗄 ארכיון'}[menuState]):''}${menuState&&menuQ.trim()?' · ':''}${menuQ.trim()?'חיפוש ״'+esc(menuQ.trim())+'״':''} — ${cats.length} קטגוריות</div>`:''}
+    <div class="cmCols">${body}</div>${ARCHIVED_CATS.length&&menuState!=='archive'?`<div class="cmArch"><button type="button" onclick="menuState='archive';renderCatMenu()">🗄 ארכיון הקטגוריות (${ARCHIVED_CATS.length})</button></div>`:''}`;
   const qi=document.getElementById('cmQ');
   if(qi&&hadFocus){ qi.focus(); const p=caret==null?qi.value.length:caret; try{qi.setSelectionRange(p,p);}catch(e){} }
 }
@@ -4502,6 +4512,27 @@ function archiveCat(key){
   if(wasSel){ selCats.delete(key); syncHash(); buildChips(); tabsHTML(); RE(true); window.scrollTo({top:0,behavior:'smooth'}); }
   renderCatMenu();
   undoToast('🗄 "'+c.label+'" הועברה לארכיון',()=>{ setCatMeta(key,{archived:null}); renderCatMenu(); });
+}
+function parkCat(key){
+  const c=CATS.find(x=>x.key===key); if(!c) return; const prev=c.parked;
+  setCatMeta(key,{parked:true}); renderCatMenu();
+  undoToast('⏸ "'+c.label+'" הועברה ללא מיועדות להזמנה',()=>{ setCatMeta(key,{parked:prev===undefined?null:prev}); renderCatMenu(); });
+}
+function unparkCat(key){
+  const c=CATS.find(x=>x.key===key); if(!c) return; const prev=c.parked;
+  setCatMeta(key,{parked:null}); renderCatMenu();
+  undoToast('↩ "'+c.label+'" חזרה להזמנה',()=>{ setCatMeta(key,{parked:prev===undefined?null:prev}); renderCatMenu(); });
+}
+function deleteCat(key){
+  const c=CATS.find(x=>x.key===key); if(!c) return;
+  if(ITEMS.some(i=>i.cat===key&&i.ordered)){ say('בקטגוריה יש פריטים שכבר הוזמנו (הם נספרים בהוצאות) — אי אפשר למחוק אותה. אפשר לסמן אותה כהוזמנה או להעביר לארכיון',5500); return; }
+  const n=ITEMS.filter(i=>i.cat===key&&!i.hidden).length;
+  if(!confirm('למחוק לגמרי את "'+c.label+'"'+(n?' ואת '+n+' הפריטים שבה':'')+'?\nהיא לא תופיע בשום מקום באפליקציה. אם רק רוצה להסתיר — עדיף "העברה לארכיון".')) return;
+  const wasSel=selCats.has(key);
+  setCatMeta(key,{deleted:true});
+  if(wasSel){ selCats.delete(key); syncHash(); buildChips(); tabsHTML(); RE(true); window.scrollTo({top:0,behavior:'smooth'}); }
+  renderCatMenu();
+  undoToast('🗑 "'+c.label+'" נמחקה',()=>{ setCatMeta(key,{deleted:null}); renderCatMenu(); });
 }
 function restoreCat(key){ setCatMeta(key,{archived:null}); renderCatMenu(); say('↩ הקטגוריה חזרה לרשימה',2500); }
 function closeCat(key){
