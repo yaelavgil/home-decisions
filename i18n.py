@@ -10,6 +10,13 @@ DEFAULT_LOCALE = "he"
 # --- message IDs (constants) -------------------------------------------------------------------
 GROUP_BATHROOM = "group.bathroom"
 PLACE_MASTER_BATH = "place.master_bath"
+PLACE_KIDS_BATH = "place.kids_bath"
+
+# 18.12.2026: one merged bathroom-seating category (benches + stools + side stools), split by room
+CATEGORY_BATH_SEATING_LABEL = "category.bath_seating.label"
+SUB_BATH_SEATING_PARENTS = "sub.bath_seating.parents"
+SUB_BATH_SEATING_KIDS = "sub.bath_seating.kids"
+SUB_BATH_SEATING_BOTH = "sub.bath_seating.both"
 
 CATEGORY_BATH_SIDE_STOOL = "category.bath_side_stool"
 CATEGORY_BATH_SIDE_STOOL_LABEL = "category.bath_side_stool.label"
@@ -51,6 +58,11 @@ MESSAGES = {
         CATEGORY_DANNY_DESK_DESC: "שולחן לדני — כתיבה ואיפור (שולחן + מראה)",
         GROUP_BATHROOM: "אמבטיה",
         PLACE_MASTER_BATH: "חדר רחצה הורים",
+        PLACE_KIDS_BATH: "חדר רחצה ילדים",
+        CATEGORY_BATH_SEATING_LABEL: "ספסלים, שרפרפים וסטולים לחדר רחצה",
+        SUB_BATH_SEATING_PARENTS: "חדר רחצה הורים",
+        SUB_BATH_SEATING_KIDS: "חדר רחצה ילדים",
+        SUB_BATH_SEATING_BOTH: "מתאים לשניהם — הורים או ילדים",
         CATEGORY_BATH_SIDE_STOOL: "שרפרף צד ליד האמבטיה",
         CATEGORY_BATH_SIDE_STOOL_LABEL: "שרפרף צד ליד האמבטיה (נר, מלח וספר)",
         SUB_BATH_SIDE_STOOL_BUDGET: "זולים — עד ~₪400",

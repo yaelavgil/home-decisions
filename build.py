@@ -1403,7 +1403,10 @@ TEAKB=[
   "קטן ומעוצב — חדר רחצה הורים (באלי)","חדר רחצה הורים (בלבד)"),
 ]
 for k in TEAKB:
-    DATA.append({"id":k[0],"cat":"ספסל טיק","sub":k[7],"type":"product","name":k[1],"price":k[2],"link":k[3],"img":k[4][0],"imgs":k[4],"tags":k[5],"desc":k[6],"loc":k[8]+" · ספסל אחד לכל חדר (בוחרים שניים בקטגוריה) · מידות החדרים והמרווח ליד האמבטיה לא מופיעים בתוכניות — לאמת"})
+    _room = "both" if ("מתאים לשניהם" in k[8] or ("הורים" in k[8] and "ילדים" in k[8] and "כללי" not in k[8])) else ("kids" if "ילדים" in k[8] else "parents")
+    _sub = {"both":t(i18n.SUB_BATH_SEATING_BOTH),"kids":t(i18n.SUB_BATH_SEATING_KIDS),"parents":t(i18n.SUB_BATH_SEATING_PARENTS)}[_room]
+    _pl = {"both":[t(i18n.PLACE_MASTER_BATH),t(i18n.PLACE_KIDS_BATH)],"kids":[t(i18n.PLACE_KIDS_BATH)],"parents":[t(i18n.PLACE_MASTER_BATH)]}[_room]
+    DATA.append({"id":k[0],"cat":"ספסל טיק","sub":_sub,"places":_pl,"type":"product","name":k[1],"price":k[2],"link":k[3],"img":k[4][0],"imgs":k[4],"tags":k[5],"desc":k[6],"loc":k[8]+" · ספסל אחד לכל חדר (בוחרים שניים בקטגוריה) · מידות החדרים והמרווח ליד האמבטיה לא מופיעים בתוכניות — לאמת"})
 for _d in DATA:
     if _d["id"]=="TB16": _d["loc"]="חדר רחצה הורים (אמבטיה) · משלים — נבחר יחד עם הספסל, לא במקומו · רוחב האמבטיה בחדר ההורים לא מופיע בתוכניות — לאמת שנכנס בטווח 75–109.5 ס״מ"
 # --- Wheeled bases for appliances (big fridge, small fridge, washer, dryer) — researched 11.10.2026. Prices from store pages (Amazon items include AmazonGlobal shipping; custom items include an ESTIMATED metalworker frame, see parts). Rated loads are maker/importer claims.
@@ -1612,7 +1615,7 @@ CATS=[{"key":"all","label":"הכול","icon":"✦","slug":"all"},
       {"key":"ארון הזזה עם מראה לדני","label":"ארון הזזה עם מראה לדני — חדר ארונות","icon":"🪞","slug":"danny-wardrobe","group":"חדרי שינה וילדים","multi":True,"subs":["זולים (עד ~₪3,400 כולל הובלה והרכבה)","יקרים יותר (₪3,400+ כולל הובלה והרכבה)"]},
       {"key":"ארונות לחדרי הילדים","label":"ארונות לחדרי הילדים","icon":"🚪","slug":"kids-wardrobes","subs":["ארונות פתיחה","ארונות הזזה"]},
       {"key":"זרועות לטלוויזיה","label":"זרועות לטלוויזיה","icon":"📺","slug":"tv-arms"},
-      {"key":"ספסל טיק","label":"ספסל טיק","icon":"🪵","slug":"teak-bench","group":"אמבטיה","multi":True,"subs":["80 ס״מ — חדר רחצה ילדים","קטן — ילדים / כללי (עד ~60 ס״מ)","קטן ומעוצב — חדר רחצה הורים (באלי)"]},
+      {"key":"ספסל טיק","label":t(i18n.CATEGORY_BATH_SEATING_LABEL),"icon":"🪵","slug":"teak-bench","group":"אמבטיה","multi":True,"subs":[t(i18n.SUB_BATH_SEATING_PARENTS),t(i18n.SUB_BATH_SEATING_KIDS),t(i18n.SUB_BATH_SEATING_BOTH)]},
       {"key":"בסיס על גלגלים","label":"בסיס על גלגלים","icon":"🛞","slug":"appliance-bases","group":"מטבח","multi":True,"subs":["מקרר גדול","מקרר קטן","מכונת כביסה","מייבש"]},
       {"key":"ריהוט מרפסת עליונה","label":"ריהוט למרפסת העליונה","icon":"☕","slug":"upper-balcony","group":"חוץ ופרגולה","multi":True,"subs":["פינת ישיבה (כורסאות + שולחן)","שזלונג / מרבץ / פוף רביצה (להתכרבל)","שולחן עבודה / ברים לליד הלפטופ","ספה / ספסל חוץ","שולחן צד / שרפרף / מאפרה"]},
       {"key":"שולחן אוכל לפרגולה","label":"שולחן אוכל לפרגולה","icon":"🍽️","slug":"pergola-dining","group":"חוץ ופרגולה","multi":True,"subs":["נפתח — עץ","נפתח — אלומיניום","קבוע / מתקפל"]},
@@ -1635,9 +1638,7 @@ CATS=[{"key":"all","label":"הכול","icon":"✦","slug":"all"},
       # barely exists in Israel -- the market is 20-40 cm -- so the category is mostly folding stools that
       # go flat to 3-4 cm and open to 20-40.
       {"key":"דרגשים לחדר רחצה","label":"דרגשים והדומים לחדר רחצה","icon":"🪜","slug":"bath-stools","group":"אמבטיה","multi":True,"subs":["קשיח ומעוצב — עץ מלא, עד 15 ס״מ","קשיח ונמוך — בלי מנגנון","מתקפל — נכנס שטוח מתחת לארון","טלסקופי — לישיבה, לא לעמידה"]},
-      # 11.12.2026: small round side stool next to the parents' tub (candle, bath salts, a book) -- inspired by Yael's photo.
-      # Separate from teak-bench (sitting/towels). Data: bath-side-stool.json + enrich/bath-side-stool.json
-      {"key":t(i18n.CATEGORY_BATH_SIDE_STOOL),"label":t(i18n.CATEGORY_BATH_SIDE_STOOL_LABEL),"icon":"🕯️","slug":"bath-side-stool","group":t(i18n.GROUP_BATHROOM),"multi":True,"subs":[t(i18n.SUB_BATH_SIDE_STOOL_BUDGET),t(i18n.SUB_BATH_SIDE_STOOL_MIDDLE),t(i18n.SUB_BATH_SIDE_STOOL_PREMIUM)]},
+      # 18.12.2026: the side-stool category (bath-side-stool) was merged into teak-bench (benches/stools/side stools, split by room). Its items keep their ids.
       # 11.12.2026: chunky natural rug for the parents' bathroom (from Yael's inspiration photo). Data: bath-rug.json + enrich/bath-rug.json
       {"key":"שטיח לחדר רחצה הורים","label":t(i18n.CATEGORY_BATH_RUG_LABEL),"desc":t(i18n.CATEGORY_BATH_RUG_DESC),"icon":"🧶","slug":"bath-rug","group":"אמבטיה","multi":True,"subs":["כביסה במכונה — שורד חדר רחצה","מראה חבל וג׳וט — זהירות מלחות"]},
       {"key":"שערי כדורגל לגור","label":"שני שערי כדורגל לגור","icon":"⚽","slug":"football-goals","group":"חוץ ופרגולה","multi":True,"subs":["זוגות בתוך התקציב","מעל התקציב — מה ₪500 לא קונה","רשתות כלבו — מחיר טוב, מפרט ריק"]},
@@ -6560,8 +6561,8 @@ for _o in json.load(open(os.path.join(REPO,"bath-stools.json"),encoding="utf-8")
 _bss=json.load(open(os.path.join(REPO,"enrich","bath-side-stool.json"),encoding="utf-8"))
 for _o in json.load(open(os.path.join(REPO,"bath-side-stool.json"),encoding="utf-8")):
     _x=_bss["items"].get(_o["id"],{})
-    _o["cat"]=t(i18n.CATEGORY_BATH_SIDE_STOOL); _o["type"]="product"
-    for _f in ("sub","loc"): _o[_f]=resolve(_o[_f])
+    _o["cat"]="ספסל טיק"; _o["type"]="product"
+    _o["loc"]=resolve(_o["loc"]); _o["sub"]=t(i18n.SUB_BATH_SEATING_PARENTS)
     _o["places"]=[resolve(_p) for _p in _o["places"]]
     _o["criteria"]=_bss["criteria"]
     for _k in ("specs","stores","pick","pickWhy","points"):
