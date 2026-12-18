@@ -34,6 +34,9 @@ CATEGORY_DRUM_SPEAKER_LABEL = "category.drum_speaker.label"
 CATEGORY_DRUM_SPEAKER_DESC = "category.drum_speaker.desc"
 CATEGORY_DANNY_CHAIR_LABEL = "category.danny_chair.label"
 CATEGORY_DANNY_CHAIR_DESC = "category.danny_chair.desc"
+CATEGORY_DANNY_CHAIR_DETAILS = "category.danny_chair.details"
+PLACE_DANNY_ROOM = "place.danny_room"
+PLACE_PARENTS_CLOSET = "place.parents_closet"
 CATEGORY_PANTRY_ORG_LABEL = "category.pantry_org.label"
 CATEGORY_PANTRY_ORG_DESC = "category.pantry_org.desc"
 EXPORT_PAGE_NAME = "ui.export_page.name"
@@ -49,8 +52,11 @@ MESSAGES = {
         CATEGORY_BATH_RUG_DESC: "שטיחון יציאה מהאמבטיה — חדר רחצה הורים · מראה אריג עבה וטבעי · 50–90×80–160 · כביסה/לחות",
         CATEGORY_DRUM_SPEAKER_LABEL: "רמקול למגבר תופים",
         CATEGORY_DRUM_SPEAKER_DESC: "רמקול למגבר תופים — לערכת Donner DED-70 של הבן",
-        CATEGORY_DANNY_CHAIR_LABEL: "כסא־כורסא לדני",
-        CATEGORY_DANNY_CHAIR_DESC: "כסא־כורסא לדני — איפור, לימודים וישיבה בממ״ד",
+        CATEGORY_DANNY_CHAIR_LABEL: "כסא איפור",
+        CATEGORY_DANNY_CHAIR_DESC: "כיסא נוח ומעוצב לשולחן האיפור והלימודים של דני — וגם לישיבה בממ״ד",
+        CATEGORY_DANNY_CHAIR_DETAILS: "מיועד לשולחן בגובה 74–78 ס״מ: מושב 44–48, רוחב עד כ־62 ס״מ, ועדיף ידיות נמוכות או בלי ידיות כדי שייכנס מתחת למשטח.\nבממ״ד של דני (290×331 ס״מ) יש מעט מקום פנוי — תריס החלון נפתח פנימה והדלת סוחטת רבע עיגול, אז לא מציבים שם.\nאפשרות נוספת: חדר ארונות הורים, אם יהיה שם שולחן איפור.",
+        PLACE_DANNY_ROOM: "חדר ילדים — דני",
+        PLACE_PARENTS_CLOSET: "חדר ארונות הורים",
         CATEGORY_PANTRY_ORG_LABEL: "ארגון מגירות המטבח",
         CATEGORY_PANTRY_ORG_DESC: "ארגון מגירות המטבח (מזווה · אפייה · צלחות)",
         CATEGORY_DANNY_DESK_LABEL: "שולחן כתיבה ואיפור לדני",

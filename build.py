@@ -1580,7 +1580,7 @@ CATS=[{"key":"all","label":"הכול","icon":"✦","slug":"all"},
       {"key":"תליה זמנית","label":"תליה זמנית","icon":"🧥","slug":"hanging"},
       {"key":"שולחן לדני","label":t(i18n.CATEGORY_DANNY_DESK_LABEL),"desc":t(i18n.CATEGORY_DANNY_DESK_DESC),"icon":"💄","slug":"danny-desk","group":"חדרי שינה וילדים","multi":True,"subs":["שולחן + מראה מוארת מובנית","שולחן + מראה LED נפרדת","שידה / קונסולה עם אחסון","מראה משולשת מתקפלת מוארת","כיסא / שרפרף לפינת איפור","ידיות / כפתורים להחלפה"]},
       {"key":"שולחן לימודים לדני","label":"שולחן לימודים (לעתיד)","icon":"📚","slug":"danny-study-desk","group":"חדרי שינה וילדים"},
-      {"key":"כסא לדני","label":t(i18n.CATEGORY_DANNY_CHAIR_LABEL),"desc":t(i18n.CATEGORY_DANNY_CHAIR_DESC),"icon":"🪑","slug":"danny-chair","group":"חדרי שינה וילדים","multi":True,"subs":["כסא־כורסא מסתובב — מתחת לשולחן","כורסה קטנה עם ידיות עץ"]},
+      {"key":"כסא לדני","label":t(i18n.CATEGORY_DANNY_CHAIR_LABEL),"desc":t(i18n.CATEGORY_DANNY_CHAIR_DESC),"details":t(i18n.CATEGORY_DANNY_CHAIR_DETAILS),"places":[t(i18n.PLACE_DANNY_ROOM),t(i18n.PLACE_PARENTS_CLOSET)],"icon":"🪑","slug":"danny-chair","group":"חדרי שינה וילדים","multi":True,"subs":["כסא־כורסא מסתובב — מתחת לשולחן","כורסה קטנה עם ידיות עץ"]},
       {"key":"רמקול לתופים","label":t(i18n.CATEGORY_DRUM_SPEAKER_LABEL),"desc":t(i18n.CATEGORY_DRUM_SPEAKER_DESC),"icon":"🥁","slug":"drum-speaker","group":"חדרי שינה וילדים","multi":True,"subs":["זול וקומפקטי (עד ~₪900)","חזק ואיכותי יותר (₪1,000+)"]},
       {"key":"תוספות לאיקאה","label":"תוספות לאיקאה שכבר יש לנו","icon":"🪜","slug":"ikea-addons","group":"אחר","multi":True,"subs":["BESTA — יחידות 60 / 120 (3 בינוניות + 2 קטנות + 1 קטנה מאוד)", "BESTA מדפסת — הגבהה + נייר מתחת + כבלים", "BILLY גבוה — פינת איפור זמנית", "BILLY קטן — נעליים", "KALLAX 4×1 — אחסון אחורי בחדר הארונות"]},
       {"key":"וילון לממד","label":"וילון גלילה לממד (חדר דני)","icon":"🪟","slug":"mamad-blind","group":"חדרי שינה וילדים","multi":True,"subs":["זול ומהיר","מידה אישית — מראה טבעי","פרימיום — קסטה / דאבל / תעלות צד"]},
@@ -1805,6 +1805,26 @@ header{padding:clamp(8px,1.6vw,12px) 4px 0}
 .crow .pg{font-size:12px;color:var(--ink-soft);font-weight:600;white-space:nowrap}
 .crow .tg{font-size:12px;border:1.5px solid var(--line-2);background:var(--paper);border-radius:99px;padding:3px 10px;cursor:pointer;font:inherit;font-size:12px;color:var(--brass-d);font-weight:650;white-space:nowrap}
 
+.catHead{margin:14px 0 0;display:flex;flex-direction:column;gap:7px}
+.catHead .chCrumb{font-size:12.5px;color:var(--ink-soft);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.catHead .chCrumb button{border:0;background:none;padding:0;font:inherit;color:var(--brass-d);font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.catHead .chTitle{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.catHead .chIc{font-size:30px;line-height:1}
+.catHead h1{margin:0;font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.2px;color:var(--ink);text-wrap:balance}
+.catHead .chN{font-size:12.5px;color:var(--ink-soft);background:var(--brass-soft);border-radius:99px;padding:3px 10px;font-weight:700}
+.catHead .chDesc{margin:0;font-size:14.5px;line-height:1.5;color:var(--ink-soft);max-width:72ch}
+.catHead .chPl{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.catHead .chPl>b{font-size:12.5px;color:var(--ink-soft);font-weight:700;margin-inline-end:2px}
+.catHead .chPl button{border:1.5px solid var(--line-2);background:var(--paper);border-radius:99px;padding:4px 12px;font:inherit;font-size:13px;color:var(--ink);cursor:pointer}
+.catHead .chPl button.on{background:var(--brass-d);border-color:var(--brass-d);color:#fff}
+.catHead .chPl button small{opacity:.65;margin-inline-start:5px}
+.catHead .chDet{font-size:13.5px;color:var(--ink-soft)}
+.catHead .chDet summary{cursor:pointer;color:var(--brass-d);font-weight:700;list-style:none}
+.catHead .chDet summary::-webkit-details-marker{display:none}
+.catHead .chDet summary::before{content:'＋ '}
+.catHead .chDet[open] summary::before{content:'－ '}
+.catHead .chDet div{margin-top:6px;white-space:pre-line;line-height:1.55;background:var(--brass-soft);border-radius:10px;padding:9px 12px;max-width:72ch}
+@media(max-width:640px){.catHead h1{font-size:21px}.catHead .chIc{font-size:24px}}
 .catStrip{margin:10px 0 0;background:var(--paper);border:1.5px solid var(--line-2);border-radius:14px;padding:10px 12px;font-size:13.5px;display:flex;flex-direction:column;gap:6px}
 .catStrip .more{position:relative;margin-inline-start:auto}
 .catStrip .more>summary{list-style:none;cursor:pointer;font:inherit;font-size:12.5px;border:1.5px solid var(--line-2);background:var(--paper);border-radius:99px;padding:3px 12px;color:var(--brass-d);font-weight:700}
@@ -3038,6 +3058,7 @@ body:has(.cmpBar:not([hidden])) .qfabs{inset-block-end:calc(14px + env(safe-area
 </div>
 
 <div class="qfabs"><button class="qfab add" onclick="openAdd()" title="הוסף פריט" aria-label="הוסף פריט">＋</button><button class="qfab cart" onclick="openCart()" title="עגלה / הזמנה">🛒 <span class="t">עגלה</span></button></div>
+<div class="catHead" id="catHead" style="display:none"></div>
 <div class="catStrip" id="catStrip" style="display:none"></div>
 <div class="subRow" id="subRow" style="display:none"></div>
 <div class="subRow" id="placeRow" style="display:none"></div>
@@ -3516,7 +3537,7 @@ function tabsHTML(){
   CATS.forEach(c=>{
     const stt=catState(c), sel=(c.key==='all'?selCats.size===0:selCats.has(c.key));
     if(stt==='done') done++;
-    if(c.key!=='all'&&!sel) return; // no long scrolling strip: the full list lives in the ☰ קטגוריות menu; here only 'all' + the selected category
+    if(c.key!=='all') return; // no long scrolling strip: the full list lives in the ☰ קטגוריות menu; the selected category gets a proper header (#catHead), not a filter-looking pill
     const n=c.key==='all'?ITEMS.filter(i=>!i.hidden).length:ITEMS.filter(i=>i.cat===c.key&&!i.hidden).length;
     const b=document.createElement('button'); b.className="tab"+(sel?" on":""); if(c.desc) b.title=c.desc;
     b.innerHTML=(stt==='open'||stt==='pick'?`<span class="dot${stt==='pick'?' pick':''}"></span>`:'')+`<span>${c.icon}</span>${c.label}${(c.key!=='all'&&catSuggs(c.key).length)?'<span title="הצעות חדשות">💡</span>':''}<span class="c">${n}</span>${(()=>{ if(c.key==='all') return ''; const ch=ITEMS.filter(i=>i.cat===c.key&&!i.hidden&&itemStatus(i)==='chosen').length; return ch?`<span class="c ch" title="נבחר — צריך להזמין">🛒${ch}</span>`:''; })()}${(sel&&c.key!=='all')?'<span class="x" title="ניקוי הקטגוריה">✕</span>':''}`;
@@ -3834,9 +3855,25 @@ function setCatMeta(key,o){
   rebuild(); tabsHTML(); renderCatStrip(); RE();
 }
 document.addEventListener('click',e=>{ document.querySelectorAll('details.more[open]').forEach(d=>{ if(!d.contains(e.target)||e.target.closest('.moreBox button')) d.open=false; }); });
+/* category header: a short unique title + one-line description + possible places + optional details (replaces the filter-looking pill) */
+function catTitleParts(c){ const m=String(c.label||'').split(/\s[—–]\s|\s(?=\()/); const t=(m[0]||c.label||'').trim(); let sub=(c.desc&&c.desc!==c.label&&c.desc!==t)?c.desc:(m.length>1?m.slice(1).join(' — ').replace(/^\(|\)$/g,''):''); return {t,sub}; }
+function renderCatHead(cat){
+  const el=document.getElementById('catHead'); if(!el) return;
+  if(!cat){ el.style.display='none'; el.innerHTML=''; return; }
+  const {t,sub}=catTitleParts(cat), n=ITEMS.filter(i=>i.cat===cat.key&&!i.hidden).length;
+  const pls=(cat.places||[]).filter(Boolean);
+  const cnt=new Map(); ITEMS.forEach(i=>{ if(i.cat===cat.key&&!i.hidden) itemPlaces(i).forEach(x=>cnt.set(x,(cnt.get(x)||0)+1)); });
+  el.innerHTML=`<div class="chCrumb"><button type="button" onclick="setCat('all')">הכול</button><span>›</span><span>${esc(cat.group||'קטגוריה')}</span></div>`
+    +`<div class="chTitle"><span class="chIc">${esc(cat.icon||'📦')}</span><h1>${esc(t)}</h1><span class="chN">${n} ${n===1?'אפשרות':'אפשרויות'}</span></div>`
+    +(sub?`<p class="chDesc">${esc(sub)}</p>`:'')
+    +(pls.length?`<div class="chPl"><b>📍 מיקומים אפשריים</b>${pls.map(x=>`<button type="button" class="${placef.has(x)?'on':''}" data-k="${esc(x)}" title="להציג רק פריטים ששויכו למקום הזה" onclick="togglePlaceF(this.dataset.k);renderCatHead(CATS.find(c=>c.key==='${esc(cat.key)}'))">${esc(x)}${cnt.get(x)?`<small>${cnt.get(x)}</small>`:''}</button>`).join('')}</div>`:'')
+    +(cat.details?`<details class="chDet"><summary>פרטים נוספים על הקטגוריה</summary><div>${esc(cat.details)}</div></details>`:'');
+  el.style.display='flex';
+}
 function renderCatStrip(){
   const el=document.getElementById('catStrip'); if(!el) return;
   const cat=selCats.size===1?CATS.find(c=>selCats.has(c.key)):null;
+  try{ renderCatHead(cat); }catch(e){}
   if(!cat){ el.style.display='none'; el.innerHTML=''; return; }
   const its=ITEMS.filter(i=>i.cat===cat.key&&!i.hidden);
   const ord=its.filter(i=>i.ordered).sort((a,b)=>(b.orderedAt||0)-(a.orderedAt||0));
@@ -3948,6 +3985,9 @@ function openCatSettings(key){
   const c=CATS.find(x=>x.key===key); if(!c) return;
   const pool=[...new Set(['יעל','רועי','נופר',...namesList()])];
   let h=`<div class="csf"><label>שם <input id="csLabel" value="${esc(c.label)}"></label><label>אייקון <input id="csIcon" value="${esc(c.icon||'')}" maxlength="4" style="width:70px"></label></div>
+  <div class="csf"><label>תיאור קצר (שורה אחת מתחת לשם) <input id="csDesc" value="${esc(c.desc&&c.desc!==c.label?c.desc:'')}" style="width:420px"></label></div>
+  <div class="csf"><label>מיקומים אפשריים</label><div class="csPl">${placesList().map(pl=>`<label class="nm"><input type="checkbox" class="csPlc" value="${esc(pl.n)}" ${(c.places||[]).includes(pl.n)?'checked':''}> ${esc(pl.n)}</label>`).join('')}</div></div>
+  <div class="csf"><label>פרטים נוספים (נפתח בלחיצה) <textarea id="csDetails" rows="3" style="width:420px">${esc(c.details||'')}</textarea></label></div>
   <div class="csf"><label>נושא (קבוצה בתפריט) <input id="csGroup" list="csGroups" value="${esc(c.group||'')}" style="width:200px"><datalist id="csGroups">${GROUP_ORDER.map(g=>`<option value="${esc(g)}">`).join('')}</datalist></label><label>תתי־נושאים (מופרדים בפסיק) <input id="csSubs" value="${esc((c.subs||[]).join(', '))}" style="width:300px"></label></div>
   <div class="csf"><label>יעד קנייה <input type="date" id="csDue" value="${esc(c.due||'')}"></label><label><input type="checkbox" id="csWish" ${c.wishlist&&!c.due?'checked':''}> Wishlist (בלי תאריך)</label></div>
   <h4>🔎 פרמטרים לחיפוש מוצרים בקטגוריה</h4>
@@ -3978,7 +4018,7 @@ function saveCatSettings(forceSearch){
   const due=document.getElementById('csDue').value||null, wish=document.getElementById('csWish').checked&&!due;
   const cl=document.getElementById('csClosed').value;
   const oldSearch=normSearch((CATS.find(x=>x.key===key)||{}).search), newSearch=normSearch(readSearchForm());
-  setCatMeta(key,{label:document.getElementById('csLabel').value.trim()||undefined,icon:document.getElementById('csIcon').value.trim()||undefined,due,wishlist:wish,perms,multi:document.getElementById('csMulti').checked,closed:cl==='closed'?true:(cl==='open'?false:null),search:newSearch,group:document.getElementById('csGroup').value.trim()||undefined,subs:document.getElementById('csSubs').value.split(',').map(x=>x.trim()).filter(Boolean)});
+  setCatMeta(key,{desc:document.getElementById('csDesc').value.trim()||null,details:document.getElementById('csDetails').value.trim()||null,places:[...document.querySelectorAll('.csPlc:checked')].map(x=>x.value),label:document.getElementById('csLabel').value.trim()||undefined,icon:document.getElementById('csIcon').value.trim()||undefined,due,wishlist:wish,perms,multi:document.getElementById('csMulti').checked,closed:cl==='closed'?true:(cl==='open'?false:null),search:newSearch,group:document.getElementById('csGroup').value.trim()||undefined,subs:document.getElementById('csSubs').value.split(',').map(x=>x.trim()).filter(Boolean)});
   document.getElementById('catSetDlg').close();
   if(forceSearch===true) askResearch(key,oldSearch,newSearch,true);
   else if(JSON.stringify(oldSearch)!==JSON.stringify(newSearch)) askResearch(key,oldSearch,newSearch,false);
@@ -4196,6 +4236,7 @@ function renderSlotRow(){
 function toggleSlotF(k){ slotf.has(k)?slotf.delete(k):slotf.add(k); RE(); }
 function renderPlaceRow(){
   try{ renderSlotRow(); }catch(e){}
+  try{ if(selCats.size===1) renderCatHead(CATS.find(c=>selCats.has(c.key))); }catch(e){}
   const el=document.getElementById('placeRow'); if(!el) return;
   const its=ITEMS.filter(i=>inCats(i)&&!i.hidden); const cnt=new Map(); let none=0;
   its.forEach(i=>{ const p=itemPlaces(i); if(!p.length) none++; p.forEach(n=>cnt.set(n,(cnt.get(n)||0)+1)); });
