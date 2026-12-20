@@ -44,11 +44,118 @@ CATEGORY_DANNY_DESK_LABEL = "category.danny_desk.label"
 CATEGORY_DANNY_DESK_DESC = "category.danny_desk.desc"
 
 # --- catalog -----------------------------------------------------------------------------------
+CATEGORY_BALCONY_TV_LABEL = "category.balcony_tv_label"
+CATEGORY_BALCONY_TV_DESC = "category.balcony_tv_desc"
+CATEGORY_GARDEN_HAMMOCKS_LABEL = "category.garden_hammocks_label"
+CATEGORY_GARDEN_HAMMOCKS_DESC = "category.garden_hammocks_desc"
+CATEGORY_PERGOLA_CHAIRS_LABEL = "category.pergola_chairs_label"
+CATEGORY_PERGOLA_CHAIRS_DESC = "category.pergola_chairs_desc"
+CATEGORY_DINING_CORNER_LABEL = "category.dining_corner_label"
+CATEGORY_DINING_CORNER_DESC = "category.dining_corner_desc"
+CATEGORY_DANNY_WARDROBE_LABEL = "category.danny_wardrobe_label"
+CATEGORY_DANNY_WARDROBE_DESC = "category.danny_wardrobe_desc"
+CATEGORY_ORRERY_LABEL = "category.orrery_label"
+CATEGORY_ORRERY_DESC = "category.orrery_desc"
+CATEGORY_DRAWER_ORGANIZERS_LABEL = "category.drawer_organizers_label"
+CATEGORY_DRAWER_ORGANIZERS_DESC = "category.drawer_organizers_desc"
+CATEGORY_BATH_SEATING_DESC = "category.bath_seating_desc"
+CATEGORY_LIVING_TABLE_LABEL = "category.living_table_label"
+CATEGORY_LIVING_TABLE_DESC = "category.living_table_desc"
+CATEGORY_BALCONY_COVER_LABEL = "category.balcony_cover_label"
+CATEGORY_BALCONY_COVER_DESC = "category.balcony_cover_desc"
+CATEGORY_KITCHEN_RECYCLING_LABEL = "category.kitchen_recycling_label"
+CATEGORY_KITCHEN_RECYCLING_DESC = "category.kitchen_recycling_desc"
+CATEGORY_GUEST_WARDROBE_LABEL = "category.guest_wardrobe_label"
+CATEGORY_GUEST_WARDROBE_DESC = "category.guest_wardrobe_desc"
+CATEGORY_SNOOKER_LABEL = "category.snooker_label"
+CATEGORY_SNOOKER_DESC = "category.snooker_desc"
+CATEGORY_MAMAD_BLIND_LABEL = "category.mamad_blind_label"
+CATEGORY_MAMAD_BLIND_DESC = "category.mamad_blind_desc"
+CATEGORY_SINK_TRAP_LABEL = "category.sink_trap_label"
+CATEGORY_SINK_TRAP_DESC = "category.sink_trap_desc"
+CATEGORY_BRICK_WALL_LABEL = "category.brick_wall_label"
+CATEGORY_BRICK_WALL_DESC = "category.brick_wall_desc"
+CATEGORY_IKEA_ADDONS_LABEL = "category.ikea_addons_label"
+CATEGORY_IKEA_ADDONS_DESC = "category.ikea_addons_desc"
+CATEGORY_BALCONY_HEATER_LABEL = "category.balcony_heater_label"
+CATEGORY_BALCONY_HEATER_DESC = "category.balcony_heater_desc"
+CATEGORY_BACKYARD_POOL_LABEL = "category.backyard_pool_label"
+CATEGORY_BACKYARD_POOL_DESC = "category.backyard_pool_desc"
+CATEGORY_BATH_STEP_STOOLS_LABEL = "category.bath_step_stools_label"
+CATEGORY_BATH_STEP_STOOLS_DESC = "category.bath_step_stools_desc"
+CATEGORY_BEDSPREADS_LABEL = "category.bedspreads_label"
+CATEGORY_BEDSPREADS_DESC = "category.bedspreads_desc"
+CATEGORY_INTERCOM_LABEL = "category.intercom_label"
+CATEGORY_INTERCOM_DESC = "category.intercom_desc"
+CATEGORY_HANUKKAH_LABEL = "category.hanukkah_label"
+CATEGORY_HANUKKAH_DESC = "category.hanukkah_desc"
+CATEGORY_LILY_MATTRESS_LABEL = "category.lily_mattress_label"
+CATEGORY_LILY_MATTRESS_DESC = "category.lily_mattress_desc"
+CATEGORY_DANNY_STUDY_DESK_LABEL = "category.danny_study_desk_label"
+CATEGORY_DANNY_STUDY_DESK_DESC = "category.danny_study_desk_desc"
+CATEGORY_BALCONY_FURNITURE_LABEL = "category.balcony_furniture_label"
+CATEGORY_BALCONY_FURNITURE_DESC = "category.balcony_furniture_desc"
+CATEGORY_FOOTBALL_GOALS_LABEL = "category.football_goals_label"
+CATEGORY_FOOTBALL_GOALS_DESC = "category.football_goals_desc"
+
 MESSAGES = {
     "he": {
-        CATEGORY_TURNTABLE_2F_LABEL: "מזנון פטיפון · קומה 2",
+        CATEGORY_BALCONY_TV_LABEL: "טלוויזיה למרפסת",
+        CATEGORY_BALCONY_TV_DESC: "טלוויזיה חכמה סמסונג 43״ למרפסת העליונה",
+        CATEGORY_GARDEN_HAMMOCKS_LABEL: "ערסלים",
+        CATEGORY_GARDEN_HAMMOCKS_DESC: "פינת ישיבה לגינה — ערסלים ומיטות רביצה",
+        CATEGORY_PERGOLA_CHAIRS_LABEL: "כסאות פרגולה",
+        CATEGORY_PERGOLA_CHAIRS_DESC: "כסאות לשולחן האוכל הישן שהוצא לפרגולה",
+        CATEGORY_DINING_CORNER_LABEL: "פינת אוכל",
+        CATEGORY_DINING_CORNER_DESC: "שולחן עגול נפתח + כיסאות",
+        CATEGORY_DANNY_WARDROBE_LABEL: "ארון הזזה לדני",
+        CATEGORY_DANNY_WARDROBE_DESC: "ארון הזזה עם מראה — חדר ארונות",
+        CATEGORY_ORRERY_LABEL: "אורריום",
+        CATEGORY_ORRERY_DESC: "דגם שמש־ארץ־ירח (אורריום / טלוריום)",
+        CATEGORY_DRAWER_ORGANIZERS_LABEL: "ארגוניות מגירות",
+        CATEGORY_DRAWER_ORGANIZERS_DESC: "ארגוניות למגירות — חדר רחצה הורים",
+        CATEGORY_BATH_SEATING_DESC: "ספסלים, שרפרפים וסטולים לחדר רחצה — הורים וילדים",
+        CATEGORY_LIVING_TABLE_LABEL: "שולחן סלון",
+        CATEGORY_LIVING_TABLE_DESC: "עץ מלא, כפרי/נורדי",
+        CATEGORY_BALCONY_COVER_LABEL: "כיסוי למרפסת",
+        CATEGORY_BALCONY_COVER_DESC: "פרגולה / כיסוי למרפסת העליונה",
+        CATEGORY_KITCHEN_RECYCLING_LABEL: "מחזור במטבח",
+        CATEGORY_KITCHEN_RECYCLING_DESC: "נפרד מהפח הראשי",
+        CATEGORY_GUEST_WARDROBE_LABEL: "ארון לאורחים",
+        CATEGORY_GUEST_WARDROBE_DESC: "ארונות וקומבינציה לחדר אורחים",
+        CATEGORY_SNOOKER_LABEL: "שולחן סנוקר",
+        CATEGORY_SNOOKER_DESC: "שולחן סנוקר לחצר, עם כיסוי",
+        CATEGORY_MAMAD_BLIND_LABEL: "וילון לממ״ד",
+        CATEGORY_MAMAD_BLIND_DESC: "וילון גלילה לממ״ד (חדר דני)",
+        CATEGORY_SINK_TRAP_LABEL: "סיפון לכיור",
+        CATEGORY_SINK_TRAP_DESC: "סיפון לכיור במקלחת אורחים",
+        CATEGORY_BRICK_WALL_LABEL: "חיפוי לבנים",
+        CATEGORY_BRICK_WALL_DESC: "חיפוי קיר לבנים (קרן סטון)",
+        CATEGORY_IKEA_ADDONS_LABEL: "תוספות לאיקאה",
+        CATEGORY_IKEA_ADDONS_DESC: "תוספות לריהוט איקאה שכבר יש לנו",
+        CATEGORY_BALCONY_HEATER_LABEL: "תנור למרפסת",
+        CATEGORY_BALCONY_HEATER_DESC: "תנור עומד למרפסת העליונה",
+        CATEGORY_BACKYARD_POOL_LABEL: "בריכה לחצר",
+        CATEGORY_BACKYARD_POOL_DESC: "בריכה עילית לחצר האחורית",
+        CATEGORY_BATH_STEP_STOOLS_LABEL: "דרגשים",
+        CATEGORY_BATH_STEP_STOOLS_DESC: "דרגשים והדומים לחדר רחצה",
+        CATEGORY_BEDSPREADS_LABEL: "כיסויי מיטה",
+        CATEGORY_BEDSPREADS_DESC: "כיסויי מיטה / כירבוליות",
+        CATEGORY_INTERCOM_LABEL: "אינטרקום",
+        CATEGORY_INTERCOM_DESC: "אינטרקום וידאו לכניסות",
+        CATEGORY_HANUKKAH_LABEL: "מתנות לחנוכה",
+        CATEGORY_HANUKKAH_DESC: "מתנות לחנוכה — לכל ילד",
+        CATEGORY_LILY_MATTRESS_LABEL: "מזרן ללילי",
+        CATEGORY_LILY_MATTRESS_DESC: "מזרנים למיטה 90×190",
+        CATEGORY_DANNY_STUDY_DESK_LABEL: "שולחן לימודים",
+        CATEGORY_DANNY_STUDY_DESK_DESC: "שולחן לימודים (לעתיד)",
+        CATEGORY_BALCONY_FURNITURE_LABEL: "ריהוט למרפסת",
+        CATEGORY_BALCONY_FURNITURE_DESC: "ריהוט למרפסת העליונה",
+        CATEGORY_FOOTBALL_GOALS_LABEL: "שערי כדורגל",
+        CATEGORY_FOOTBALL_GOALS_DESC: "שני שערי כדורגל לגור",
+        CATEGORY_TURNTABLE_2F_LABEL: "מזנון פטיפון",
         CATEGORY_TURNTABLE_2F_DESC: "מזנון פטיפון ותקליטים · קומה 2 — עץ, 120–160 ס״מ · גובה עד ~55–60 (תחתית הטלוויזיה ב־85, שקעים עד 46) · פטיפון 60 ס״מ — אזור פתוח ≥62 · תקרה ₪2,000 כולל משלוח",
-        CATEGORY_BATH_RUG_LABEL: "שטיחון יציאה מהאמבטיה",
+        CATEGORY_BATH_RUG_LABEL: "שטיחון אמבטיה",
         CATEGORY_BATH_RUG_DESC: "שטיחון יציאה מהאמבטיה — חדר רחצה הורים · מראה אריג עבה וטבעי · 50–90×80–160 · כביסה/לחות",
         CATEGORY_DRUM_SPEAKER_LABEL: "רמקול למגבר תופים",
         CATEGORY_DRUM_SPEAKER_DESC: "רמקול למגבר תופים — לערכת Donner DED-70 של הבן",
@@ -59,13 +166,13 @@ MESSAGES = {
         PLACE_PARENTS_CLOSET: "חדר ארונות הורים",
         CATEGORY_PANTRY_ORG_LABEL: "ארגון מגירות המטבח",
         CATEGORY_PANTRY_ORG_DESC: "ארגון מגירות המטבח (מזווה · אפייה · צלחות)",
-        CATEGORY_DANNY_DESK_LABEL: "שולחן כתיבה ואיפור לדני",
+        CATEGORY_DANNY_DESK_LABEL: "שולחן איפור",
         EXPORT_PAGE_NAME: "ייצוא / סיכום",
         CATEGORY_DANNY_DESK_DESC: "שולחן לדני — כתיבה ואיפור (שולחן + מראה)",
         GROUP_BATHROOM: "אמבטיה",
         PLACE_MASTER_BATH: "חדר רחצה הורים",
         PLACE_KIDS_BATH: "חדר רחצה ילדים",
-        CATEGORY_BATH_SEATING_LABEL: "ספסלים, שרפרפים וסטולים לחדר רחצה",
+        CATEGORY_BATH_SEATING_LABEL: "ספסלי רחצה",
         SUB_BATH_SEATING_PARENTS: "חדר רחצה הורים",
         SUB_BATH_SEATING_KIDS: "חדר רחצה ילדים",
         SUB_BATH_SEATING_BOTH: "מתאים לשניהם — הורים או ילדים",
