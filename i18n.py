@@ -40,6 +40,7 @@ PLACE_PARENTS_CLOSET = "place.parents_closet"
 CATEGORY_PANTRY_ORG_LABEL = "category.pantry_org.label"
 CATEGORY_PANTRY_ORG_DESC = "category.pantry_org.desc"
 EXPORT_PAGE_NAME = "ui.export_page.name"
+PRICE_ON_REQUEST = "ui.price.on_request"
 CATEGORY_DANNY_DESK_LABEL = "category.danny_desk.label"
 CATEGORY_DANNY_DESK_DESC = "category.danny_desk.desc"
 
@@ -168,6 +169,7 @@ MESSAGES = {
         CATEGORY_PANTRY_ORG_DESC: "ארגון מגירות המטבח (מזווה · אפייה · צלחות)",
         CATEGORY_DANNY_DESK_LABEL: "שולחן איפור",
         EXPORT_PAGE_NAME: "ייצוא / סיכום",
+        PRICE_ON_REQUEST: "מחיר בפנייה",
         CATEGORY_DANNY_DESK_DESC: "שולחן לדני — כתיבה ואיפור (שולחן + מראה)",
         GROUP_BATHROOM: "אמבטיה",
         PLACE_MASTER_BATH: "חדר רחצה הורים",

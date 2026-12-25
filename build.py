@@ -5186,7 +5186,7 @@ function cardEl(it){
   const _np=nameParts(it.name), _nh=_np[1]?`<span class="nm1">${_np[0]}</span><span class="nm2">${_np[1]}</span>`:it.name;
   const nameEl=it.link?`<a class="name" href="${it.link}" target="_blank" rel="noopener" title="${_tt}">${_nh}</a>`:`<span class="name" title="${_tt}">${_nh}</span>`;
   const sub=it.type==='color'?`<div class="code">${it.code||''}</div>`
-    :(it.price!=null?`<div class="priceRow"><div class="price">${nis(it.price)}</div></div>${storeLine(it)}${chkRow(it)}`:(it.cat==='מתנות לחנוכה'?'':`<div class="price muted">המחיר בחשבון שלך בחנות</div>`))+dimsRow(it)+pairChip(it)+featChips(it)+useLabel(it);
+    :(it.price!=null?`<div class="priceRow"><div class="price">${nis(it.price)}</div></div>${storeLine(it)}${chkRow(it)}`:it.priceOnRequest?`<div class="price muted">__T_PRICE_ON_REQUEST__</div>${storeLine(it)}`:(it.cat==='מתנות לחנוכה'?'':`<div class="price muted">המחיר בחשבון שלך בחנות</div>`))+dimsRow(it)+pairChip(it)+featChips(it)+useLabel(it);
   const featRow=(it.featTags||[]).length?`<div class="featBadges">${(it.featTags||[]).map(t=>`<span class="featBadge${String(t).startsWith('🎁')?' credit':''}">${t}</span>`).join('')}</div>`:'';
   /* באנר הקטלוג: .featBadges מוסתר לגמרי בתצוגת הרשת, ולכן הסימון לא נראה שם בכלל.
      זאת רצועה נפרדת בראש הכרטיס, שמוצגת בכל התצוגות. */
@@ -7355,6 +7355,7 @@ out=(tpl.replace("__DATA__",json.dumps(DATA,ensure_ascii=False))
         .replace("__CRIT__",json.dumps(CRIT,ensure_ascii=False))
         .replace("__DBURL__",DBURL)
         .replace("__T_EXPORT__",t(i18n.EXPORT_PAGE_NAME))
+        .replace("__T_PRICE_ON_REQUEST__",t(i18n.PRICE_ON_REQUEST))
         .replace("__SLOTS__",json.dumps(SLOTS,ensure_ascii=False))
         .replace("__SHARE__",BASE+"picks/")
         .replace("__BASE__",BASE))
