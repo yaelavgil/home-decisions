@@ -1607,6 +1607,7 @@ CATS=[{"key":"all","label":"הכול","icon":"✦","slug":"all"},
       # לקביעה: **מידת הספה לא נמדדה**, ולכן היעד 110 ס״מ הוא רצפה זמנית שנגזרת מעומק אזור
       # הסלון (400 ס״מ, מודפס בתוכנית הקרקע) ולא מהספה עצמה.
       {"key":"שולחן סלון","label":t(i18n.CATEGORY_LIVING_TABLE_LABEL),"desc":t(i18n.CATEGORY_LIVING_TABLE_DESC),"icon":"🪵","slug":"living-table","group":"סלון ומשפחה","multi":True,"subs":["שולחן אחד","סט שולחנות","בהזמנה אישית / נגרות"]},
+      {"key":"שידות צד מיטה","label":t(i18n.CATEGORY_NIGHTSTANDS_LABEL),"desc":t(i18n.CATEGORY_NIGHTSTANDS_DESC),"icon":"🛏️","slug":"nightstands","group":"חדרי שינה וילדים","multi":True},
       {"key":"אינטרקום וידאו","label":t(i18n.CATEGORY_INTERCOM_LABEL),"desc":t(i18n.CATEGORY_INTERCOM_DESC),"icon":"📹","slug":"video-intercom","group":"בית חכם"},
       {"key":"מנעול חכם","label":"מנעול חכם לדלתות","icon":"🔐","slug":"smart-lock","group":"בית חכם"},
       {"key":"ספות לפינת משפחה","label":"ספות לפינת משפחה","icon":"🛋️","slug":"family-sofas"},
@@ -6633,6 +6634,10 @@ for _o in json.load(open(os.path.join(REPO,"living-table.json"),encoding="utf-8"
     _o["criteria"]=_lt["criteria"]
     for _k in ("specs","stores","pick","pickWhy","points"):
         if _k in _x: _o[_k]=_x[_k]
+    DATA.append(_o)
+# 27.12.2026: bedside nightstands Yael sent
+for _o in json.load(open(os.path.join(REPO,"nightstands.json"),encoding="utf-8")):
+    _o["cat"]="שידות צד מיטה"; _o["type"]="product"
     DATA.append(_o)
 # 20.11.2026: sliding wardrobe with mirror for Danny's closet room (alternative to the IKEA PAX+HASVIK design); enrich merged here
 _dw=json.load(open(os.path.join(REPO,"enrich","danny-wardrobe.json"),encoding="utf-8"))

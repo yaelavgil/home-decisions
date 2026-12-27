@@ -62,6 +62,8 @@ CATEGORY_DRAWER_ORGANIZERS_DESC = "category.drawer_organizers_desc"
 CATEGORY_BATH_SEATING_DESC = "category.bath_seating_desc"
 CATEGORY_LIVING_TABLE_LABEL = "category.living_table_label"
 CATEGORY_LIVING_TABLE_DESC = "category.living_table_desc"
+CATEGORY_NIGHTSTANDS_LABEL = "category.nightstands_label"
+CATEGORY_NIGHTSTANDS_DESC = "category.nightstands_desc"
 CATEGORY_BALCONY_COVER_LABEL = "category.balcony_cover_label"
 CATEGORY_BALCONY_COVER_DESC = "category.balcony_cover_desc"
 CATEGORY_KITCHEN_RECYCLING_LABEL = "category.kitchen_recycling_label"
@@ -118,6 +120,8 @@ MESSAGES = {
         CATEGORY_BATH_SEATING_DESC: "ספסלים, שרפרפים וסטולים לחדר רחצה — הורים וילדים",
         CATEGORY_LIVING_TABLE_LABEL: "שולחן סלון",
         CATEGORY_LIVING_TABLE_DESC: "עץ מלא, כפרי/נורדי",
+        CATEGORY_NIGHTSTANDS_LABEL: "שידות צד מיטה",
+        CATEGORY_NIGHTSTANDS_DESC: "שידות קטנות ליד המיטה",
         CATEGORY_BALCONY_COVER_LABEL: "כיסוי למרפסת",
         CATEGORY_BALCONY_COVER_DESC: "פרגולה / כיסוי למרפסת העליונה",
         CATEGORY_KITCHEN_RECYCLING_LABEL: "מחזור במטבח",
