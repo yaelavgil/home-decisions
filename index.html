@@ -1290,6 +1290,98 @@ body:has(.cmpBar:not([hidden])) .qfabs{inset-block-end:calc(92px + env(safe-area
 .cstars .cs>button{height:44px;min-width:32px}
 .cstars .cs button:focus-visible,.editb:focus-visible,.selb:focus-visible{outline:2px solid var(--brass-d,#8a5a00);outline-offset:2px}
 body:has(.cmpBar:not([hidden])) .qfabs{inset-block-end:calc(14px + env(safe-area-inset-bottom,0px))}
+/* ===== decision view (see decide_view.js) ===== */
+.dvSwitch{display:flex;justify-content:center;gap:0;margin:10px auto 6px;width:max-content;max-width:100%;border:1px solid var(--line-2);border-radius:99px;overflow:hidden;background:#fff}
+.dvSwitch[hidden],#dvRoot[hidden]{display:none}
+.dvSwitch button{border:0;background:none;font:inherit;font-size:14px;padding:7px 18px;cursor:pointer;color:var(--ink)}
+.dvSwitch button[aria-pressed="true"]{background:var(--ink);color:#fff}
+body.dv-on #grid,body.dv-on #subRow,body.dv-on #placeRow,body.dv-on #slotRow,body.dv-on #qfBar,body.dv-on #history,body.dv-on #specBar,body.dv-on #catStrip,body.dv-on #rejNote,body.dv-on #filters,body.dv-on #afRow,body.dv-on #summ,body.dv-on .tools>:not(.search){display:none!important}
+#dvRoot{--dv-clay:#a8613a;--dv-sage:#5f7357;max-width:1120px;margin:0 auto}
+#dvRoot button,#dvRoot select,#dvRoot textarea{font-family:inherit;color:var(--ink)}
+.dvWho{font-size:14px;color:var(--ink-soft);margin:6px 0}
+.dvLink{background:none;border:0;padding:0;font-size:inherit;font-weight:700;text-decoration:underline;cursor:pointer;color:var(--dv-clay)!important}
+.dvBar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:10px 0;background:var(--bg);border-bottom:1px solid var(--line-2)}
+.dvStat{font-weight:700}
+.dvStat small{font-weight:400;color:var(--ink-soft)}
+.dvCtl{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--ink-soft)}
+.dvSort{font-size:14px;padding:6px 10px;border:1px solid var(--line-2);border-radius:10px;background:#fff}
+.dvSeg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line-2);border-radius:99px;overflow:hidden;background:#fff}
+.dvSeg button{border:0;background:none;font-size:13.5px;padding:5px 12px;cursor:pointer}
+#dvRoot .dvSeg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.dvGrp{margin:24px 0 0}
+.dvGrp>h2{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px;margin:0 0 10px;font-size:21px;font-weight:800}
+.dvGrp>h2 span{font-size:14px;font-weight:400;color:var(--ink-soft)}
+.dvGrp.un>h2{color:var(--dv-clay)}
+.dvGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:14px;align-items:start;padding:6px;border:2px dashed transparent;border-radius:14px}
+.dvGrp.dvOver .dvGrid{background:#f3e4d8;border-color:var(--dv-clay)}
+.dvc{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line-2);border-radius:14px;overflow:hidden;box-shadow:0 1px 3px rgba(60,40,20,.08),0 8px 24px rgba(60,40,20,.08);min-width:0}
+.dvc.s-yes{border-color:var(--dv-sage);box-shadow:0 0 0 2px #dbe5d5}
+.dvc.s-no,.dvc.rej{opacity:.7}
+.dvc.dragging{opacity:.35}
+.dvPic{position:relative;aspect-ratio:1;background:#f1ece3;cursor:pointer}
+.dvImg,.dvSwatch,.dvNoImg{position:absolute;inset:0;width:100%;height:100%}
+.dvImg{object-fit:cover;-webkit-user-drag:none}
+.dvNoImg{display:grid;place-items:center;font-size:54px}
+.dvMini{position:absolute;top:8px;width:34px;height:34px;padding:0;border:1px solid var(--line-2);border-radius:10px;background:rgba(255,255,255,.93);font-size:16px;cursor:pointer;display:grid;place-items:center}
+.dvGrip{inset-inline-start:8px;cursor:grab;touch-action:none}
+.dvDel{inset-inline-end:8px}
+.dvStore{position:absolute;bottom:8px;inset-inline-start:8px;max-width:calc(100% - 16px);display:flex;align-items:center;gap:6px;padding:4px 11px 4px 8px;border-radius:99px;background:#fff;border:1px solid var(--line-2);box-shadow:0 2px 8px rgba(40,25,10,.22);font-size:13.5px;color:var(--ink);text-decoration:none}
+.dvStore img{width:18px;height:18px;border-radius:4px;flex:none}
+.dvStore b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.dvOos{position:absolute;bottom:8px;inset-inline-end:8px;background:#b3261e;color:#fff;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700}
+.dvBody{display:flex;flex-direction:column;gap:7px;padding:10px 12px 12px;min-width:0}
+.dvBody h3{margin:0;font-size:15.5px;line-height:1.3;font-weight:700;cursor:pointer}
+.dvRest{font-size:12.5px;line-height:1.35;color:var(--ink-soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dvState{align-self:flex-start;font-size:12.5px;font-weight:700;border-radius:99px;padding:1px 10px;background:var(--ordered-bg);color:var(--ordered)}
+.dvState.chosen{background:var(--yes-bg);color:var(--yes)}
+.dvState.rejected{background:var(--no-bg);color:var(--no)}
+.dvPrice{font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
+.dvPrice.none{font-size:14px;font-weight:600;color:var(--dv-clay)}
+.dvDims{font-size:13px;unicode-bidi:plaintext}
+.dvStars{display:flex;flex-wrap:wrap;align-items:center}
+.dvStars button{background:none;border:0;padding:0 1px;font-size:24px;line-height:1;cursor:pointer}
+#dvRoot .dvStars button{color:#d8d0c4}
+#dvRoot .dvStars button.on{color:#d9a21b}
+.dvStars span{flex-basis:100%;font-size:12.5px;color:var(--ink-soft)}
+.dvSts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.dvSts button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 2px;border:1px solid var(--line-2);border-radius:10px;background:#fff;font-size:12.5px;line-height:1.2;white-space:nowrap;cursor:pointer}
+.dvSts button span{font-size:17px}
+#dvRoot .dvSts button.yes[aria-pressed="true"]{background:var(--dv-sage);border-color:var(--dv-sage);color:#fff}
+#dvRoot .dvSts button.maybe[aria-pressed="true"]{background:#fbf0d3;border-color:#d9a21b}
+#dvRoot .dvSts button.no[aria-pressed="true"]{background:#f7e3e0;border-color:#b3261e;color:#b3261e}
+.dvTags{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.dvTags .lbl{font-size:12px;color:var(--ink-soft);min-width:38px}
+.dvTag{font-size:12.5px;border-radius:99px;padding:1px 9px;border:1px solid #cfdac8;background:#e6ece1}
+.dvTag.pu{border-color:#e9cfba;background:#f3e4d8}
+.dvPlus{font-size:12.5px;border:1px dashed var(--muted);border-radius:99px;background:#fff;padding:1px 9px;cursor:pointer}
+.dvPick{max-width:100%;font-size:13px;border:1px solid var(--line-2);border-radius:10px;padding:3px 6px;background:#fff}
+.dvVotes{font-size:13px;color:var(--ink-soft)}
+.dvVotes summary{cursor:pointer}
+.dvVotes ul{margin:4px 0 0;padding:0;list-style:none}
+.dvVotes li{display:flex;flex-wrap:wrap;gap:6px}
+.dvRow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.dvLnk{font-size:14px;font-weight:700;color:var(--dv-clay);text-decoration:none}
+.dvTxt{background:none;border:0;padding:0;font-size:13px;cursor:pointer}
+#dvRoot .dvTxt{color:var(--ink-soft)}
+.dvTxt.end{margin-inline-start:auto}
+.dvNote{width:100%;min-height:58px;font-size:14px;border:1px solid var(--line-2);border-radius:10px;padding:6px 8px;resize:vertical}
+.dvEmpty{padding:30px 0;color:var(--ink-soft)}
+.dvTrash{margin:34px 0 0;border-top:1px solid var(--line-2);padding-top:12px}
+.dvTrash summary{cursor:pointer;font-weight:700;color:var(--ink-soft)}
+.dvTrash .it{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.dvTrash img{width:44px;height:44px;border-radius:8px;object-fit:cover}
+.dvTrash span{flex:1;min-width:0;font-size:14px}
+.dvTrash button{border:1px solid var(--line-2);border-radius:10px;background:#fff;padding:6px 14px;cursor:pointer}
+.dvGhost{position:fixed;z-index:60;width:170px;pointer-events:none;transform:rotate(-2deg);box-shadow:0 14px 40px rgba(0,0,0,.28)}
+.dvGhost .dvBody{display:none}
+.dvDock{position:fixed;inset-inline:0;top:0;z-index:50;display:none;max-height:46vh;overflow:auto;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;background:var(--ink);color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.dvDock.on{display:block}
+.dvDock b{display:block;font-size:13px;font-weight:500;margin-bottom:6px}
+.dvDock>div{display:flex;flex-wrap:wrap;gap:6px}
+.dvDock .d{border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:4px 12px;font-size:14px}
+.dvDock .d.dvOver{background:#a8613a;border-color:#a8613a}
+@media (max-width:520px){.dvBar{position:static}.dvGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:2px}.dvBody{padding:8px 8px 10px}.dvBody h3{font-size:14px}.dvPrice{font-size:16px}.dvStars button{font-size:20px}.dvSts button{font-size:11px}.dvStore{font-size:12px}}
+
 </style>
 </head>
 <body>
@@ -1967,7 +2059,7 @@ function guessStore(it){
    carries both "עלי אקספרס" (21 items) and "AliExpress" (2). Trimming cannot catch that, so
    the few real aliases are listed. Keys are compared lowercased after trimming. */
 const STORE_ALIAS={'עלי אקספרס':'AliExpress','עליאקספרס':'AliExpress','aliexpress':'AliExpress',
-  'ali express':'AliExpress','איקאה':'IKEA','ikea':'IKEA','הום סנטר':'Home Center','home center':'Home Center'};
+  'ali express':'AliExpress','חותם':'Hootam','hootam':'Hootam','רהיטי חותם':'Hootam','איקאה':'IKEA','ikea':'IKEA','הום סנטר':'Home Center','home center':'Home Center'};
 function storeShort(it){ const n=guessStore(it); if(!n||n==='לא ידוע') return 'ללא חנות';
   const t=String(n).replace(/\s*[(·|].*$/,'').replace(/\s*[—–-]\s+.*$/,'').trim();
   if(!t) return 'ללא חנות';
@@ -4231,12 +4323,12 @@ function fbPoll(){ fetch(`${DB}/picks.json`).then(r=>r.json()).then(d=>{
 const GL={yes:'✓',maybe:'?',no:'✕'};
 function allPeople(){
   const arr=Object.entries(remote).filter(([pk,p])=>p&&p.name).map(([pk,p])=>({pk,name:p.name,items:p.items||{}}));
-  if(me){ const items={}; Object.keys(st.s).forEach(id=>{const s=st.s[id]; if(s&&s.status&&s.status!=='none')items[id]={s:s.status,n:s.note||'',q:s.qty||1,h:s.h||0};});
+  if(me){ const items={}; Object.keys(st.s).forEach(id=>{const s=st.s[id]; if(s&&((s.status&&s.status!=='none')||s.h>0))items[id]={s:s.status||'none',n:s.note||'',q:s.qty||1,h:s.h||0};});
     const others=arr.filter(p=>p.pk!==me.pk); others.push({pk:me.pk,name:me.name,items}); return others; }
   return arr;
 }
 function namesList(){ const out=[],seen=new Set(); allPeople().forEach(p=>{if(p.name&&!seen.has(p.name)){seen.add(p.name);out.push(p.name);}}); return out; }
-function markOf(name,id){ for(const p of allPeople()){ if(p.name===name){ const m=p.items[id]; if(m&&((m.s&&m.s!=='none')||(m.n&&String(m.n).trim())||(m.q&&m.q>1))) return m; } } return null; }
+function markOf(name,id){ for(const p of allPeople()){ if(p.name===name){ const m=p.items[id]; if(m&&((m.s&&m.s!=='none')||m.h>0||(m.n&&String(m.n).trim())||(m.q&&m.q>1))) return m; } } return null; }
 function statusOfName(name,id){ const m=markOf(name,id); return m?m.s:'none'; }
 function marksFor(id){ const out=[]; namesList().forEach(name=>{ const m=markOf(name,id); if(m) out.push({name,status:m.s,note:m.n||'',qty:m.q||1,h:m.h||0,mine:me&&name===me.name}); }); return out; }
 function renderPeople(){
@@ -4244,7 +4336,7 @@ function renderPeople(){
     box.innerHTML=ms.map(m=>{
       const qty=(m.qty&&m.qty>1)?` <b>×${m.qty}</b>`:'';
       const note=(!m.mine&&m.note&&m.note.trim())?`<span class="pnote">${m.note.trim().replace(/</g,'&lt;')}</span>`:'';
-      return `<div class="pmark"><span class="pchip s-${m.status||'none'}${m.mine?' me':''}"><span class="g">${GL[m.status]||'💬'}</span>${m.name}${qty}</span>${note}</div>`;
+      return `<div class="pmark"><span class="pchip s-${m.status||'none'}${m.mine?' me':''}"><span class="g">${GL[m.status]||(m.h?'★':'💬')}</span>${m.name}${qty}</span>${note}</div>`;
     }).join('');
     box.style.display=ms.length?'':'none';
     { const v=ms.filter(m=>m.h>0), btn=c.querySelector('.cstars .avg'), vl=c.querySelector('.voteList');
@@ -4267,7 +4359,7 @@ function loadMyMarks(){
   if(!me)return;
   fetch(`${DB}/picks/${me.pk}.json`).then(r=>r.json()).then(node=>{
     if(node&&node.items){ let ch=false;
-      Object.entries(node.items).forEach(([id,m])=>{ if(m&&m.s&&m.s!=='none'){ const cur=st.s[id]; if(!cur||!cur.status||cur.status==='none'){ st.s[id]={status:m.s,note:m.n||'',qty:m.q||1,h:m.h||0}; ch=true; } else if(m.h>0&&!cur.h){ cur.h=m.h; ch=true; } } });
+      Object.entries(node.items).forEach(([id,m])=>{ if(m&&((m.s&&m.s!=='none')||m.h>0)){ const cur=st.s[id]; if(!cur||!cur.status||cur.status==='none'){ st.s[id]={status:m.s,note:m.n||'',qty:m.q||1,h:m.h||0}; ch=true; } else if(m.h>0&&!cur.h){ cur.h=m.h; ch=true; } } });
       if(ch){ save(); els.forEach((c,id)=>paint(id)); updateSumm(visible()); renderPeople(); } }
   }).catch(()=>{});
 }
@@ -4745,6 +4837,284 @@ document.addEventListener('keydown',e=>{ if(e.key!=='Escape') return;
     return L; }; }
 { const _cl=afClearAll; afClearAll=function(){ Object.keys(QF_ST).forEach(k=>QF_ST[k]=new Set()); _cl(); }; }
 { const _R2=RE; RE=function(a){ _R2(a); try{ qfRender(); }catch(e){ console.warn(e); } }; }
+
+/* ===== decision view (29.12.2026): the designer-page layout, available in every category.
+   Same data as the list view - stars, marks, places, sub, note and hiding are all the board's own fields.
+   Strings come from i18n.py (UI_DV) through {"list": "☰ רשימה", "cards": "▦ תצוגת החלטה", "sortBy": "מסדרים לפי", "byPlace": "מיקום", "bySub": "סוג", "byPrice": "מחיר", "byStore": "חנות", "byStars": "כוכבים", "byStatus": "ההחלטה שלנו", "byOrder": "מצב הזמנה", "byStock": "זמינות", "byAdded": "מתי נוסף", "byScore": "התאמה לצרכים", "noPlace": "עוד בלי כתובת", "noSub": "בלי סוג", "noStars": "עוד בלי כוכבים", "noPrice": "בלי מחיר", "noPriceCard": "מחיר לא פורסם", "priceLow": "זולים יותר", "priceMid": "באמצע", "priceHigh": "יקרים יותר", "gBuy": "לרכוש — קדימה לעגלה", "gMaybe": "אולי — מתלבטים", "gNo": "ממש לא — נפרדים בכבוד", "gUndecided": "עוד לא החלטנו", "stChosen": "🛒 נבחר להזמנה", "stDiscuss": "עוד לא הוחלט", "stOrdered": "📦 הוזמן", "stRejected": "↩ הוסר מההזמנה", "inStock": "במלאי", "outStock": "אזל מהמלאי", "week": "השבוע", "month": "בחודש האחרון", "older": "לפני יותר מחודש", "buy": "לרכוש", "maybe": "אולי", "no": "ממש לא", "rooms": "חדרים", "kind": "סוג", "addRoom": "＋ חדר", "addKind": "＋ סוג", "more": "✎ עוד", "pickKind": "בחרי סוג…", "newKind": "＋ סוג חדש…", "newKindAsk": "שם הסוג החדש:", "who": "מי סימן מה ({n})", "avg": "ממוצע {a} · {n} דירגו", "noRating": "עוד אין דירוג", "productPage": "לדף המוצר ↗", "details": "פרטים מלאים", "addNote": "+ הערה", "editNote": "✎ הערה", "notePh": "הערה לפריט…", "drag": "גרירה", "hide": "הסתרה (אפשר להחזיר מסוף הדף)", "buyAt": "קונים מ־{store}", "markingAs": "מסמנים בשם", "changeName": "להחליף שם", "identify": "להזדהות כדי לסמן", "count": "{n} מועמדים", "opinions": "· {n} עם דעה", "show": "מראים", "all": "הכול", "onlyBuy": "🛒 רק לרכישה", "onlyMaybe": "🤔 רק אולי", "opinionOf": "הדעה של", "mine": "שלי", "everyone": "כולם", "nItems": "{n} פריטים", "oneItem": "פריט אחד", "emptyFilter": "אין כאן פריטים בסטטוס הזה.", "empty": "אין פריטים להצגה.", "hiddenN": "הוסתרו: {n} פריטים (אפשר להחזיר)", "hiddenOne": "הוסתר: פריט אחד (אפשר להחזיר)", "restore": "להחזיר", "dropRoom": "משחררים על החדר", "dropKind": "משחררים על הסוג", "dropOut": "מוציאים מהקבוצה הזאת", "saved": "✓ נשמר"}. */
+const DVM={"list": "☰ רשימה", "cards": "▦ תצוגת החלטה", "sortBy": "מסדרים לפי", "byPlace": "מיקום", "bySub": "סוג", "byPrice": "מחיר", "byStore": "חנות", "byStars": "כוכבים", "byStatus": "ההחלטה שלנו", "byOrder": "מצב הזמנה", "byStock": "זמינות", "byAdded": "מתי נוסף", "byScore": "התאמה לצרכים", "noPlace": "עוד בלי כתובת", "noSub": "בלי סוג", "noStars": "עוד בלי כוכבים", "noPrice": "בלי מחיר", "noPriceCard": "מחיר לא פורסם", "priceLow": "זולים יותר", "priceMid": "באמצע", "priceHigh": "יקרים יותר", "gBuy": "לרכוש — קדימה לעגלה", "gMaybe": "אולי — מתלבטים", "gNo": "ממש לא — נפרדים בכבוד", "gUndecided": "עוד לא החלטנו", "stChosen": "🛒 נבחר להזמנה", "stDiscuss": "עוד לא הוחלט", "stOrdered": "📦 הוזמן", "stRejected": "↩ הוסר מההזמנה", "inStock": "במלאי", "outStock": "אזל מהמלאי", "week": "השבוע", "month": "בחודש האחרון", "older": "לפני יותר מחודש", "buy": "לרכוש", "maybe": "אולי", "no": "ממש לא", "rooms": "חדרים", "kind": "סוג", "addRoom": "＋ חדר", "addKind": "＋ סוג", "more": "✎ עוד", "pickKind": "בחרי סוג…", "newKind": "＋ סוג חדש…", "newKindAsk": "שם הסוג החדש:", "who": "מי סימן מה ({n})", "avg": "ממוצע {a} · {n} דירגו", "noRating": "עוד אין דירוג", "productPage": "לדף המוצר ↗", "details": "פרטים מלאים", "addNote": "+ הערה", "editNote": "✎ הערה", "notePh": "הערה לפריט…", "drag": "גרירה", "hide": "הסתרה (אפשר להחזיר מסוף הדף)", "buyAt": "קונים מ־{store}", "markingAs": "מסמנים בשם", "changeName": "להחליף שם", "identify": "להזדהות כדי לסמן", "count": "{n} מועמדים", "opinions": "· {n} עם דעה", "show": "מראים", "all": "הכול", "onlyBuy": "🛒 רק לרכישה", "onlyMaybe": "🤔 רק אולי", "opinionOf": "הדעה של", "mine": "שלי", "everyone": "כולם", "nItems": "{n} פריטים", "oneItem": "פריט אחד", "emptyFilter": "אין כאן פריטים בסטטוס הזה.", "empty": "אין פריטים להצגה.", "hiddenN": "הוסתרו: {n} פריטים (אפשר להחזיר)", "hiddenOne": "הוסתר: פריט אחד (אפשר להחזיר)", "restore": "להחזיר", "dropRoom": "משחררים על החדר", "dropKind": "משחררים על הסוג", "dropOut": "מוציאים מהקבוצה הזאת", "saved": "✓ נשמר"};
+const DV={on:false, sort:'', filt:'', who:'me', sig:''};
+try{ DV.on=localStorage.getItem('dvOn')==='1'; DV.sort=localStorage.getItem('dvSort')||''; DV.who=localStorage.getItem('dvWho')||'me'; }catch(e){}
+if(new URLSearchParams(location.search).get('view')==='cards') DV.on=true;
+const dvKeep=(k,v)=>{ try{ localStorage.setItem(k,v); }catch(e){} };
+const dvFmt=(s,o)=>String(s).replace(/\{(\w+)\}/g,(m,k)=>o[k]==null?'':o[k]);
+const dvActive=()=>DV.on&&selCats.size>0&&!cur;
+const DV_STAR_RANK={yes:0,maybe:1,no:2};
+let dvDrag=null, dvArm=null, dvMarksMap=new Map();
+
+(function(){
+  const sw=document.createElement('div'); sw.id='dvSwitch'; sw.className='dvSwitch'; sw.hidden=true;
+  sw.innerHTML=`<button type="button" data-m="list">${esc(DVM.list)}</button><button type="button" data-m="dv">${esc(DVM.cards)}</button>`;
+  sw.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; DV.on=b.dataset.m==='dv'; dvKeep('dvOn',DV.on?'1':''); DV.sig=''; RE(); });
+  const root=document.createElement('div'); root.id='dvRoot'; root.hidden=true;
+  const dock=document.createElement('div'); dock.id='dvDock'; dock.className='dvDock';
+  const head=document.getElementById('catHead');
+  head.after(sw); grid.before(root); document.body.appendChild(dock);
+})();
+
+function dvItems(){
+  const q=(document.getElementById('q').value||'').trim();
+  return ITEMS.filter(i=>inCats(i)&&(!q||String(i.name||'').includes(q)));
+}
+function dvBuildMarks(){
+  const m=new Map();
+  allPeople().forEach(p=>{ Object.entries(p.items||{}).forEach(([id,x])=>{ const s=x.s&&x.s!=='none'?x.s:'', h=x.h||0; if(!s&&!h) return; if(!m.has(id)) m.set(id,[]); m.get(id).push({name:p.name,s,h}); }); });
+  dvMarksMap=m;
+}
+const dvVotes=id=>dvMarksMap.get(id)||[];
+function dvStars(id){
+  if(DV.who==='me') return (me&&(st.s[id]||{}).h)||0;
+  const v=dvVotes(id).filter(x=>x.h); return v.length?Math.round(v.reduce((a,x)=>a+x.h,0)/v.length):0;
+}
+function dvStatus(id){
+  if(DV.who==='me'){ const s=(st.s[id]||{}).status; return me&&s&&s!=='none'?s:''; }
+  return dvVotes(id).map(x=>x.s).filter(Boolean).sort((a,b)=>DV_STAR_RANK[a]-DV_STAR_RANK[b])[0]||'';
+}
+
+/* ---------- marks: stars and decision stay independent here (the list view ties them) ---------- */
+function dvSetMark(id,val){
+  if(!me){ openMe(); return; }
+  const s=S(id); s.status=s.status===val?'none':val; save(); paint(id); fbPushMark(id); renderPeople(); updateSumm(visible()); dvRender();
+}
+function dvSetStars(id,n){
+  if(!me){ openMe(); return; }
+  const s=S(id); s.h=s.h===n?0:n; save(); paint(id); fbPushMark(id); renderPeople(); dvRender();
+}
+
+/* ---------- sort = grouping ---------- */
+function dvSorts(its){
+  const live=its.filter(i=>!i.hidden), has=f=>live.some(f), out=[['place',DVM.byPlace]];
+  if(has(i=>i.sub)) out.push(['sub',DVM.bySub]);
+  out.push(['price',DVM.byPrice],['store',DVM.byStore],['stars',DVM.byStars],['status',DVM.byStatus],['order',DVM.byOrder]);
+  if(has(i=>i.oos)) out.push(['stock',DVM.byStock]);
+  if(has(i=>addedTs(i))) out.push(['added',DVM.byAdded]);
+  if(has(i=>i.score!=null)) out.push(['score',DVM.byScore]);
+  return out;
+}
+function dvDefaultSort(its){
+  const live=its.filter(i=>!i.hidden);
+  if(new Set(live.map(i=>i.sub||'')).size>1) return 'sub';
+  if(new Set(live.map(i=>itemPlaces(i)[0]||'')).size>1) return 'place';
+  return 'price';
+}
+function dvSubList(its){
+  const out=[]; CATS.filter(c=>selCats.has(c.key)).forEach(c=>(c.subs||[]).forEach(x=>{ if(!out.includes(x)) out.push(x); }));
+  its.forEach(i=>{ if(i.sub&&!out.includes(i.sub)) out.push(i.sub); });
+  return out;
+}
+function dvGroups(its,all){
+  const mode=DV.sort, out=[];
+  const add=(key,title,list,cls)=>{ if(list.length) out.push({key,title,its:list,cls:cls||''}); };
+  if(mode==='place'){
+    const names=placesList().map(p=>p.n); its.forEach(i=>itemPlaces(i).forEach(p=>{ if(!names.includes(p)) names.push(p); }));
+    add('',DVM.noPlace,its.filter(i=>!itemPlaces(i).length),'un');
+    names.forEach(p=>add(p,p,its.filter(i=>itemPlaces(i).includes(p))));
+  } else if(mode==='sub'){
+    add('',DVM.noSub,its.filter(i=>!i.sub),'un');
+    dvSubList(all).forEach(s=>add(s,s,its.filter(i=>i.sub===s)));
+  } else if(mode==='price'){
+    /* three groups by the prices actually offered, about the same number of items in each */
+    const pr=its.filter(i=>i.price).sort((a,b)=>a.price-b.price), n=pr.length;
+    const span=l=>l[0].price===l[l.length-1].price?nis(l[0].price):nis(l[0].price)+' – '+nis(l[l.length-1].price);
+    let parts=[pr];
+    if(n>=3){ const b1=pr[Math.ceil(n/3)-1].price, b2=pr[Math.ceil(2*n/3)-1].price;
+      parts=[pr.filter(i=>i.price<=b1),pr.filter(i=>i.price>b1&&i.price<=b2),pr.filter(i=>i.price>b2)]; }
+    const labs=[DVM.priceLow,DVM.priceMid,DVM.priceHigh];
+    parts.forEach((l,k)=>{ if(l.length) add(String(k),(n>=3?labs[k]+' · ':'')+span(l),l); });
+    add('x',DVM.noPrice,its.filter(i=>!i.price),'un');
+  } else if(mode==='store'){
+    const m=new Map(); its.forEach(i=>{ const k=storeShort(i); if(!m.has(k)) m.set(k,[]); m.get(k).push(i); });
+    [...m].sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0],'he')).forEach(([k,l])=>add(k,k,l));
+  } else if(mode==='stars'){
+    for(let n=5;n>=1;n--) add(String(n),'★'.repeat(n),its.filter(i=>dvStars(i.id)===n));
+    add('',DVM.noStars,its.filter(i=>!dvStars(i.id)),'un');
+  } else if(mode==='status'){
+    add('yes',DVM.gBuy,its.filter(i=>dvStatus(i.id)==='yes'));
+    add('maybe',DVM.gMaybe,its.filter(i=>dvStatus(i.id)==='maybe'));
+    add('no',DVM.gNo,its.filter(i=>dvStatus(i.id)==='no'));
+    add('',DVM.gUndecided,its.filter(i=>!dvStatus(i.id)),'un');
+  } else if(mode==='order'){
+    [['chosen',DVM.stChosen],['discuss',DVM.stDiscuss],['ordered',DVM.stOrdered],['rejected',DVM.stRejected]].forEach(([k,l])=>add(k,l,its.filter(i=>itemStatus(i)===k)));
+  } else if(mode==='stock'){
+    add('in',DVM.inStock,its.filter(i=>!i.oos)); add('out',DVM.outStock,its.filter(i=>i.oos));
+  } else if(mode==='added'){
+    const day=86400000, age=i=>addedTs(i)?(Date.now()-addedTs(i))/day:1e9;
+    add('w',DVM.week,its.filter(i=>age(i)<=7)); add('m',DVM.month,its.filter(i=>age(i)>7&&age(i)<=30)); add('o',DVM.older,its.filter(i=>age(i)>30));
+  } else if(mode==='score'){
+    const m=new Map(); its.forEach(i=>{ const b=scoreBand(i); if(!m.has(b.k)) m.set(b.k,{o:b.o,l:[]}); m.get(b.k).l.push(i); });
+    [...m].sort((a,b)=>a[1].o-b[1].o).forEach(([k,v])=>add(k,k,v.l));
+  }
+  return out;
+}
+
+/* ---------- card ---------- */
+const dvPlain=s=>String(s||'').replace(/<[^>]*>/g,'');
+const dvNorm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9א-ת]/g,'');
+function dvTitle(it){
+  const p=dvPlain(it.name).split(' · '), sn=dvNorm(storeShort(it));
+  /* many older names lead with the shop; the shop already has its own tag, so lead with the model */
+  if(p.length>1&&dvNorm(p[0])&&(sn.includes(dvNorm(p[0]))||dvNorm(p[0]).includes(sn))) p.shift();
+  return [p[0]||'',p.slice(1).join(' · ')];
+}
+function dvStoreTag(it){
+  const n=storeShort(it); if(n==='ללא חנות') return '';
+  const r=recStore(it), href=(r&&r.l)||it.link||'', h=hostOf(href);
+  const inner=(h?`<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(h)}&sz=64" alt="" loading="lazy" onerror="this.remove()">`:'')+`<b>${esc(n)}</b>`;
+  return /^https?:/.test(href)?`<a class="dvStore" href="${esc(href)}" target="_blank" rel="noopener" title="${esc(dvFmt(DVM.buyAt,{store:n}))}">${inner}</a>`:`<span class="dvStore">${inner}</span>`;
+}
+function dvCard(it,drag){
+  const id=it.id, mine=(me&&st.s[id])||{}, ms=mine.status&&mine.status!=='none'?mine.status:'', votes=dvVotes(id), tt=dvTitle(it), stt=itemStatus(it);
+  const pic=it.type==='color'?`<div class="dvSwatch" style="background:${esc(it.hex)}"></div>`
+    :it.img?`<img class="dvImg" src="${esc(it.img)}" alt="${esc(dvPlain(it.name))}" loading="lazy" draggable="false">`
+    :`<div class="dvNoImg">${(CATS.find(x=>x.key===it.cat)||{}).icon||'📦'}</div>`;
+  const rated=votes.filter(v=>v.h), avg=rated.length?rated.reduce((a,v)=>a+v.h,0)/rated.length:0;
+  const badge={ordered:DVM.stOrdered,chosen:DVM.stChosen,rejected:DVM.stRejected}[stt];
+  const price=it.price!=null&&it.price!==0?`<div class="dvPrice">${nis(it.price)}</div>`:`<div class="dvPrice none">${esc(DVM.noPriceCard)}</div>`;
+  const dims=it.type==='product'?dimsOf(it):'';
+  const places=itemPlaces(it);
+  const tags=(label,cls,list,act,btn)=>`<div class="dvTags"><span class="lbl">${esc(label)}</span>${list.map(x=>`<span class="dvTag ${cls}">${esc(x)}</span>`).join('')}<button type="button" class="dvPlus" data-act="${act}">${esc(list.length?DVM.more:btn)}</button></div>`;
+  const who=votes.length?`<details class="dvVotes"><summary>${esc(dvFmt(DVM.who,{n:votes.length}))}</summary><ul>${votes.map(v=>`<li><b>${esc(v.name)}</b>${'★'.repeat(v.h)}${v.h&&v.s?' · ':''}${esc({yes:DVM.buy,maybe:DVM.maybe,no:DVM.no}[v.s]||'')}</li>`).join('')}</ul></details>`:'';
+  return `<article class="dvc${ms?' s-'+ms:''}${stt==='rejected'?' rej':''}" data-id="${esc(id)}">
+    <div class="dvPic" data-act="open">${pic}${drag?`<button type="button" class="dvMini dvGrip" title="${esc(DVM.drag)}" aria-label="${esc(DVM.drag)}">⠿</button>`:''}<button type="button" class="dvMini dvDel" data-act="hide" title="${esc(DVM.hide)}" aria-label="${esc(DVM.hide)}">🗑</button>${dvStoreTag(it)}${it.oos?`<span class="dvOos">${esc(DVM.outStock)}</span>`:''}</div>
+    <div class="dvBody">
+      <h3 data-act="open">${it.pick?'⭐ ':''}${esc(tt[0])}</h3>
+      ${tt[1]?`<div class="dvRest">${esc(tt[1])}</div>`:''}
+      ${badge?`<div class="dvState ${stt}">${esc(badge)}</div>`:''}
+      ${price}
+      ${dims?`<div class="dvDims">📐 ${esc(dims)}</div>`:''}
+      <div class="dvStars">${[1,2,3,4,5].map(n=>`<button type="button" data-act="star" data-n="${n}" class="${n<=(mine.h||0)?'on':''}" aria-label="${n}">★</button>`).join('')}<span>${esc(rated.length?dvFmt(DVM.avg,{a:avg.toFixed(1).replace(/\.0$/,''),n:rated.length}):DVM.noRating)}</span></div>
+      <div class="dvSts">${[['yes','🛒',DVM.buy],['maybe','🤔',DVM.maybe],['no','🙅',DVM.no]].map(([k,ic,l])=>`<button type="button" data-act="mark" data-v="${k}" class="${k}" aria-pressed="${ms===k}"><span>${ic}</span>${esc(l)}</button>`).join('')}</div>
+      ${tags(DVM.rooms,'pl',places,'place',DVM.addRoom)}
+      ${tags(DVM.kind,'pu',it.sub?[it.sub]:[],'sub',DVM.addKind)}
+      ${who}
+      <div class="dvRow">${it.link?`<a class="dvLnk" href="${esc(it.link)}" target="_blank" rel="noopener">${esc(DVM.productPage)}</a>`:''}<button type="button" class="dvTxt" data-act="open">${esc(DVM.details)}</button><button type="button" class="dvTxt end" data-act="note">${esc(mine.note?DVM.editNote:DVM.addNote)}</button></div>
+      <textarea class="dvNote" placeholder="${esc(DVM.notePh)}" ${mine.note?'':'hidden'}>${esc(mine.note||'')}</textarea>
+    </div>
+  </article>`;
+}
+
+/* ---------- page ---------- */
+function dvRender(){
+  const root=document.getElementById('dvRoot'), sw=document.getElementById('dvSwitch'); if(!root) return;
+  sw.hidden=!(selCats.size>0&&!cur);
+  sw.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.m==='dv')===DV.on)));
+  const on=dvActive();
+  document.body.classList.toggle('dv-on',on); root.hidden=!on;
+  if(!on){ root.innerHTML=''; DV.sig=''; return; }
+  if(dvDrag||(root.contains(document.activeElement)&&/^(TEXTAREA|SELECT)$/.test(document.activeElement.tagName))) return;
+  dvBuildMarks();
+  const all=dvItems(), live=all.filter(i=>!i.hidden), hid=all.filter(i=>i.hidden);
+  const sorts=dvSorts(all);
+  if(!sorts.some(s=>s[0]===DV.sort)) DV.sort=dvDefaultSort(all);
+  if(!me) DV.who='all';
+  const shown=live.filter(i=>!DV.filt||dvStatus(i.id)===DV.filt);
+  const sig=JSON.stringify([DV.sort,DV.filt,DV.who,me&&me.name,[...selCats],all.map(i=>[i.id,i.name,i.price,i.sub,itemPlaces(i),i.hidden?1:0,itemStatus(i),i.oos?1:0,i.img,i.dims,dvVotes(i.id),(st.s[i.id]||{}).note||''])]);
+  if(sig===DV.sig) return; DV.sig=sig;
+  const drag=DV.sort==='place'||DV.sort==='sub';
+  const seg=(act,pairs,val)=>`<div class="dvSeg">${pairs.map(([k,l])=>`<button type="button" data-act="${act}" data-v="${k}" aria-pressed="${val===k}">${esc(l)}</button>`).join('')}</div>`;
+  let h=`<div class="dvWho">${me?`${esc(DVM.markingAs)} <b>${esc(me.name)}</b> · <button type="button" class="dvLink" data-act="me">${esc(DVM.changeName)}</button>`:`<button type="button" class="dvLink" data-act="me">${esc(DVM.identify)}</button>`}</div>
+    <div class="dvBar"><span class="dvStat">${esc(dvFmt(DVM.count,{n:live.length}))} <small>${esc(dvFmt(DVM.opinions,{n:live.filter(i=>dvVotes(i.id).length).length}))}</small></span>
+      <label class="dvCtl">${esc(DVM.sortBy)} <select class="dvSort">${sorts.map(([k,l])=>`<option value="${k}" ${k===DV.sort?'selected':''}>${esc(l)}</option>`).join('')}</select></label>
+      <div class="dvCtl">${esc(DVM.show)} ${seg('filt',[['',DVM.all],['yes',DVM.onlyBuy],['maybe',DVM.onlyMaybe]],DV.filt)}</div>
+      ${me?`<div class="dvCtl">${esc(DVM.opinionOf)} ${seg('who',[['me',DVM.mine],['all',DVM.everyone]],DV.who)}</div>`:''}
+    </div>`;
+  dvGroups(shown,all).forEach(g=>{ h+=`<section class="dvGrp ${g.cls}" data-gk="${esc(g.key)}"><h2>${esc(g.title)} <span>${esc(g.its.length===1?DVM.oneItem:dvFmt(DVM.nItems,{n:g.its.length}))}</span></h2><div class="dvGrid">${g.its.map(i=>dvCard(i,drag)).join('')}</div></section>`; });
+  if(!shown.length) h+=`<div class="dvEmpty">${esc(DV.filt?DVM.emptyFilter:DVM.empty)}</div>`;
+  if(hid.length) h+=`<details class="dvTrash"><summary>${esc(hid.length===1?DVM.hiddenOne:dvFmt(DVM.hiddenN,{n:hid.length}))}</summary>${hid.map(i=>`<div class="it">${i.img?`<img src="${esc(i.img)}" alt="" loading="lazy">`:''}<span>${esc(dvPlain(i.name))}</span><button type="button" data-act="restore" data-id="${esc(i.id)}">${esc(DVM.restore)}</button></div>`).join('')}</details>`;
+  const open=!!root.querySelector('.dvTrash[open]');
+  root.innerHTML=h;
+  if(open){ const t=root.querySelector('.dvTrash'); if(t) t.open=true; }
+}
+
+/* ---------- events ---------- */
+function dvKindSelect(btn,id){
+  const it=byId[id]; if(!it) return;
+  const cc=CATS.find(x=>x.key===it.cat)||{}, used=ITEMS.filter(i=>i.cat===it.cat&&i.sub).map(i=>i.sub);
+  const subs=[...new Set([...(cc.subs||[]),...used])];
+  const sel=document.createElement('select'); sel.className='dvPick';
+  sel.innerHTML=`<option value="__keep">${esc(DVM.pickKind)}</option><option value="">${esc(DVM.noSub)}</option>${subs.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('')}<option value="__new">${esc(DVM.newKind)}</option>`;
+  btn.replaceWith(sel); sel.focus();
+  sel.onchange=()=>{ let v=sel.value; sel.blur();
+    if(v==='__new'){ v=(prompt(DVM.newKindAsk)||'').trim(); if(v) setCatMeta(it.cat,{subs:[...new Set([...subs,v])]}); else v='__keep'; }
+    DV.sig=''; if(v!=='__keep') setSub(id,v); else dvRender(); };
+  sel.onblur=()=>{ setTimeout(()=>{ if(sel.isConnected){ DV.sig=''; dvRender(); } },150); };
+}
+document.getElementById('dvRoot').addEventListener('click',e=>{
+  const a=e.target.closest('[data-act]'); if(!a||e.target.closest('a')) return;
+  const card=e.target.closest('.dvc'), id=card?card.dataset.id:a.dataset.id, act=a.dataset.act;
+  if(act==='me') openMe();
+  else if(act==='filt'){ DV.filt=a.dataset.v; dvRender(); }
+  else if(act==='who'){ DV.who=a.dataset.v; dvKeep('dvWho',DV.who); dvRender(); }
+  else if(act==='open') openItem(id);
+  else if(act==='hide'||act==='restore') toggleHidden(id);
+  else if(act==='star') dvSetStars(id,Number(a.dataset.n));
+  else if(act==='mark') dvSetMark(id,a.dataset.v);
+  else if(act==='place') openPlaceDlg(id);
+  else if(act==='sub') dvKindSelect(a,id);
+  else if(act==='note'){ const t=card.querySelector('.dvNote'); t.hidden=!t.hidden; if(!t.hidden) t.focus(); }
+});
+document.getElementById('dvRoot').addEventListener('change',e=>{
+  if(e.target.classList.contains('dvSort')){ DV.sort=e.target.value; dvKeep('dvSort',DV.sort); e.target.blur(); DV.sig=''; dvRender(); }
+});
+document.getElementById('dvRoot').addEventListener('focusout',e=>{
+  const t=e.target; if(!t.classList.contains('dvNote')) return;
+  const id=t.closest('.dvc').dataset.id, v=t.value.trim(); if(((st.s[id]||{}).note||'')===v) return;
+  if(!me){ openMe(); return; }
+  setN(id,v); paint(id); say(DVM.saved,1200);
+});
+
+/* ---------- drag between groups (place / kind): mouse anywhere on the card, touch from the grip ---------- */
+document.getElementById('dvRoot').addEventListener('pointerdown',e=>{
+  const card=e.target.closest('.dvc'); if(!card||e.button>0||(DV.sort!=='place'&&DV.sort!=='sub')) return;
+  const grip=!!e.target.closest('.dvGrip');
+  if(!grip&&(e.pointerType!=='mouse'||e.target.closest('a,select,textarea,button,summary,input,details'))) return;
+  dvArm={id:card.dataset.id,card,x:e.clientX,y:e.clientY}; if(grip||!e.target.closest('h3,.dvRest')) e.preventDefault();
+});
+function dvStartDrag(e){
+  const {id,card}=dvArm; dvArm=null;
+  const sec=card.closest('.dvGrp'), from=sec?sec.dataset.gk:'';
+  const ghost=card.cloneNode(true); ghost.className='dvc dvGhost'; document.body.appendChild(ghost);
+  card.classList.add('dragging'); dvDrag={id,ghost,card,from,over:null};
+  const list=DV.sort==='place'?placesList().map(p=>p.n):dvSubList(dvItems());
+  const dock=document.getElementById('dvDock');
+  dock.innerHTML=`<b>${esc(DV.sort==='place'?DVM.dropRoom:DVM.dropKind)}</b><div>${list.concat(['']).map(p=>`<span class="d" data-drop="${esc(p)}">${esc(p||DVM.dropOut)}</span>`).join('')}</div>`;
+  dock.classList.add('on'); document.body.style.userSelect='none'; dvMoveDrag(e);
+}
+function dvMoveDrag(e){
+  const g=dvDrag.ghost; g.style.left=(e.clientX-85)+'px'; g.style.top=(e.clientY-60)+'px';
+  if(e.clientY>innerHeight-70) scrollBy(0,14);
+  g.style.display='none'; const t=document.elementFromPoint(e.clientX,e.clientY); g.style.display='';
+  document.querySelectorAll('.dvOver').forEach(x=>x.classList.remove('dvOver'));
+  const d=t&&t.closest('#dvDock .d'), s=t&&t.closest('.dvGrp');
+  if(d){ d.classList.add('dvOver'); dvDrag.over=d.dataset.drop; } else if(s){ s.classList.add('dvOver'); dvDrag.over=s.dataset.gk; } else dvDrag.over=null;
+}
+function dvEndDrag(commit){
+  const {id,ghost,card,from,over}=dvDrag; dvDrag=null;
+  ghost.remove(); card.classList.remove('dragging'); document.getElementById('dvDock').classList.remove('on'); document.body.style.userSelect='';
+  document.querySelectorAll('.dvOver').forEach(x=>x.classList.remove('dvOver'));
+  const it=byId[id];
+  if(!commit||!it||over===null||over===from) return;
+  DV.sig='';
+  if(DV.sort==='sub') setSub(id,over);
+  else { const set=new Set(itemPlaces(it)); set.delete(from); if(over) set.add(over);
+    it.places=set.size?[...set]:['__none']; patchItem(id,{places:it.places}); paintLoc(els.get(id),it); say(DVM.saved,1200); RE(); }
+}
+addEventListener('pointermove',e=>{ if(dvArm&&!dvDrag&&Math.hypot(e.clientX-dvArm.x,e.clientY-dvArm.y)>6) dvStartDrag(e); if(dvDrag) dvMoveDrag(e); });
+addEventListener('pointerup',()=>{ if(dvDrag) dvEndDrag(true); dvArm=null; });
+addEventListener('pointercancel',()=>{ if(dvDrag) dvEndDrag(false); dvArm=null; });
+
+{ const _R=RE; RE=function(a){ _R(a); try{ dvRender(); }catch(e){ console.warn(e); } }; }
+{ const _rp=renderPeople; renderPeople=function(){ _rp(); try{ if(dvActive()) dvRender(); }catch(e){ console.warn(e); } }; }
+document.getElementById('q').addEventListener('input',()=>dvRender());
 
 rebuild(); applyHash(); tabsHTML(); buildChips(); RE(true); if(selCats.size) syncHash(); cmpBarPaint();
 { const _q=new URLSearchParams(location.search), _as=(_q.get('as')||'').trim(); if(!me&&_as){ me={pk:pkFromName(_as),name:_as}; localStorage.setItem('ida-me',JSON.stringify(me)); } }

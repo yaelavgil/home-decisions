@@ -3002,6 +3002,7 @@ body:has(.cmpBar:not([hidden])) .qfabs{inset-block-end:calc(92px + env(safe-area
 .cstars .cs>button{height:44px;min-width:32px}
 .cstars .cs button:focus-visible,.editb:focus-visible,.selb:focus-visible{outline:2px solid var(--brass-d,#8a5a00);outline-offset:2px}
 body:has(.cmpBar:not([hidden])) .qfabs{inset-block-end:calc(14px + env(safe-area-inset-bottom,0px))}
+__DV_CSS__
 </style>
 </head>
 <body>
@@ -3679,7 +3680,7 @@ function guessStore(it){
    carries both "עלי אקספרס" (21 items) and "AliExpress" (2). Trimming cannot catch that, so
    the few real aliases are listed. Keys are compared lowercased after trimming. */
 const STORE_ALIAS={'עלי אקספרס':'AliExpress','עליאקספרס':'AliExpress','aliexpress':'AliExpress',
-  'ali express':'AliExpress','איקאה':'IKEA','ikea':'IKEA','הום סנטר':'Home Center','home center':'Home Center'};
+  'ali express':'AliExpress','חותם':'Hootam','hootam':'Hootam','רהיטי חותם':'Hootam','איקאה':'IKEA','ikea':'IKEA','הום סנטר':'Home Center','home center':'Home Center'};
 function storeShort(it){ const n=guessStore(it); if(!n||n==='לא ידוע') return 'ללא חנות';
   const t=String(n).replace(/\s*[(·|].*$/,'').replace(/\s*[—–-]\s+.*$/,'').trim();
   if(!t) return 'ללא חנות';
@@ -5943,12 +5944,12 @@ function fbPoll(){ fetch(`${DB}/picks.json`).then(r=>r.json()).then(d=>{
 const GL={yes:'✓',maybe:'?',no:'✕'};
 function allPeople(){
   const arr=Object.entries(remote).filter(([pk,p])=>p&&p.name).map(([pk,p])=>({pk,name:p.name,items:p.items||{}}));
-  if(me){ const items={}; Object.keys(st.s).forEach(id=>{const s=st.s[id]; if(s&&s.status&&s.status!=='none')items[id]={s:s.status,n:s.note||'',q:s.qty||1,h:s.h||0};});
+  if(me){ const items={}; Object.keys(st.s).forEach(id=>{const s=st.s[id]; if(s&&((s.status&&s.status!=='none')||s.h>0))items[id]={s:s.status||'none',n:s.note||'',q:s.qty||1,h:s.h||0};});
     const others=arr.filter(p=>p.pk!==me.pk); others.push({pk:me.pk,name:me.name,items}); return others; }
   return arr;
 }
 function namesList(){ const out=[],seen=new Set(); allPeople().forEach(p=>{if(p.name&&!seen.has(p.name)){seen.add(p.name);out.push(p.name);}}); return out; }
-function markOf(name,id){ for(const p of allPeople()){ if(p.name===name){ const m=p.items[id]; if(m&&((m.s&&m.s!=='none')||(m.n&&String(m.n).trim())||(m.q&&m.q>1))) return m; } } return null; }
+function markOf(name,id){ for(const p of allPeople()){ if(p.name===name){ const m=p.items[id]; if(m&&((m.s&&m.s!=='none')||m.h>0||(m.n&&String(m.n).trim())||(m.q&&m.q>1))) return m; } } return null; }
 function statusOfName(name,id){ const m=markOf(name,id); return m?m.s:'none'; }
 function marksFor(id){ const out=[]; namesList().forEach(name=>{ const m=markOf(name,id); if(m) out.push({name,status:m.s,note:m.n||'',qty:m.q||1,h:m.h||0,mine:me&&name===me.name}); }); return out; }
 function renderPeople(){
@@ -5956,7 +5957,7 @@ function renderPeople(){
     box.innerHTML=ms.map(m=>{
       const qty=(m.qty&&m.qty>1)?` <b>×${m.qty}</b>`:'';
       const note=(!m.mine&&m.note&&m.note.trim())?`<span class="pnote">${m.note.trim().replace(/</g,'&lt;')}</span>`:'';
-      return `<div class="pmark"><span class="pchip s-${m.status||'none'}${m.mine?' me':''}"><span class="g">${GL[m.status]||'💬'}</span>${m.name}${qty}</span>${note}</div>`;
+      return `<div class="pmark"><span class="pchip s-${m.status||'none'}${m.mine?' me':''}"><span class="g">${GL[m.status]||(m.h?'★':'💬')}</span>${m.name}${qty}</span>${note}</div>`;
     }).join('');
     box.style.display=ms.length?'':'none';
     { const v=ms.filter(m=>m.h>0), btn=c.querySelector('.cstars .avg'), vl=c.querySelector('.voteList');
@@ -5979,7 +5980,7 @@ function loadMyMarks(){
   if(!me)return;
   fetch(`${DB}/picks/${me.pk}.json`).then(r=>r.json()).then(node=>{
     if(node&&node.items){ let ch=false;
-      Object.entries(node.items).forEach(([id,m])=>{ if(m&&m.s&&m.s!=='none'){ const cur=st.s[id]; if(!cur||!cur.status||cur.status==='none'){ st.s[id]={status:m.s,note:m.n||'',qty:m.q||1,h:m.h||0}; ch=true; } else if(m.h>0&&!cur.h){ cur.h=m.h; ch=true; } } });
+      Object.entries(node.items).forEach(([id,m])=>{ if(m&&((m.s&&m.s!=='none')||m.h>0)){ const cur=st.s[id]; if(!cur||!cur.status||cur.status==='none'){ st.s[id]={status:m.s,note:m.n||'',qty:m.q||1,h:m.h||0}; ch=true; } else if(m.h>0&&!cur.h){ cur.h=m.h; ch=true; } } });
       if(ch){ save(); els.forEach((c,id)=>paint(id)); updateSumm(visible()); renderPeople(); } }
   }).catch(()=>{});
 }
@@ -6458,6 +6459,7 @@ document.addEventListener('keydown',e=>{ if(e.key!=='Escape') return;
 { const _cl=afClearAll; afClearAll=function(){ Object.keys(QF_ST).forEach(k=>QF_ST[k]=new Set()); _cl(); }; }
 { const _R2=RE; RE=function(a){ _R2(a); try{ qfRender(); }catch(e){ console.warn(e); } }; }
 
+__DV_JS__
 rebuild(); applyHash(); tabsHTML(); buildChips(); RE(true); if(selCats.size) syncHash(); cmpBarPaint();
 { const _q=new URLSearchParams(location.search), _as=(_q.get('as')||'').trim(); if(!me&&_as){ me={pk:pkFromName(_as),name:_as}; localStorage.setItem('ida-me',JSON.stringify(me)); } }
 if(me){ me.pk=pkFromName(me.name); localStorage.setItem('ida-me',JSON.stringify(me)); fbPushName(); startSync(); } else openMe();
@@ -7403,7 +7405,10 @@ def _apply_checks(_data):
     return _n
 print("refresh overlay:",_apply_checks(DATA),"items")
 
-out=(tpl.replace("__DATA__",json.dumps(DATA,ensure_ascii=False))
+_dv=lambda f:open(os.path.join(REPO,f),encoding="utf-8").read()
+out=(tpl.replace("__DV_CSS__",_dv("decide_view.css")).replace("__DV_JS__",_dv("decide_view.js"))
+        .replace("__DVMSG__",json.dumps({k:t(v) for k,v in i18n.UI_DV.items()},ensure_ascii=False))
+        .replace("__DATA__",json.dumps(DATA,ensure_ascii=False))
         .replace("__CATS__",json.dumps(CATS,ensure_ascii=False))
         .replace("__CRIT__",json.dumps(CRIT,ensure_ascii=False))
         .replace("__DBURL__",DBURL)

@@ -119,8 +119,170 @@ CATEGORY_BALCONY_FURNITURE_DESC = "category.balcony_furniture_desc"
 CATEGORY_FOOTBALL_GOALS_LABEL = "category.football_goals_label"
 CATEGORY_FOOTBALL_GOALS_DESC = "category.football_goals_desc"
 
+# 29.12.2026: decision view (decide_view.js)
+UI_DV_LIST = "ui.dv.list"
+UI_DV_CARDS = "ui.dv.cards"
+UI_DV_SORT_BY = "ui.dv.sortBy"
+UI_DV_BY_PLACE = "ui.dv.byPlace"
+UI_DV_BY_SUB = "ui.dv.bySub"
+UI_DV_BY_PRICE = "ui.dv.byPrice"
+UI_DV_BY_STORE = "ui.dv.byStore"
+UI_DV_BY_STARS = "ui.dv.byStars"
+UI_DV_BY_STATUS = "ui.dv.byStatus"
+UI_DV_BY_ORDER = "ui.dv.byOrder"
+UI_DV_BY_STOCK = "ui.dv.byStock"
+UI_DV_BY_ADDED = "ui.dv.byAdded"
+UI_DV_BY_SCORE = "ui.dv.byScore"
+UI_DV_NO_PLACE = "ui.dv.noPlace"
+UI_DV_NO_SUB = "ui.dv.noSub"
+UI_DV_NO_STARS = "ui.dv.noStars"
+UI_DV_NO_PRICE = "ui.dv.noPrice"
+UI_DV_NO_PRICE_CARD = "ui.dv.noPriceCard"
+UI_DV_PRICE_LOW = "ui.dv.priceLow"
+UI_DV_PRICE_MID = "ui.dv.priceMid"
+UI_DV_PRICE_HIGH = "ui.dv.priceHigh"
+UI_DV_G_BUY = "ui.dv.gBuy"
+UI_DV_G_MAYBE = "ui.dv.gMaybe"
+UI_DV_G_NO = "ui.dv.gNo"
+UI_DV_G_UNDECIDED = "ui.dv.gUndecided"
+UI_DV_ST_CHOSEN = "ui.dv.stChosen"
+UI_DV_ST_DISCUSS = "ui.dv.stDiscuss"
+UI_DV_ST_ORDERED = "ui.dv.stOrdered"
+UI_DV_ST_REJECTED = "ui.dv.stRejected"
+UI_DV_IN_STOCK = "ui.dv.inStock"
+UI_DV_OUT_STOCK = "ui.dv.outStock"
+UI_DV_WEEK = "ui.dv.week"
+UI_DV_MONTH = "ui.dv.month"
+UI_DV_OLDER = "ui.dv.older"
+UI_DV_BUY = "ui.dv.buy"
+UI_DV_MAYBE = "ui.dv.maybe"
+UI_DV_NO = "ui.dv.no"
+UI_DV_ROOMS = "ui.dv.rooms"
+UI_DV_KIND = "ui.dv.kind"
+UI_DV_ADD_ROOM = "ui.dv.addRoom"
+UI_DV_ADD_KIND = "ui.dv.addKind"
+UI_DV_MORE = "ui.dv.more"
+UI_DV_PICK_KIND = "ui.dv.pickKind"
+UI_DV_NEW_KIND = "ui.dv.newKind"
+UI_DV_NEW_KIND_ASK = "ui.dv.newKindAsk"
+UI_DV_WHO = "ui.dv.who"
+UI_DV_AVG = "ui.dv.avg"
+UI_DV_NO_RATING = "ui.dv.noRating"
+UI_DV_PRODUCT_PAGE = "ui.dv.productPage"
+UI_DV_DETAILS = "ui.dv.details"
+UI_DV_ADD_NOTE = "ui.dv.addNote"
+UI_DV_EDIT_NOTE = "ui.dv.editNote"
+UI_DV_NOTE_PH = "ui.dv.notePh"
+UI_DV_DRAG = "ui.dv.drag"
+UI_DV_HIDE = "ui.dv.hide"
+UI_DV_BUY_AT = "ui.dv.buyAt"
+UI_DV_MARKING_AS = "ui.dv.markingAs"
+UI_DV_CHANGE_NAME = "ui.dv.changeName"
+UI_DV_IDENTIFY = "ui.dv.identify"
+UI_DV_COUNT = "ui.dv.count"
+UI_DV_OPINIONS = "ui.dv.opinions"
+UI_DV_SHOW = "ui.dv.show"
+UI_DV_ALL = "ui.dv.all"
+UI_DV_ONLY_BUY = "ui.dv.onlyBuy"
+UI_DV_ONLY_MAYBE = "ui.dv.onlyMaybe"
+UI_DV_OPINION_OF = "ui.dv.opinionOf"
+UI_DV_MINE = "ui.dv.mine"
+UI_DV_EVERYONE = "ui.dv.everyone"
+UI_DV_N_ITEMS = "ui.dv.nItems"
+UI_DV_ONE_ITEM = "ui.dv.oneItem"
+UI_DV_EMPTY_FILTER = "ui.dv.emptyFilter"
+UI_DV_EMPTY = "ui.dv.empty"
+UI_DV_HIDDEN_N = "ui.dv.hiddenN"
+UI_DV_HIDDEN_ONE = "ui.dv.hiddenOne"
+UI_DV_RESTORE = "ui.dv.restore"
+UI_DV_DROP_ROOM = "ui.dv.dropRoom"
+UI_DV_DROP_KIND = "ui.dv.dropKind"
+UI_DV_DROP_OUT = "ui.dv.dropOut"
+UI_DV_SAVED = "ui.dv.saved"
+# name used in the page script -> message ID
+UI_DV = {"list": UI_DV_LIST, "cards": UI_DV_CARDS, "sortBy": UI_DV_SORT_BY, "byPlace": UI_DV_BY_PLACE, "bySub": UI_DV_BY_SUB, "byPrice": UI_DV_BY_PRICE, "byStore": UI_DV_BY_STORE, "byStars": UI_DV_BY_STARS, "byStatus": UI_DV_BY_STATUS, "byOrder": UI_DV_BY_ORDER, "byStock": UI_DV_BY_STOCK, "byAdded": UI_DV_BY_ADDED, "byScore": UI_DV_BY_SCORE, "noPlace": UI_DV_NO_PLACE, "noSub": UI_DV_NO_SUB, "noStars": UI_DV_NO_STARS, "noPrice": UI_DV_NO_PRICE, "noPriceCard": UI_DV_NO_PRICE_CARD, "priceLow": UI_DV_PRICE_LOW, "priceMid": UI_DV_PRICE_MID, "priceHigh": UI_DV_PRICE_HIGH, "gBuy": UI_DV_G_BUY, "gMaybe": UI_DV_G_MAYBE, "gNo": UI_DV_G_NO, "gUndecided": UI_DV_G_UNDECIDED, "stChosen": UI_DV_ST_CHOSEN, "stDiscuss": UI_DV_ST_DISCUSS, "stOrdered": UI_DV_ST_ORDERED, "stRejected": UI_DV_ST_REJECTED, "inStock": UI_DV_IN_STOCK, "outStock": UI_DV_OUT_STOCK, "week": UI_DV_WEEK, "month": UI_DV_MONTH, "older": UI_DV_OLDER, "buy": UI_DV_BUY, "maybe": UI_DV_MAYBE, "no": UI_DV_NO, "rooms": UI_DV_ROOMS, "kind": UI_DV_KIND, "addRoom": UI_DV_ADD_ROOM, "addKind": UI_DV_ADD_KIND, "more": UI_DV_MORE, "pickKind": UI_DV_PICK_KIND, "newKind": UI_DV_NEW_KIND, "newKindAsk": UI_DV_NEW_KIND_ASK, "who": UI_DV_WHO, "avg": UI_DV_AVG, "noRating": UI_DV_NO_RATING, "productPage": UI_DV_PRODUCT_PAGE, "details": UI_DV_DETAILS, "addNote": UI_DV_ADD_NOTE, "editNote": UI_DV_EDIT_NOTE, "notePh": UI_DV_NOTE_PH, "drag": UI_DV_DRAG, "hide": UI_DV_HIDE, "buyAt": UI_DV_BUY_AT, "markingAs": UI_DV_MARKING_AS, "changeName": UI_DV_CHANGE_NAME, "identify": UI_DV_IDENTIFY, "count": UI_DV_COUNT, "opinions": UI_DV_OPINIONS, "show": UI_DV_SHOW, "all": UI_DV_ALL, "onlyBuy": UI_DV_ONLY_BUY, "onlyMaybe": UI_DV_ONLY_MAYBE, "opinionOf": UI_DV_OPINION_OF, "mine": UI_DV_MINE, "everyone": UI_DV_EVERYONE, "nItems": UI_DV_N_ITEMS, "oneItem": UI_DV_ONE_ITEM, "emptyFilter": UI_DV_EMPTY_FILTER, "empty": UI_DV_EMPTY, "hiddenN": UI_DV_HIDDEN_N, "hiddenOne": UI_DV_HIDDEN_ONE, "restore": UI_DV_RESTORE, "dropRoom": UI_DV_DROP_ROOM, "dropKind": UI_DV_DROP_KIND, "dropOut": UI_DV_DROP_OUT, "saved": UI_DV_SAVED}
+
 MESSAGES = {
     "he": {
+        UI_DV_LIST: '☰ רשימה',
+        UI_DV_CARDS: '▦ תצוגת החלטה',
+        UI_DV_SORT_BY: 'מסדרים לפי',
+        UI_DV_BY_PLACE: 'מיקום',
+        UI_DV_BY_SUB: 'סוג',
+        UI_DV_BY_PRICE: 'מחיר',
+        UI_DV_BY_STORE: 'חנות',
+        UI_DV_BY_STARS: 'כוכבים',
+        UI_DV_BY_STATUS: 'ההחלטה שלנו',
+        UI_DV_BY_ORDER: 'מצב הזמנה',
+        UI_DV_BY_STOCK: 'זמינות',
+        UI_DV_BY_ADDED: 'מתי נוסף',
+        UI_DV_BY_SCORE: 'התאמה לצרכים',
+        UI_DV_NO_PLACE: 'עוד בלי כתובת',
+        UI_DV_NO_SUB: 'בלי סוג',
+        UI_DV_NO_STARS: 'עוד בלי כוכבים',
+        UI_DV_NO_PRICE: 'בלי מחיר',
+        UI_DV_NO_PRICE_CARD: 'מחיר לא פורסם',
+        UI_DV_PRICE_LOW: 'זולים יותר',
+        UI_DV_PRICE_MID: 'באמצע',
+        UI_DV_PRICE_HIGH: 'יקרים יותר',
+        UI_DV_G_BUY: 'לרכוש — קדימה לעגלה',
+        UI_DV_G_MAYBE: 'אולי — מתלבטים',
+        UI_DV_G_NO: 'ממש לא — נפרדים בכבוד',
+        UI_DV_G_UNDECIDED: 'עוד לא החלטנו',
+        UI_DV_ST_CHOSEN: '🛒 נבחר להזמנה',
+        UI_DV_ST_DISCUSS: 'עוד לא הוחלט',
+        UI_DV_ST_ORDERED: '📦 הוזמן',
+        UI_DV_ST_REJECTED: '↩ הוסר מההזמנה',
+        UI_DV_IN_STOCK: 'במלאי',
+        UI_DV_OUT_STOCK: 'אזל מהמלאי',
+        UI_DV_WEEK: 'השבוע',
+        UI_DV_MONTH: 'בחודש האחרון',
+        UI_DV_OLDER: 'לפני יותר מחודש',
+        UI_DV_BUY: 'לרכוש',
+        UI_DV_MAYBE: 'אולי',
+        UI_DV_NO: 'ממש לא',
+        UI_DV_ROOMS: 'חדרים',
+        UI_DV_KIND: 'סוג',
+        UI_DV_ADD_ROOM: '＋ חדר',
+        UI_DV_ADD_KIND: '＋ סוג',
+        UI_DV_MORE: '✎ עוד',
+        UI_DV_PICK_KIND: 'בחרי סוג…',
+        UI_DV_NEW_KIND: '＋ סוג חדש…',
+        UI_DV_NEW_KIND_ASK: 'שם הסוג החדש:',
+        UI_DV_WHO: 'מי סימן מה ({n})',
+        UI_DV_AVG: 'ממוצע {a} · {n} דירגו',
+        UI_DV_NO_RATING: 'עוד אין דירוג',
+        UI_DV_PRODUCT_PAGE: 'לדף המוצר ↗',
+        UI_DV_DETAILS: 'פרטים מלאים',
+        UI_DV_ADD_NOTE: '+ הערה',
+        UI_DV_EDIT_NOTE: '✎ הערה',
+        UI_DV_NOTE_PH: 'הערה לפריט…',
+        UI_DV_DRAG: 'גרירה',
+        UI_DV_HIDE: 'הסתרה (אפשר להחזיר מסוף הדף)',
+        UI_DV_BUY_AT: 'קונים מ־{store}',
+        UI_DV_MARKING_AS: 'מסמנים בשם',
+        UI_DV_CHANGE_NAME: 'להחליף שם',
+        UI_DV_IDENTIFY: 'להזדהות כדי לסמן',
+        UI_DV_COUNT: '{n} מועמדים',
+        UI_DV_OPINIONS: '· {n} עם דעה',
+        UI_DV_SHOW: 'מראים',
+        UI_DV_ALL: 'הכול',
+        UI_DV_ONLY_BUY: '🛒 רק לרכישה',
+        UI_DV_ONLY_MAYBE: '🤔 רק אולי',
+        UI_DV_OPINION_OF: 'הדעה של',
+        UI_DV_MINE: 'שלי',
+        UI_DV_EVERYONE: 'כולם',
+        UI_DV_N_ITEMS: '{n} פריטים',
+        UI_DV_ONE_ITEM: 'פריט אחד',
+        UI_DV_EMPTY_FILTER: 'אין כאן פריטים בסטטוס הזה.',
+        UI_DV_EMPTY: 'אין פריטים להצגה.',
+        UI_DV_HIDDEN_N: 'הוסתרו: {n} פריטים (אפשר להחזיר)',
+        UI_DV_HIDDEN_ONE: 'הוסתר: פריט אחד (אפשר להחזיר)',
+        UI_DV_RESTORE: 'להחזיר',
+        UI_DV_DROP_ROOM: 'משחררים על החדר',
+        UI_DV_DROP_KIND: 'משחררים על הסוג',
+        UI_DV_DROP_OUT: 'מוציאים מהקבוצה הזאת',
+        UI_DV_SAVED: '✓ נשמר',
         CATEGORY_BALCONY_TV_LABEL: "טלוויזיה למרפסת",
         CATEGORY_BALCONY_TV_DESC: "טלוויזיה חכמה סמסונג 43״ למרפסת העליונה",
         CATEGORY_GARDEN_HAMMOCKS_LABEL: "ערסלים",
