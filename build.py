@@ -1578,9 +1578,9 @@ CATS=[{"key":"all","label":"הכול","icon":"✦","slug":"all"},
       {"key":"פח","label":"פח","icon":"🗑️","slug":"bin","subs":["חיישן · 50 ל׳+ · על רגליים (מועדף)","חיישן · 50 ל׳+ · בלי רגליים / לא צוין","חיישן · מתחת ל־50 ל׳"]},
       {"key":"מקרר פרגולה","label":"מקרר פרגולה","icon":"🍦","slug":"pergola-fridge"},
       {"key":"תליה זמנית","label":"תליה זמנית","icon":"🧥","slug":"hanging"},
-      {"key":"שולחן לדני","label":t(i18n.CATEGORY_DANNY_DESK_LABEL),"desc":t(i18n.CATEGORY_DANNY_DESK_DESC),"icon":"💄","slug":"danny-desk","group":"חדרי שינה וילדים","multi":True,"subs":["שולחן + מראה מוארת מובנית","שולחן + מראה LED נפרדת","שידה / קונסולה עם אחסון","מראה משולשת מתקפלת מוארת","כיסא / שרפרף לפינת איפור","ידיות / כפתורים להחלפה"]},
+      {"key":"שולחן לדני","label":t(i18n.CATEGORY_DANNY_DESK_LABEL),"desc":t(i18n.CATEGORY_DANNY_DESK_DESC),"icon":"💄","slug":"danny-desk","group":"חדרי שינה וילדים","multi":True,"subs":["שולחן + מראה מוארת מובנית","שולחן + מראה LED נפרדת","שידה / קונסולה עם אחסון","מראה משולשת מתקפלת מוארת","ידיות / כפתורים להחלפה"]},
       {"key":"שולחן לימודים לדני","label":t(i18n.CATEGORY_DANNY_STUDY_DESK_LABEL),"desc":t(i18n.CATEGORY_DANNY_STUDY_DESK_DESC),"icon":"📚","slug":"danny-study-desk","group":"חדרי שינה וילדים"},
-      {"key":"כסא לדני","label":t(i18n.CATEGORY_DANNY_CHAIR_LABEL),"desc":t(i18n.CATEGORY_DANNY_CHAIR_DESC),"details":t(i18n.CATEGORY_DANNY_CHAIR_DETAILS),"places":[t(i18n.PLACE_DANNY_ROOM),t(i18n.PLACE_PARENTS_CLOSET)],"icon":"🪑","slug":"danny-chair","group":"חדרי שינה וילדים","multi":True,"subs":["כסא־כורסא מסתובב — מתחת לשולחן","כורסה קטנה עם ידיות עץ"]},
+      {"key":"כסא לדני","label":t(i18n.CATEGORY_DANNY_CHAIR_LABEL),"desc":t(i18n.CATEGORY_DANNY_CHAIR_DESC),"details":t(i18n.CATEGORY_DANNY_CHAIR_DETAILS),"places":[t(i18n.PLACE_DANNY_ROOM),t(i18n.PLACE_PARENTS_CLOSET),t(i18n.PLACE_WORK_ROOM)],"icon":"🪑","slug":"danny-chair","group":"חדרי שינה וילדים","multi":True,"subs":["כסא־כורסא מסתובב — מתחת לשולחן","כורסה קטנה עם ידיות עץ",t(i18n.SUB_DANNY_CHAIR_FIXED)]},
       {"key":"רמקול לתופים","label":t(i18n.CATEGORY_DRUM_SPEAKER_LABEL),"desc":t(i18n.CATEGORY_DRUM_SPEAKER_DESC),"icon":"🥁","slug":"drum-speaker","group":"חדרי שינה וילדים","multi":True,"subs":["זול וקומפקטי (עד ~₪900)","חזק ואיכותי יותר (₪1,000+)"]},
       {"key":"תוספות לאיקאה","label":t(i18n.CATEGORY_IKEA_ADDONS_LABEL),"desc":t(i18n.CATEGORY_IKEA_ADDONS_DESC),"icon":"🪜","slug":"ikea-addons","group":"אחר","multi":True,"subs":["BESTA — יחידות 60 / 120 (3 בינוניות + 2 קטנות + 1 קטנה מאוד)", "BESTA מדפסת — הגבהה + נייר מתחת + כבלים", "BILLY גבוה — פינת איפור זמנית", "BILLY קטן — נעליים", "KALLAX 4×1 — אחסון אחורי בחדר הארונות"]},
       {"key":"וילון לממד","label":t(i18n.CATEGORY_MAMAD_BLIND_LABEL),"desc":t(i18n.CATEGORY_MAMAD_BLIND_DESC),"icon":"🪟","slug":"mamad-blind","group":"חדרי שינה וילדים","multi":True,"subs":["זול ומהיר","מידה אישית — מראה טבעי","פרימיום — קסטה / דאבל / תעלות צד"]},
@@ -6505,6 +6505,8 @@ for _o in json.load(open(os.path.join(REPO,"pergola-chairs.json"),encoding="utf-
         if _k in _x: _o[_k]=_x[_k]
     DATA.append(_o)
 for _o in json.load(open(os.path.join(REPO,"vanity.json"),encoding="utf-8")):
+    # 29.12.2026: one category for every chair for Danny / the safe room / a work room
+    if _o["id"] in ("VN20","VN29","VN30"): _o["cat"]=t(i18n.CATEGORY_KEY_DANNY_CHAIR); _o["sub"]=t(i18n.SUB_DANNY_CHAIR_FIXED)
     DATA.append(_o)
 # 15.11.2026: mattresses for Lily (5 y/o, bed 90x190) from Pandazzz / Organic Bed / Aminach; enrich merged here (this file loads after the generic enrich pass)
 _lme=json.load(open(os.path.join(REPO,"enrich","lily-mattress.json"),encoding="utf-8"))

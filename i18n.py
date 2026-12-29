@@ -45,6 +45,9 @@ CATEGORY_BATH_RUG_LABEL = "category.bath_rug.label"
 CATEGORY_BATH_RUG_DESC = "category.bath_rug.desc"
 CATEGORY_DRUM_SPEAKER_LABEL = "category.drum_speaker.label"
 CATEGORY_DRUM_SPEAKER_DESC = "category.drum_speaker.desc"
+CATEGORY_KEY_DANNY_CHAIR = "category.danny_chair.key"
+SUB_DANNY_CHAIR_FIXED = "sub.danny_chair.fixed"
+PLACE_WORK_ROOM = "place.work_room"
 CATEGORY_DANNY_CHAIR_LABEL = "category.danny_chair.label"
 CATEGORY_DANNY_CHAIR_DESC = "category.danny_chair.desc"
 CATEGORY_DANNY_CHAIR_DETAILS = "category.danny_chair.details"
@@ -192,7 +195,10 @@ MESSAGES = {
         CATEGORY_DRUM_SPEAKER_LABEL: "רמקול למגבר תופים",
         CATEGORY_DRUM_SPEAKER_DESC: "רמקול למגבר תופים — לערכת Donner DED-70 של הבן",
         CATEGORY_DANNY_CHAIR_LABEL: "כסא איפור",
-        CATEGORY_DANNY_CHAIR_DESC: "כיסא נוח ומעוצב לשולחן האיפור והלימודים של דני — וגם לישיבה בממ״ד",
+        CATEGORY_KEY_DANNY_CHAIR: "כסא לדני",
+        SUB_DANNY_CHAIR_FIXED: "כסא קבוע או שרפרף",
+        PLACE_WORK_ROOM: "חדר עבודה",
+        CATEGORY_DANNY_CHAIR_DESC: "כל הכסאות לדני, לממ״ד ולחדר עבודה — לשולחן האיפור והלימודים",
         CATEGORY_DANNY_CHAIR_DETAILS: "מיועד לשולחן בגובה 74–78 ס״מ: מושב 44–48, רוחב עד כ־62 ס״מ, ועדיף ידיות נמוכות או בלי ידיות כדי שייכנס מתחת למשטח.\nבממ״ד של דני (290×331 ס״מ) יש מעט מקום פנוי — תריס החלון נפתח פנימה והדלת סוחטת רבע עיגול, אז לא מציבים שם.\nאפשרות נוספת: חדר ארונות הורים, אם יהיה שם שולחן איפור.",
         PLACE_DANNY_ROOM: "חדר ילדים — דני",
         PLACE_PARENTS_CLOSET: "חדר ארונות הורים",
