@@ -1688,9 +1688,6 @@ _DIMS={"TC6":"רוחב 200 / 220 / 240 × עומק 40 × גובה 57 ס״מ (ר�
  "TC7":"150×40×55 ס״מ (רוחב×עומק×גובה) · גובה פנימי לא מצוין","TC8":"140×40×85 ס״מ","TC9":"100×40×105 ס״מ · משטח פטיפון בגובה ~85","TC10":"120×40 ס״מ · גובה לבחירה (לא מצוין)","TC11":"180×40×60 ס״מ","TC12":"180×40×65 ס״מ","TC13":"178.8×42×56.2 ס״מ · גג עד 40 ק״ג"}
 for _f in ("dims.json",):
     if _os.path.exists(_f): _DIMS.update(_json.load(open(_f,encoding="utf-8")))
-for _d in DATA:   # key "category/ID" wins over plain "ID" (a few ids repeat across categories)
-    _v=_DIMS.get(_d["cat"]+"/"+_d["id"]) or _DIMS.get(_d["id"])
-    if _v and not _d.get("dims"): _d["dims"]=_v
 for _c in CATS:
     if _c.get("slug") in _FEATS and "feats" not in _c: _c["feats"]=_FEATS[_c["slug"]]
 for _d in DATA:
@@ -6780,6 +6777,11 @@ for _o in json.load(open(os.path.join(REPO,"pergola-heaters-hang.json"),encoding
 for _f in ("mops2.json","storage.json","bedspreads.json","bedspreads2.json","bedspreads3.json"):
     for _o in json.load(open(os.path.join(REPO,_f),encoding="utf-8")):
         DATA.append(_o)
+# 30.12.2026: dimensions are applied only here, after every item was appended (an earlier pass missed items added later, e.g. NK15)
+for _d in DATA:   # key "category/ID" wins over plain "ID" (a few ids repeat across categories)
+    _v=_DIMS.get(_d["cat"]+"/"+_d["id"]) or _DIMS.get(_d["id"])
+    if _v and not _d.get("dims"): _d["dims"]=_v
+
 # 17.11.2026: NEW requirement — 3000W per unit (silver/white preferred, black OK); lower wattage only with real technology evidence
 #   (kept + labelled "הספק נמוך — טכנולוגיה": HT11 Colder RIO, HT15 Boston Premium, HT21 SmartAir LAVA, HT36, HT37). Everything else under 3000W is hidden
 #   (reversible: delete the id from _PH_HIDE). Remote / levels / IP are no longer mandatory, so HT14/16/18 (3000W, no remote) are visible again.
