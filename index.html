@@ -1295,7 +1295,7 @@ body:has(.cmpBar:not([hidden])) .qfabs{inset-block-end:calc(14px + env(safe-area
 .dvSwitch[hidden],#dvRoot[hidden]{display:none}
 .dvSwitch button{border:0;background:none;font:inherit;font-size:14px;padding:7px 18px;cursor:pointer;color:var(--ink)}
 .dvSwitch button[aria-pressed="true"]{background:var(--ink);color:#fff}
-body.dv-on #grid,body.dv-on #subRow,body.dv-on #placeRow,body.dv-on #slotRow,body.dv-on #qfBar,body.dv-on #history,body.dv-on #specBar,body.dv-on #catStrip,body.dv-on #rejNote,body.dv-on #filters,body.dv-on #afRow,body.dv-on #summ,body.dv-on .tools>:not(.search){display:none!important}
+body.dv-on #grid,body.dv-on #subRow,body.dv-on #placeRow,body.dv-on #slotRow,body.dv-on #qfBar,body.dv-on #history,body.dv-on #specBar,body.dv-on #rejNote,body.dv-on #filters,body.dv-on #afRow,body.dv-on #summ,body.dv-on .tools>:not(.search){display:none!important}
 #dvRoot{--dv-clay:#a8613a;--dv-sage:#5f7357;max-width:1120px;margin:0 auto}
 #dvRoot button,#dvRoot select,#dvRoot textarea{font-family:inherit;color:var(--ink)}
 .dvWho{font-size:14px;color:var(--ink-soft);margin:6px 0}
@@ -1381,6 +1381,34 @@ body.dv-on #grid,body.dv-on #subRow,body.dv-on #placeRow,body.dv-on #slotRow,bod
 .dvDock .d{border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:4px 12px;font-size:14px}
 .dvDock .d.dvOver{background:#a8613a;border-color:#a8613a}
 @media (max-width:520px){.dvBar{position:static}.dvGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:2px}.dvBody{padding:8px 8px 10px}.dvBody h3{font-size:14px}.dvPrice{font-size:16px}.dvStars button{font-size:20px}.dvSts button{font-size:11px}.dvStore{font-size:12px}}
+
+/* ===== category header actions (see cat_actions.js) ===== */
+.caRow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.caSt{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--ink-soft)}
+.caSt::before{content:'';width:9px;height:9px;border-radius:50%;background:var(--faint)}
+.caSt.open::before{background:var(--no)}
+.caSt.pick::before{background:var(--maybe)}
+.caSt.done::before{background:var(--yes)}
+.caChip{font:inherit;font-size:12.5px;font-weight:700;border:1.5px solid var(--line-2);background:#fff;color:var(--ink);border-radius:99px;padding:3px 11px;cursor:pointer}
+.caChip.warn{background:var(--no-bg);border-color:#e3c3bc;color:#8c3f31}
+.caRow .caMenu{position:relative;margin:0;margin-inline-start:auto;border:0;padding:0;background:none}
+.caMenu>summary{list-style:none;cursor:pointer;font-size:13px;font-weight:700;border:1.5px solid var(--line-2);background:#fff;border-radius:99px;padding:3px 14px}
+.caMenu>summary::-webkit-details-marker{display:none}
+.caMenu .moreBox{position:absolute;inset-inline-end:0;top:calc(100% + 6px);z-index:300;display:flex;flex-direction:column;gap:1px;min-width:230px;max-height:65vh;overflow:auto;padding:6px;background:#fff;border:1.5px solid var(--line-2);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.caMenu:not([open]) .moreBox{display:none}
+.caMenu .moreBox button{border:0;background:none;border-radius:9px;text-align:start;padding:8px 10px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
+.caMenu .moreBox button:hover{background:var(--brass-soft)}
+.caSec{font-size:11.5px;font-weight:700;color:var(--muted);padding:8px 10px 3px;border-top:1px solid var(--line);margin-top:4px}
+.caNote{display:block;width:100%;text-align:start;text-decoration:none;font:inherit;font-size:13px;font-weight:600;border:1.5px solid #cfdac8;background:var(--yes-bg);color:#2f5a2c;border-radius:10px;padding:6px 11px;cursor:pointer}
+.caItem{display:flex;gap:10px;align-items:center;width:100%;text-align:start;border:0;border-bottom:1px solid var(--line);background:none;padding:8px 0;font:inherit;color:var(--ink);cursor:pointer}
+.caItem img{width:48px;height:48px;border-radius:8px;object-fit:cover;flex:none}
+.caItem span{display:flex;flex-direction:column;min-width:0}
+.caItem small{color:#8c3f31}
+.caF{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--ink-soft);margin-bottom:9px;min-width:0}
+.caF input,.caF textarea{font:inherit;font-size:16px;color:var(--ink);border:1.5px solid var(--line-2);border-radius:10px;padding:7px 10px;width:100%;box-sizing:border-box;background:#fff}
+.caGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.caCheck{display:flex;gap:8px;align-items:center;font-size:14px}
+.caDlgBody textarea,#caDlg textarea{height:80px;min-height:0}
 
 </style>
 </head>
@@ -2022,29 +2050,6 @@ function chkMark(it,x){
   const m={dead:['🔴','הקישור לא תקין'],moved:['🔴','הדף הוסר'],oos:['⚠️','אזל'],sale:['🏷','מבצע'],blocked:['❔','לא אומת'],noprice:['❔','מחיר לא נקרא']}[c];
   return m?`<span class="sTag ck ${c}" title="${m[1]}">${m[0]} ${m[1]}</span>`:'';
 }
-function refreshStripHTML(cat){
-  if(catState(cat)==='parked') return '';
-  const its=ITEMS.filter(i=>i.cat===cat.key&&!i.hidden&&i.type==='product'&&!i.ordered&&(i.link||(i.stores&&i.stores.length)));
-  if(!its.length) return '';
-  const act=catReqs(cat.key).find(r=>r.reason==='refresh'&&(r.status==='pending'||r.status==='running'));
-  const ts=its.map(i=>(i.chk&&i.chk.t)?Date.parse(i.chk.t):0), never=ts.filter(t=>!t).length, checked=its.length-never;
-  const days=checked?Math.floor((Date.now()-Math.min(...ts.filter(Boolean)))/864e5):null;
-  const bad=its.filter(i=>i.chk&&(i.chk.fl||[]).some(f=>f[0] in CHK_FL)).length;
-  const cls=(never||days>30)?'old':days>14?'mid':'ok';
-  const txt=!checked?'טרם נבדקו':'נבדקו '+checked+' מתוך '+its.length+(never?'':' · הישן ביותר '+chkAgeTxt(days));
-  const _stale=act&&(Date.now()-act.at)>7*864e5;
-  if(act&&!_stale) return `<div class="rsB">🔄 בקשת ${act.mode==='deep'?'רענון + חיפוש חלופות':'רענון'} ${act.status==='running'?'מתבצעת כרגע':'נשלחה וממתינה ל־Claude'} · לפני ${ago(act.at)} <button type="button" onclick="cancelResearch('${act.id}')">ביטול</button></div>`;
-  if(!bad&&cls==='ok') return ''; // all checked recently, nothing to flag: the 🔄 action lives in the ⋯ menu
-  if(!bad&&cls==='mid'&&checked) return '';
-  return `<div class="rfB ${cls}"><span class="rfT">🔄 <b>מחירים וחנויות</b>: ${txt}${bad?` · ⚠ ${bad} דורשים תשומת לב`:''}</span><button type="button" onclick="askRefresh('${esc(cat.key)}','check')" title="בדיקת קישורים, תמונות ומחירים מול האתרים">רענון</button><button type="button" onclick="askRefresh('${esc(cat.key)}','deep')" title="רענון + חיפוש חלופות טובות יותר בחנויות אחרות">רענון + חלופות</button></div>`;
-}
-function askRefresh(key,mode){
-  const c=CATS.find(x=>x.key===key)||{}; const id='r'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
-  const req={cat:key,label:c.label,reason:'refresh',mode,status:'pending',by:(me&&me.name)||'מישהו',at:Date.now(),
-    items:ITEMS.filter(i=>i.cat===key&&!i.hidden).map(i=>({id:i.id,name:i.name,price:i.price,status:itemStatus(i)})),site:location.origin+location.pathname};
-  reqs[id]=req; fetch(`${DB}/requests/${id}.json`,{method:'PUT',body:JSON.stringify(req)}).catch(()=>{});
-  say(mode==='deep'?'🔄 נשלחה בקשת רענון + חיפוש חלופות':'🔄 נשלחה בקשת רענון — המחירים והקישורים ייבדקו',4000); renderCatStrip(); tabsHTML();
-}
 function guessStore(it){
   if(it.orderStore) return it.orderStore;
   if(it.store) return it.store;
@@ -2242,55 +2247,142 @@ function setCatMeta(key,o){
 document.addEventListener('click',e=>{ document.querySelectorAll('details.more[open]').forEach(d=>{ if(!d.contains(e.target)||e.target.closest('.moreBox button')) d.open=false; }); });
 /* category header: a short unique title + one-line description + possible places + optional details (replaces the filter-looking pill) */
 function catTitleParts(c){ const m=String(c.label||'').split(/\s[—–]\s|\s(?=\()/); const t=(m[0]||c.label||'').trim(); let sub=(c.desc&&c.desc!==c.label&&c.desc!==t)?c.desc:(m.length>1?m.slice(1).join(' — ').replace(/^\(|\)$/g,''):''); return {t,sub}; }
+/* ===== category header actions (29.12.2026): status chip + one menu next to the title, refresh = prices and
+   stock only, shop coupons and sharp price drops, and a panel for finding more items.
+   Strings come from i18n.py (UI_CAT) through {"stOpen": "עוד לא בחרנו", "stPick": "נבחר, צריך להזמין", "stDone": "נקנה", "stParked": "לא להזמנה", "menu": "⋯ פעולות", "menuTitle": "פעולות בקטגוריה", "find": "🔎 למצוא פריטים נוספים", "refresh": "🔄 רענון מחירים ומלאי", "refreshShort": "🔄 רענון", "refreshTitle": "מחירים, מלאי, קישורים שבורים, ירידות מחיר וקופונים", "share": "🔗 שיתוף הקטגוריה", "secOrganize": "סידור", "secClose": "סגירה", "quick": "⚡ שיוך מהיר למקומות", "quickOn": "✓ שיוך מהיר למקומות (פעיל)", "subs": "✎ ניהול תתי־קטגוריות", "subsAdd": "＋ הוספת תת־קטגוריה", "featAssign": "🏷 שיוך מהיר של פיצ׳רים", "featMgr": "⚙ ניהול פיצ׳רים", "featAdd": "＋ פיצ׳רים / לייבלים", "docs": "📎 מסמכי הקטגוריה", "plans": "🗺 תוכניות / תמונות", "settings": "⚙ הגדרות הקטגוריה", "reorg": "🧩 איחוד / פיצול קטגוריות", "markDone": "✅ סיימתי, הקטגוריה הוזמנה", "reopen": "↩ להחזיר להחלטה", "park": "⏸ לא רלוונטית להזמנה", "unpark": "↩ להחזיר להזמנה", "archive": "🗄 העברה לארכיון", "del": "🗑 מחיקה לגמרי", "toCheck": "⚠ {n} לבדיקה", "checkedAt": "הבדיקה הישנה ביותר: {t}", "close": "סגור", "cancel": "ביטול", "refreshSent": "🔄 בקשת הרענון נשלחה", "refreshPending": "🔄 בקשת רענון ממתינה ל־Claude · לפני {t}", "refreshRunning": "🔄 רענון מתבצע · התחיל לפני {t}", "goal": "יעד קנייה:", "nOrdered": "📦 הוזמן", "nToOrder": "🛒 להזמין", "nRejected": "↩ הוסרו", "drop": "📉 ירידת מחיר: {name} · {now} במקום {was}", "coupon": "🏷 קופון ב־{store}: {text}", "manyChosen": "⚠ נבחרו {n} פריטים. אם זה מכוון, אפשר לאשר בהגדרות הקטגוריה.", "findTitle": "🔎 למצוא פריטים נוספים · {cat}", "what": "מה לחפש", "whatPh": "למשל: כסא לבן עם ידיות, בלי גלגלים", "min": "מחיר מ־", "max": "עד", "count": "כמה הצעות", "stores": "חנויות מועדפות", "storesPh": "למשל: חותם, נושא כלים", "avoid": "להימנע מ־", "reviews": "רק עם ביקורות טובות", "findNote": "הבקשה נשמרת ומחכה ל־Claude. ההצעות יופיעו בראש הקטגוריה, ותחליטי מה להוסיף.", "send": "לשלוח בקשה", "haveLink": "יש לי לינק", "suggReady": "💡 מחכות {n} הצעות", "findPending": "בקשת חיפוש קודמת ממתינה · לפני {t}"}. */
+var CAM={"stOpen": "עוד לא בחרנו", "stPick": "נבחר, צריך להזמין", "stDone": "נקנה", "stParked": "לא להזמנה", "menu": "⋯ פעולות", "menuTitle": "פעולות בקטגוריה", "find": "🔎 למצוא פריטים נוספים", "refresh": "🔄 רענון מחירים ומלאי", "refreshShort": "🔄 רענון", "refreshTitle": "מחירים, מלאי, קישורים שבורים, ירידות מחיר וקופונים", "share": "🔗 שיתוף הקטגוריה", "secOrganize": "סידור", "secClose": "סגירה", "quick": "⚡ שיוך מהיר למקומות", "quickOn": "✓ שיוך מהיר למקומות (פעיל)", "subs": "✎ ניהול תתי־קטגוריות", "subsAdd": "＋ הוספת תת־קטגוריה", "featAssign": "🏷 שיוך מהיר של פיצ׳רים", "featMgr": "⚙ ניהול פיצ׳רים", "featAdd": "＋ פיצ׳רים / לייבלים", "docs": "📎 מסמכי הקטגוריה", "plans": "🗺 תוכניות / תמונות", "settings": "⚙ הגדרות הקטגוריה", "reorg": "🧩 איחוד / פיצול קטגוריות", "markDone": "✅ סיימתי, הקטגוריה הוזמנה", "reopen": "↩ להחזיר להחלטה", "park": "⏸ לא רלוונטית להזמנה", "unpark": "↩ להחזיר להזמנה", "archive": "🗄 העברה לארכיון", "del": "🗑 מחיקה לגמרי", "toCheck": "⚠ {n} לבדיקה", "checkedAt": "הבדיקה הישנה ביותר: {t}", "close": "סגור", "cancel": "ביטול", "refreshSent": "🔄 בקשת הרענון נשלחה", "refreshPending": "🔄 בקשת רענון ממתינה ל־Claude · לפני {t}", "refreshRunning": "🔄 רענון מתבצע · התחיל לפני {t}", "goal": "יעד קנייה:", "nOrdered": "📦 הוזמן", "nToOrder": "🛒 להזמין", "nRejected": "↩ הוסרו", "drop": "📉 ירידת מחיר: {name} · {now} במקום {was}", "coupon": "🏷 קופון ב־{store}: {text}", "manyChosen": "⚠ נבחרו {n} פריטים. אם זה מכוון, אפשר לאשר בהגדרות הקטגוריה.", "findTitle": "🔎 למצוא פריטים נוספים · {cat}", "what": "מה לחפש", "whatPh": "למשל: כסא לבן עם ידיות, בלי גלגלים", "min": "מחיר מ־", "max": "עד", "count": "כמה הצעות", "stores": "חנויות מועדפות", "storesPh": "למשל: חותם, נושא כלים", "avoid": "להימנע מ־", "reviews": "רק עם ביקורות טובות", "findNote": "הבקשה נשמרת ומחכה ל־Claude. ההצעות יופיעו בראש הקטגוריה, ותחליטי מה להוסיף.", "send": "לשלוח בקשה", "haveLink": "יש לי לינק", "suggReady": "💡 מחכות {n} הצעות", "findPending": "בקשת חיפוש קודמת ממתינה · לפני {t}"}, COUPONS={"kualastyle.com": [{"since": "2026-12-29", "text": "EXTRA DAYS ✨ 10% אקסטרה בקוד: EXTRA10"}]};
+function caFmt(s,o){ return String(s).replace(/\{(\w+)\}/g,function(m,k){ return o[k]==null?'':o[k]; }); }
+
+function couponsFor(host){ var cut=Date.now()-30*864e5; return (COUPONS[host]||[]).filter(function(c){ return Date.parse(c.since)>=cut; }); }
+function catOpenItems(key){ return ITEMS.filter(i=>i.cat===key&&!i.hidden&&i.type==='product'&&!i.ordered&&(i.link||(i.stores&&i.stores.length))); }
+function priceDrop(it){
+  const c=it.chk; if(!c||!c.live) return null;
+  const r=(it.stores||[]).find(s=>s.p0!=null), was=c.prev||(r&&r.p0)||it.price0;
+  return was&&c.live<=was*0.85?{was,now:c.live}:null;
+}
+function catChecks(cat){
+  const its=catOpenItems(cat.key);
+  const bad=its.filter(i=>i.chk&&(i.chk.fl||[]).some(f=>f[0] in CHK_FL));
+  const ts=its.map(i=>(i.chk&&i.chk.t)?Date.parse(i.chk.t):0), never=ts.filter(t=>!t).length, checked=ts.filter(Boolean);
+  const days=checked.length?Math.floor((Date.now()-Math.min(...checked))/864e5):null;
+  const drops=its.map(i=>({it:i,d:priceDrop(i)})).filter(x=>x.d);
+  const hosts=[...new Set(its.map(i=>hostOf((recStore(i)||{}).l||i.link||'')).filter(Boolean))];
+  const coupons=hosts.flatMap(h=>couponsFor(h).map(c=>({host:h,name:storeShort(its.find(i=>hostOf((recStore(i)||{}).l||i.link||'')===h)),text:c.text})));
+  const act=catReqs(cat.key).find(r=>r.reason==='refresh'&&(r.status==='pending'||r.status==='running')&&Date.now()-r.at<7*864e5);
+  return {its,bad,never,days,drops,coupons,act,stale:its.length&&(never===its.length||days>30)};
+}
+
+function askRefresh(key){
+  const c=CATS.find(x=>x.key===key)||{}; const id='r'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+  const req={cat:key,label:c.label,reason:'refresh',mode:'check',status:'pending',by:(me&&me.name)||'מישהו',at:Date.now(),
+    items:ITEMS.filter(i=>i.cat===key&&!i.hidden).map(i=>({id:i.id,name:i.name,price:i.price,status:itemStatus(i)})),site:location.origin+location.pathname};
+  reqs[id]=req; fetch(`${DB}/requests/${id}.json`,{method:'PUT',body:JSON.stringify(req)}).catch(()=>{});
+  say(CAM.refreshSent,4000); renderCatStrip(); tabsHTML();
+}
+
+function catActionsHTML(cat){
+  const its=ITEMS.filter(i=>i.cat===cat.key&&!i.hidden), stt=catState(cat);
+  const chosenN=its.filter(i=>!i.ordered&&i.decision==='chosen').length;
+  const lab={open:CAM.stOpen,pick:CAM.stPick+(chosenN>1?' ('+chosenN+')':''),done:CAM.stDone,parked:CAM.stParked}[stt];
+  const k=esc(cat.key), ck=catChecks(cat);
+  const fs=catFeats(cat.key), miss=fs.length?its.filter(i=>featMissing(i).length).length:0, nImg=imgDocs('cat_'+cat.key).length, dn=docsList('cat_'+cat.key).length, subsN=(cat.subs||[]).length;
+  const mi=(fn,t)=>`<button type="button" onclick="${fn}">${esc(t)}</button>`;
+  const head=t=>`<span class="caSec">${esc(t)}</span>`;
+  const menu=`<details class="more caMenu"><summary title="${esc(CAM.menuTitle)}">${esc(CAM.menu)}</summary><div class="moreBox">`
+    +mi(`openFind('${k}')`,CAM.find)+mi(`askRefresh('${k}')`,CAM.refresh)+mi(`shareCat('${k}')`,CAM.share)
+    +head(CAM.secOrganize)
+    +mi(`setQpMode(${!qpMode})`,qpMode?CAM.quickOn:CAM.quick)
+    +mi(`openSubMgr('${k}')`,subsN?CAM.subs:CAM.subsAdd)
+    +(fs.length?mi(`openFeatDlg('${k}')`,CAM.featAssign+(miss?' ('+miss+')':'')):'')
+    +mi(`openFeatMgr('${k}')`,fs.length?CAM.featMgr:CAM.featAdd)
+    +mi(`openDocs('cat_${k}','${esc(cat.label)}')`,CAM.docs+(dn?' ('+dn+')':''))
+    +(nImg?mi(`openDocGallery('cat_${k}','${esc(cat.label)}')`,CAM.plans+' ('+nImg+')'):'')
+    +mi(`openCatSettings('${k}')`,CAM.settings)+mi(`openReorg()`,CAM.reorg)
+    +head(CAM.secClose)
+    +(stt!=='done'&&stt!=='parked'?mi(`closeCat('${k}')`,CAM.markDone):'')
+    +(stt==='parked'?mi(`unparkCat('${k}')`,CAM.unpark):mi(`parkCat('${k}')`,CAM.park))
+    +mi(`archiveCat('${k}')`,CAM.archive)+mi(`deleteCat('${k}')`,CAM.del)
+    +`</div></details>`;
+  const chips=(ck.bad.length?`<button type="button" class="caChip warn" onclick="openCheckInfo('${k}')">${esc(caFmt(CAM.toCheck,{n:ck.bad.length}))}</button>`:'')
+    +(!ck.act&&(ck.bad.length||ck.stale)?`<button type="button" class="caChip" onclick="askRefresh('${k}')" title="${esc(CAM.refreshTitle)}">${esc(CAM.refreshShort)}</button>`:'');
+  return `<div class="caRow"><span class="caSt ${stt}">${esc(lab||'')}</span>${chips}${menu}</div>`;
+}
+
 function renderCatHead(cat){
   const el=document.getElementById('catHead'); if(!el) return;
   if(!cat){ el.style.display='none'; el.innerHTML=''; return; }
   const {t,sub}=catTitleParts(cat), n=ITEMS.filter(i=>i.cat===cat.key&&!i.hidden).length;
   const pls=(cat.places||[]).filter(Boolean);
   const cnt=new Map(); ITEMS.forEach(i=>{ if(i.cat===cat.key&&!i.hidden) itemPlaces(i).forEach(x=>cnt.set(x,(cnt.get(x)||0)+1)); });
-  el.innerHTML=`<div class="chCrumb"><button type="button" onclick="setCat('all')">הכול</button><span>›</span><span>${esc(cat.group||'קטגוריה')}</span></div>`
+  const html=`<div class="chCrumb"><button type="button" onclick="setCat('all')">הכול</button><span>›</span><span>${esc(cat.group||'קטגוריה')}</span></div>`
     +`<div class="chTitle"><span class="chIc">${esc(cat.icon||'📦')}</span><h1>${esc(t)}</h1><span class="chN">${n} ${n===1?'אפשרות':'אפשרויות'}</span></div>`
+    +catActionsHTML(cat)
     +(sub?`<p class="chDesc">${esc(sub)}</p>`:'')
     +(pls.length?`<div class="chPl"><b>📍 מיקומים אפשריים</b>${pls.map(x=>`<button type="button" class="${placef.has(x)?'on':''}" data-k="${esc(x)}" title="להציג רק פריטים ששויכו למקום הזה" onclick="togglePlaceF(this.dataset.k);renderCatHead(CATS.find(c=>c.key==='${esc(cat.key)}'))">${esc(x)}${cnt.get(x)?`<small>${cnt.get(x)}</small>`:''}</button>`).join('')}</div>`:'')
     +(cat.details?`<details class="chDet"><summary>פרטים נוספים על הקטגוריה</summary><div>${esc(cat.details)}</div></details>`:'');
+  /* the board repaints every few seconds: leave the header alone unless it changed, so an open menu stays open */
+  if(el._key!==html){ el._key=html; el.innerHTML=html; }
   el.style.display='flex';
 }
+
 function renderCatStrip(){
   const el=document.getElementById('catStrip'); if(!el) return;
   const cat=selCats.size===1?CATS.find(c=>selCats.has(c.key)):null;
-  try{ renderCatHead(cat); }catch(e){}
+  try{ renderCatHead(cat); }catch(e){ console.warn(e); }
   if(!cat){ el.style.display='none'; el.innerHTML=''; return; }
-  const its=ITEMS.filter(i=>i.cat===cat.key&&!i.hidden);
-  const ord=its.filter(i=>i.ordered).sort((a,b)=>(b.orderedAt||0)-(a.orderedAt||0));
-  const stt=catState(cat), chosenN=its.filter(i=>!i.ordered&&i.decision==='chosen').length, stLab={open:'🔴 ממתין להחלטה',pick:'🟡 נבחר — צריך להזמין'+(chosenN>1?' ('+chosenN+')':''),done:'🟢 נקנה',parked:'⏸ לא מיועדת להזמנה'}[stt]||'';
-  const goal=cat.due?`🎯 יעד קנייה: <b>${fmtDate(cat.due)}</b> ${stt==='done'?'':dueRel(cat.due)}`:(cat.wishlist?'💭 Wishlist — בלי תאריך':'');
-  const dn=docsList('cat_'+cat.key).length;
-  const vc=viewCounts();
-  const fs=catFeats(cat.key), miss=fs.length?its.filter(i=>featMissing(i).length).length:0, nImg=imgDocs('cat_'+cat.key).length, subsN=(cat.subs||[]).length;
-  const mi=(fn,lab)=>`<button type="button" onclick="${fn}">${lab}</button>`;
-  const menu=`<details class="more"><summary title="עוד פעולות בקטגוריה">⋯ עוד</summary><div class="moreBox">`
-    +mi(`shareCat('${esc(cat.key)}')`,'🔗 שיתוף הקטגוריה')
-    +mi(`setQpMode(${!qpMode})`,qpMode?'✓ שיוך מהיר למקומות (פעיל)':'⚡ שיוך מהיר למקומות')
-    +(stt!=='done'&&stt!=='parked'?mi(`closeCat('${esc(cat.key)}')`,'✅ סימון הקטגוריה כהוזמנה (סיימתי)'):'')
-    +(stt==='parked'?mi(`unparkCat('${esc(cat.key)}')`,'↩ להחזיר להזמנה'):mi(`parkCat('${esc(cat.key)}')`,'⏸ לא רלוונטית להזמנה (נשארת נגישה)'))
-    +mi(`askRefresh('${esc(cat.key)}','check')`,'🔄 בדיקת מחירים וחנויות')
-    +mi(`openCatSettings('${esc(cat.key)}')`,'⚙ הגדרות הקטגוריה')
-    +mi(`openReorg()`,'🧩 איחוד / פיצול קטגוריות')
-    +mi(`archiveCat('${esc(cat.key)}')`,'🗄 העברה לארכיון (לא תופיע בתפריט)')
-    +mi(`deleteCat('${esc(cat.key)}')`,'🗑 מחיקה לגמרי')
-    +mi(`openSubMgr('${esc(cat.key)}')`,subsN?'✎ ניהול תתי־קטגוריות':'＋ הוספת תת־קטגוריה')
-    +(fs.length?mi(`openFeatDlg('${esc(cat.key)}')`,'🏷 שיוך מהיר של פיצ\'רים'+(miss?` (${miss} חסרים)`:'')):'')
-    +mi(`openFeatMgr('${esc(cat.key)}')`,fs.length?'⚙ ניהול פיצ\'רים':'＋ פיצ\'רים / לייבלים')
-    +mi(`askResearch('${esc(cat.key)}',normSearch(CATS.find(x=>x.key==='${esc(cat.key)}').search),normSearch(CATS.find(x=>x.key==='${esc(cat.key)}').search),true)`,'🔎 חיפוש מחדש')
-    +mi(`openDocs('cat_${esc(cat.key)}','${esc(cat.label)}')`,'📎 מסמכי הקטגוריה'+(dn?' ('+dn+')':''))
-    +(nImg?mi(`openDocGallery('cat_${esc(cat.key)}','${esc(cat.label)} — תוכניות ותמונות')`,`🗺 תוכניות / תמונות (${nImg})`):'')
-    +`</div></details>`;
-  const sl=[vc.ordered?`<button class="o" onclick="setView('ordered')">📦 הוזמן ${vc.ordered}</button>`:'',vc.toorder?`<button class="c" onclick="setView('toorder')">🛒 להזמין ${vc.toorder}</button>`:'',vc.rejected?`<button class="r" onclick="setView('rejected')">↩ הוסרו ${vc.rejected}</button>`:''].join('');
-  let h=`<div class="csrow"><span class="st">${stLab}</span>${(stt!=='done'&&ord.length)?`<button type="button" class="reopen" onclick="closeCat('${esc(cat.key)}')" title="אין יותר מה להזמין בקטגוריה — מעביר אותה ל'הוזמן'">✅ סיימתי — הקטגוריה הוזמנה</button>`:''}${stt==='done'?`<button type="button" class="reopen" onclick="reopenCat('${esc(cat.key)}')" title="לקנות עוד מהקטגוריה או לרענן אותה במוצרים חדשים / דגשים אחרים">↩ להחזיר להחלטה</button>`:''}${goal?`<span>${goal}</span>`:''}${sl?`<span class="statline">${sl}</span>`:''}${menu}</div>`;
-  h+=refreshStripHTML(cat)+researchStripHTML(cat);
-  if(chosenN>1&&!cat.multi) h+=`<div class="warnB">⚠ שימי לב: נבחרו ${chosenN} פריטים בקטגוריה. אם זה מכוון (למשל כמה פריטים לאותו חלל), אפשר לאשר בהגדרות הקטגוריה — "מותר לבחור כמה".</div>`;
-  el.innerHTML=h; el.style.display='flex'; renderPlaceRow();
+  const its=ITEMS.filter(i=>i.cat===cat.key&&!i.hidden), stt=catState(cat), k=esc(cat.key);
+  const chosenN=its.filter(i=>!i.ordered&&i.decision==='chosen').length, ordN=its.filter(i=>i.ordered).length;
+  const vc=viewCounts(), ck=catChecks(cat);
+  const goal=cat.due?`<span>🎯 ${esc(CAM.goal)} <b>${fmtDate(cat.due)}</b> ${stt==='done'?'':dueRel(cat.due)}</span>`:'';
+  const sl=[vc.ordered?`<button class="o" onclick="setView('ordered')">${esc(CAM.nOrdered)} ${vc.ordered}</button>`:'',vc.toorder?`<button class="c" onclick="setView('toorder')">${esc(CAM.nToOrder)} ${vc.toorder}</button>`:'',vc.rejected?`<button class="r" onclick="setView('rejected')">${esc(CAM.nRejected)} ${vc.rejected}</button>`:''].join('');
+  const done=(stt!=='done'&&ordN?`<button type="button" class="reopen" onclick="closeCat('${k}')">${esc(CAM.markDone)}</button>`:'')+(stt==='done'?`<button type="button" class="reopen" onclick="reopenCat('${k}')">${esc(CAM.reopen)}</button>`:'');
+  let h=(goal||sl||done)?`<div class="csrow">${done}${goal}${sl?`<span class="statline">${sl}</span>`:''}</div>`:'';
+  if(ck.act) h+=`<div class="rsB">${esc(caFmt(ck.act.status==='running'?CAM.refreshRunning:CAM.refreshPending,{t:ago(ck.act.at)}))} <button type="button" onclick="cancelResearch('${ck.act.id}')">${esc(CAM.cancel)}</button></div>`;
+  ck.drops.slice(0,3).forEach(x=>{ h+=`<button type="button" class="caNote drop" onclick="openItem('${esc(x.it.id)}')">${esc(caFmt(CAM.drop,{name:nameParts(x.it.name)[0].slice(0,40),now:nis(x.d.now),was:nis(x.d.was)}))}</button>`; });
+  ck.coupons.slice(0,3).forEach(c=>{ h+=`<a class="caNote coupon" href="https://${esc(c.host)}/" target="_blank" rel="noopener">${esc(caFmt(CAM.coupon,{store:c.name,text:c.text}))}</a>`; });
+  h+=researchStripHTML(cat);
+  if(chosenN>1&&!cat.multi) h+=`<div class="warnB">${esc(caFmt(CAM.manyChosen,{n:chosenN}))}</div>`;
+  if(el._key!==h){ el._key=h; el.innerHTML=h; }
+  el.style.display=h?'flex':'none'; renderPlaceRow();
 }
+
+function caDialog(title,body,buttons){
+  let d=document.getElementById('caDlg');
+  if(!d){ d=document.createElement('dialog'); d.id='caDlg'; d.className='catdlg'; document.body.appendChild(d); }
+  d.innerHTML=`<div class="dh">${esc(title)}</div><div class="db">${body}</div><div class="df">${buttons}<button type="button" class="tbtn" onclick="document.getElementById('caDlg').close()">${esc(CAM.close)}</button></div>`;
+  if(!d.open) d.showModal();
+  return d;
+}
+function openCheckInfo(key){
+  const cat=CATS.find(x=>x.key===key); if(!cat) return; const ck=catChecks(cat);
+  const rows=ck.bad.map(i=>{ const fl=[...new Set((i.chk.fl||[]).filter(f=>f[0] in CHK_FL).map(f=>CHK_FL[f[0]][0]+' '+CHK_FL[f[0]][1]))];
+    return `<button type="button" class="caItem" onclick="document.getElementById('caDlg').close();openItem('${esc(i.id)}')">${i.img?`<img src="${esc(i.img)}" alt="">`:''}<span><b>${esc(nameParts(i.name)[0])}</b><small>${esc(fl.join(' · '))}</small></span></button>`; }).join('');
+  caDialog(caFmt(CAM.toCheck,{n:ck.bad.length}),(ck.days!=null?`<p class="docnote">${esc(caFmt(CAM.checkedAt,{t:chkAgeTxt(ck.days)}))}</p>`:'')+rows,
+    ck.act?'':`<button type="button" class="tbtn primary" onclick="document.getElementById('caDlg').close();askRefresh('${esc(key)}')">${esc(CAM.refresh)}</button>`);
+}
+
+/* ---------- find more items ---------- */
+function openFind(key){
+  const c=CATS.find(x=>x.key===key); if(!c) return; const s=c.search||{};
+  const act=catReqs(key).find(r=>r.reason!=='refresh'&&(r.status==='pending'||r.status==='running')), sg=catSuggs(key);
+  const f=(id,lab,val,type,ph)=>`<label class="caF"><span>${esc(lab)}</span><input id="${id}" type="${type||'text'}" value="${esc(val||'')}" placeholder="${esc(ph||'')}"></label>`;
+  const body=(sg.length?`<button type="button" class="caNote coupon" onclick="document.getElementById('caDlg').close();openSuggestions('${esc(key)}')">${esc(caFmt(CAM.suggReady,{n:sg.length}))}</button>`:'')
+    +(act?`<div class="rsB">${esc(caFmt(CAM.findPending,{t:ago(act.at)}))} <button type="button" onclick="cancelResearch('${act.id}');openFind('${esc(key)}')">${esc(CAM.cancel)}</button></div>`:'')
+    +`<label class="caF wide"><span>${esc(CAM.what)}</span><textarea id="caWhat" rows="3" placeholder="${esc(CAM.whatPh)}">${esc(s.notes||'')}</textarea></label>`
+    +`<div class="caGrid">${f('caMin',CAM.min,s.budgetMin,'number')}${f('caMax',CAM.max,s.budgetMax,'number')}${f('caCount',CAM.count,s.count,'number','4')}</div>`
+    +f('caStores',CAM.stores,s.stores,'text',CAM.storesPh)+f('caAvoid',CAM.avoid,s.avoid)
+    +`<label class="caCheck"><input id="caReviews" type="checkbox" ${s.reviews?'checked':''}> ${esc(CAM.reviews)}</label>`
+    +`<p class="docnote">${esc(CAM.findNote)}</p>`;
+  caDialog(caFmt(CAM.findTitle,{cat:catTitleParts(c).t}),body,
+    `<button type="button" class="tbtn primary" onclick="sendFind('${esc(key)}')">${esc(CAM.send)}</button><button type="button" class="tbtn" onclick="document.getElementById('caDlg').close();openAdd()">${esc(CAM.haveLink)}</button>`);
+}
+function sendFind(key){
+  const c=CATS.find(x=>x.key===key); if(!c) return; const v=id=>(document.getElementById(id).value||'').trim();
+  const search={...(c.search||{}),notes:v('caWhat'),budgetMin:v('caMin'),budgetMax:v('caMax'),count:v('caCount'),stores:v('caStores'),avoid:v('caAvoid'),reviews:document.getElementById('caReviews').checked};
+  document.getElementById('caDlg').close();
+  setCatMeta(key,{search}); sendResearch(key,'manual');
+}
+
 
 /* ===== category search parameters + research requests + suggestions ===== */
 const SEARCH_QUALITY=[['','לא הוגדר'],['1','לא חשוב'],['3','חשוב'],['5','קריטי — חומרים טובים ושיחזיק שנים']];
@@ -2328,7 +2420,7 @@ function cancelResearch(id){ delete reqs[id]; fetch(`${DB}/requests/${id}.json`,
 function ago(ts){ const m=Math.round((Date.now()-ts)/60000); return m<1?'הרגע':(m<60?m+' דק׳':(m<1440?Math.round(m/60)+' שעות':Math.round(m/1440)+' ימים')); }
 function researchStripHTML(cat){
   let h=''; const rq=catReqs(cat.key).filter(r=>r.reason!=='refresh'), active=rq.find(r=>r.status==='pending'||r.status==='running'), sg=catSuggs(cat.key);
-  if(active) h+=`<div class="rsB">🔎 חיפוש מחדש ${active.status==='running'?'מתבצע כרגע':'נשלח וממתין ל־Claude'} · לפני ${ago(active.at)} <button type="button" onclick="cancelResearch('${active.id}')">ביטול</button></div>`;
+  if(active) h+=`<div class="rsB">🔎 חיפוש פריטים נוספים ${active.status==='running'?'מתבצע כרגע':'נשלח וממתין ל־Claude'} · לפני ${ago(active.at)} <button type="button" onclick="cancelResearch('${active.id}')">ביטול</button></div>`;
   if(sg.length) h+=`<div class="rsB ready">💡 נמצאו ${sg.length} הצעות חדשות לפי הגדרות החיפוש <button type="button" onclick="openSuggestions('${esc(cat.key)}')">צפייה והחלטה</button></div>`;
   else { const done=rq.find(r=>r.status==='done'&&Date.now()-(r.at||0)<864e5); if(done&&!active) h+=`<div class="rsB">✓ החיפוש האחרון הסתיים${done.summary?': '+esc(done.summary):' — לא נמצא משהו מתאים יותר'}</div>`; }
   return h;
@@ -4968,7 +5060,7 @@ function dvTitle(it){
 function dvStoreTag(it){
   const n=storeShort(it); if(n==='ללא חנות') return '';
   const r=recStore(it), href=(r&&r.l)||it.link||'', h=hostOf(href);
-  const inner=(h?`<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(h)}&sz=64" alt="" loading="lazy" onerror="this.remove()">`:'')+`<b>${esc(n)}</b>`;
+  const inner=(h?`<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(h)}&sz=64" alt="" loading="lazy" onerror="this.remove()">`:'')+`<b>${esc(n)}</b>`+(h&&couponsFor(h).length?'<span>🏷</span>':'');
   return /^https?:/.test(href)?`<a class="dvStore" href="${esc(href)}" target="_blank" rel="noopener" title="${esc(dvFmt(DVM.buyAt,{store:n}))}">${inner}</a>`:`<span class="dvStore">${inner}</span>`;
 }
 function dvCard(it,drag){

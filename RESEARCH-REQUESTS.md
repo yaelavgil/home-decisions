@@ -34,5 +34,6 @@ Firebase base: `https://home-picks-47450-default-rtdb.europe-west1.firebasedatab
 The board shows 🔎 "חיפוש מחדש נשלח/מתבצע" while status is pending/running, and 💡 "N הצעות חדשות" once suggestions with `status:"new"` exist.
 
 ## 5. Refresh requests (`reason:"refresh"`)
-The category strip's 🔄 buttons write requests with `reason:"refresh"` and `mode:"check"` (verify links/prices/images/stock) or `mode:"deep"` (verify + search for better alternatives).
-They are NOT research requests (the 🔎 strip ignores them). Handling: see `refresh/README.md`; `python3 refresh/refresh_requests.py` lists pending ones.
+The category menu writes requests with `reason:"refresh"`, `mode:"check"` (links, prices, stock, price drops, coupons).
+They are NOT research requests. Handling: see `refresh/README.md`; `python3 refresh/refresh_requests.py` lists pending ones.
+Research requests are also sent from the "find more items" panel (`reason:"manual"`, the text to look for is `search.notes`).

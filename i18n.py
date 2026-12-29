@@ -202,8 +202,130 @@ UI_DV_SAVED = "ui.dv.saved"
 # name used in the page script -> message ID
 UI_DV = {"list": UI_DV_LIST, "cards": UI_DV_CARDS, "sortBy": UI_DV_SORT_BY, "byPlace": UI_DV_BY_PLACE, "bySub": UI_DV_BY_SUB, "byPrice": UI_DV_BY_PRICE, "byStore": UI_DV_BY_STORE, "byStars": UI_DV_BY_STARS, "byStatus": UI_DV_BY_STATUS, "byOrder": UI_DV_BY_ORDER, "byStock": UI_DV_BY_STOCK, "byAdded": UI_DV_BY_ADDED, "byScore": UI_DV_BY_SCORE, "noPlace": UI_DV_NO_PLACE, "noSub": UI_DV_NO_SUB, "noStars": UI_DV_NO_STARS, "noPrice": UI_DV_NO_PRICE, "noPriceCard": UI_DV_NO_PRICE_CARD, "priceLow": UI_DV_PRICE_LOW, "priceMid": UI_DV_PRICE_MID, "priceHigh": UI_DV_PRICE_HIGH, "gBuy": UI_DV_G_BUY, "gMaybe": UI_DV_G_MAYBE, "gNo": UI_DV_G_NO, "gUndecided": UI_DV_G_UNDECIDED, "stChosen": UI_DV_ST_CHOSEN, "stDiscuss": UI_DV_ST_DISCUSS, "stOrdered": UI_DV_ST_ORDERED, "stRejected": UI_DV_ST_REJECTED, "inStock": UI_DV_IN_STOCK, "outStock": UI_DV_OUT_STOCK, "week": UI_DV_WEEK, "month": UI_DV_MONTH, "older": UI_DV_OLDER, "buy": UI_DV_BUY, "maybe": UI_DV_MAYBE, "no": UI_DV_NO, "rooms": UI_DV_ROOMS, "kind": UI_DV_KIND, "addRoom": UI_DV_ADD_ROOM, "addKind": UI_DV_ADD_KIND, "more": UI_DV_MORE, "pickKind": UI_DV_PICK_KIND, "newKind": UI_DV_NEW_KIND, "newKindAsk": UI_DV_NEW_KIND_ASK, "who": UI_DV_WHO, "avg": UI_DV_AVG, "noRating": UI_DV_NO_RATING, "productPage": UI_DV_PRODUCT_PAGE, "details": UI_DV_DETAILS, "addNote": UI_DV_ADD_NOTE, "editNote": UI_DV_EDIT_NOTE, "notePh": UI_DV_NOTE_PH, "drag": UI_DV_DRAG, "hide": UI_DV_HIDE, "buyAt": UI_DV_BUY_AT, "markingAs": UI_DV_MARKING_AS, "changeName": UI_DV_CHANGE_NAME, "identify": UI_DV_IDENTIFY, "count": UI_DV_COUNT, "opinions": UI_DV_OPINIONS, "show": UI_DV_SHOW, "all": UI_DV_ALL, "onlyBuy": UI_DV_ONLY_BUY, "onlyMaybe": UI_DV_ONLY_MAYBE, "opinionOf": UI_DV_OPINION_OF, "mine": UI_DV_MINE, "everyone": UI_DV_EVERYONE, "nItems": UI_DV_N_ITEMS, "oneItem": UI_DV_ONE_ITEM, "emptyFilter": UI_DV_EMPTY_FILTER, "empty": UI_DV_EMPTY, "hiddenN": UI_DV_HIDDEN_N, "hiddenOne": UI_DV_HIDDEN_ONE, "restore": UI_DV_RESTORE, "dropRoom": UI_DV_DROP_ROOM, "dropKind": UI_DV_DROP_KIND, "dropOut": UI_DV_DROP_OUT, "saved": UI_DV_SAVED}
 
+# 29.12.2026: category header actions (cat_actions.js)
+UI_CAT_ST_OPEN = "ui.cat.stOpen"
+UI_CAT_ST_PICK = "ui.cat.stPick"
+UI_CAT_ST_DONE = "ui.cat.stDone"
+UI_CAT_ST_PARKED = "ui.cat.stParked"
+UI_CAT_MENU = "ui.cat.menu"
+UI_CAT_MENU_TITLE = "ui.cat.menuTitle"
+UI_CAT_FIND = "ui.cat.find"
+UI_CAT_REFRESH = "ui.cat.refresh"
+UI_CAT_REFRESH_SHORT = "ui.cat.refreshShort"
+UI_CAT_REFRESH_TITLE = "ui.cat.refreshTitle"
+UI_CAT_SHARE = "ui.cat.share"
+UI_CAT_SEC_ORGANIZE = "ui.cat.secOrganize"
+UI_CAT_SEC_CLOSE = "ui.cat.secClose"
+UI_CAT_QUICK = "ui.cat.quick"
+UI_CAT_QUICK_ON = "ui.cat.quickOn"
+UI_CAT_SUBS = "ui.cat.subs"
+UI_CAT_SUBS_ADD = "ui.cat.subsAdd"
+UI_CAT_FEAT_ASSIGN = "ui.cat.featAssign"
+UI_CAT_FEAT_MGR = "ui.cat.featMgr"
+UI_CAT_FEAT_ADD = "ui.cat.featAdd"
+UI_CAT_DOCS = "ui.cat.docs"
+UI_CAT_PLANS = "ui.cat.plans"
+UI_CAT_SETTINGS = "ui.cat.settings"
+UI_CAT_REORG = "ui.cat.reorg"
+UI_CAT_MARK_DONE = "ui.cat.markDone"
+UI_CAT_REOPEN = "ui.cat.reopen"
+UI_CAT_PARK = "ui.cat.park"
+UI_CAT_UNPARK = "ui.cat.unpark"
+UI_CAT_ARCHIVE = "ui.cat.archive"
+UI_CAT_DEL = "ui.cat.del"
+UI_CAT_TO_CHECK = "ui.cat.toCheck"
+UI_CAT_CHECKED_AT = "ui.cat.checkedAt"
+UI_CAT_CLOSE = "ui.cat.close"
+UI_CAT_CANCEL = "ui.cat.cancel"
+UI_CAT_REFRESH_SENT = "ui.cat.refreshSent"
+UI_CAT_REFRESH_PENDING = "ui.cat.refreshPending"
+UI_CAT_REFRESH_RUNNING = "ui.cat.refreshRunning"
+UI_CAT_GOAL = "ui.cat.goal"
+UI_CAT_N_ORDERED = "ui.cat.nOrdered"
+UI_CAT_N_TO_ORDER = "ui.cat.nToOrder"
+UI_CAT_N_REJECTED = "ui.cat.nRejected"
+UI_CAT_DROP = "ui.cat.drop"
+UI_CAT_COUPON = "ui.cat.coupon"
+UI_CAT_MANY_CHOSEN = "ui.cat.manyChosen"
+UI_CAT_FIND_TITLE = "ui.cat.findTitle"
+UI_CAT_WHAT = "ui.cat.what"
+UI_CAT_WHAT_PH = "ui.cat.whatPh"
+UI_CAT_MIN = "ui.cat.min"
+UI_CAT_MAX = "ui.cat.max"
+UI_CAT_COUNT = "ui.cat.count"
+UI_CAT_STORES = "ui.cat.stores"
+UI_CAT_STORES_PH = "ui.cat.storesPh"
+UI_CAT_AVOID = "ui.cat.avoid"
+UI_CAT_REVIEWS = "ui.cat.reviews"
+UI_CAT_FIND_NOTE = "ui.cat.findNote"
+UI_CAT_SEND = "ui.cat.send"
+UI_CAT_HAVE_LINK = "ui.cat.haveLink"
+UI_CAT_SUGG_READY = "ui.cat.suggReady"
+UI_CAT_FIND_PENDING = "ui.cat.findPending"
+# name used in the page script -> message ID
+UI_CAT = {"stOpen": UI_CAT_ST_OPEN, "stPick": UI_CAT_ST_PICK, "stDone": UI_CAT_ST_DONE, "stParked": UI_CAT_ST_PARKED, "menu": UI_CAT_MENU, "menuTitle": UI_CAT_MENU_TITLE, "find": UI_CAT_FIND, "refresh": UI_CAT_REFRESH, "refreshShort": UI_CAT_REFRESH_SHORT, "refreshTitle": UI_CAT_REFRESH_TITLE, "share": UI_CAT_SHARE, "secOrganize": UI_CAT_SEC_ORGANIZE, "secClose": UI_CAT_SEC_CLOSE, "quick": UI_CAT_QUICK, "quickOn": UI_CAT_QUICK_ON, "subs": UI_CAT_SUBS, "subsAdd": UI_CAT_SUBS_ADD, "featAssign": UI_CAT_FEAT_ASSIGN, "featMgr": UI_CAT_FEAT_MGR, "featAdd": UI_CAT_FEAT_ADD, "docs": UI_CAT_DOCS, "plans": UI_CAT_PLANS, "settings": UI_CAT_SETTINGS, "reorg": UI_CAT_REORG, "markDone": UI_CAT_MARK_DONE, "reopen": UI_CAT_REOPEN, "park": UI_CAT_PARK, "unpark": UI_CAT_UNPARK, "archive": UI_CAT_ARCHIVE, "del": UI_CAT_DEL, "toCheck": UI_CAT_TO_CHECK, "checkedAt": UI_CAT_CHECKED_AT, "close": UI_CAT_CLOSE, "cancel": UI_CAT_CANCEL, "refreshSent": UI_CAT_REFRESH_SENT, "refreshPending": UI_CAT_REFRESH_PENDING, "refreshRunning": UI_CAT_REFRESH_RUNNING, "goal": UI_CAT_GOAL, "nOrdered": UI_CAT_N_ORDERED, "nToOrder": UI_CAT_N_TO_ORDER, "nRejected": UI_CAT_N_REJECTED, "drop": UI_CAT_DROP, "coupon": UI_CAT_COUPON, "manyChosen": UI_CAT_MANY_CHOSEN, "findTitle": UI_CAT_FIND_TITLE, "what": UI_CAT_WHAT, "whatPh": UI_CAT_WHAT_PH, "min": UI_CAT_MIN, "max": UI_CAT_MAX, "count": UI_CAT_COUNT, "stores": UI_CAT_STORES, "storesPh": UI_CAT_STORES_PH, "avoid": UI_CAT_AVOID, "reviews": UI_CAT_REVIEWS, "findNote": UI_CAT_FIND_NOTE, "send": UI_CAT_SEND, "haveLink": UI_CAT_HAVE_LINK, "suggReady": UI_CAT_SUGG_READY, "findPending": UI_CAT_FIND_PENDING}
+
 MESSAGES = {
     "he": {
+        UI_CAT_ST_OPEN: 'עוד לא בחרנו',
+        UI_CAT_ST_PICK: 'נבחר, צריך להזמין',
+        UI_CAT_ST_DONE: 'נקנה',
+        UI_CAT_ST_PARKED: 'לא להזמנה',
+        UI_CAT_MENU: '⋯ פעולות',
+        UI_CAT_MENU_TITLE: 'פעולות בקטגוריה',
+        UI_CAT_FIND: '🔎 למצוא פריטים נוספים',
+        UI_CAT_REFRESH: '🔄 רענון מחירים ומלאי',
+        UI_CAT_REFRESH_SHORT: '🔄 רענון',
+        UI_CAT_REFRESH_TITLE: 'מחירים, מלאי, קישורים שבורים, ירידות מחיר וקופונים',
+        UI_CAT_SHARE: '🔗 שיתוף הקטגוריה',
+        UI_CAT_SEC_ORGANIZE: 'סידור',
+        UI_CAT_SEC_CLOSE: 'סגירה',
+        UI_CAT_QUICK: '⚡ שיוך מהיר למקומות',
+        UI_CAT_QUICK_ON: '✓ שיוך מהיר למקומות (פעיל)',
+        UI_CAT_SUBS: '✎ ניהול תתי־קטגוריות',
+        UI_CAT_SUBS_ADD: '＋ הוספת תת־קטגוריה',
+        UI_CAT_FEAT_ASSIGN: '🏷 שיוך מהיר של פיצ׳רים',
+        UI_CAT_FEAT_MGR: '⚙ ניהול פיצ׳רים',
+        UI_CAT_FEAT_ADD: '＋ פיצ׳רים / לייבלים',
+        UI_CAT_DOCS: '📎 מסמכי הקטגוריה',
+        UI_CAT_PLANS: '🗺 תוכניות / תמונות',
+        UI_CAT_SETTINGS: '⚙ הגדרות הקטגוריה',
+        UI_CAT_REORG: '🧩 איחוד / פיצול קטגוריות',
+        UI_CAT_MARK_DONE: '✅ סיימתי, הקטגוריה הוזמנה',
+        UI_CAT_REOPEN: '↩ להחזיר להחלטה',
+        UI_CAT_PARK: '⏸ לא רלוונטית להזמנה',
+        UI_CAT_UNPARK: '↩ להחזיר להזמנה',
+        UI_CAT_ARCHIVE: '🗄 העברה לארכיון',
+        UI_CAT_DEL: '🗑 מחיקה לגמרי',
+        UI_CAT_TO_CHECK: '⚠ {n} לבדיקה',
+        UI_CAT_CHECKED_AT: 'הבדיקה הישנה ביותר: {t}',
+        UI_CAT_CLOSE: 'סגור',
+        UI_CAT_CANCEL: 'ביטול',
+        UI_CAT_REFRESH_SENT: '🔄 בקשת הרענון נשלחה',
+        UI_CAT_REFRESH_PENDING: '🔄 בקשת רענון ממתינה ל־Claude · לפני {t}',
+        UI_CAT_REFRESH_RUNNING: '🔄 רענון מתבצע · התחיל לפני {t}',
+        UI_CAT_GOAL: 'יעד קנייה:',
+        UI_CAT_N_ORDERED: '📦 הוזמן',
+        UI_CAT_N_TO_ORDER: '🛒 להזמין',
+        UI_CAT_N_REJECTED: '↩ הוסרו',
+        UI_CAT_DROP: '📉 ירידת מחיר: {name} · {now} במקום {was}',
+        UI_CAT_COUPON: '🏷 קופון ב־{store}: {text}',
+        UI_CAT_MANY_CHOSEN: '⚠ נבחרו {n} פריטים. אם זה מכוון, אפשר לאשר בהגדרות הקטגוריה.',
+        UI_CAT_FIND_TITLE: '🔎 למצוא פריטים נוספים · {cat}',
+        UI_CAT_WHAT: 'מה לחפש',
+        UI_CAT_WHAT_PH: 'למשל: כסא לבן עם ידיות, בלי גלגלים',
+        UI_CAT_MIN: 'מחיר מ־',
+        UI_CAT_MAX: 'עד',
+        UI_CAT_COUNT: 'כמה הצעות',
+        UI_CAT_STORES: 'חנויות מועדפות',
+        UI_CAT_STORES_PH: 'למשל: חותם, נושא כלים',
+        UI_CAT_AVOID: 'להימנע מ־',
+        UI_CAT_REVIEWS: 'רק עם ביקורות טובות',
+        UI_CAT_FIND_NOTE: 'הבקשה נשמרת ומחכה ל־Claude. ההצעות יופיעו בראש הקטגוריה, ותחליטי מה להוסיף.',
+        UI_CAT_SEND: 'לשלוח בקשה',
+        UI_CAT_HAVE_LINK: 'יש לי לינק',
+        UI_CAT_SUGG_READY: '💡 מחכות {n} הצעות',
+        UI_CAT_FIND_PENDING: 'בקשת חיפוש קודמת ממתינה · לפני {t}',
         UI_DV_LIST: '☰ רשימה',
         UI_DV_CARDS: '▦ תצוגת החלטה',
         UI_DV_SORT_BY: 'מסדרים לפי',

@@ -3,7 +3,7 @@
 .dvSwitch[hidden],#dvRoot[hidden]{display:none}
 .dvSwitch button{border:0;background:none;font:inherit;font-size:14px;padding:7px 18px;cursor:pointer;color:var(--ink)}
 .dvSwitch button[aria-pressed="true"]{background:var(--ink);color:#fff}
-body.dv-on #grid,body.dv-on #subRow,body.dv-on #placeRow,body.dv-on #slotRow,body.dv-on #qfBar,body.dv-on #history,body.dv-on #specBar,body.dv-on #catStrip,body.dv-on #rejNote,body.dv-on #filters,body.dv-on #afRow,body.dv-on #summ,body.dv-on .tools>:not(.search){display:none!important}
+body.dv-on #grid,body.dv-on #subRow,body.dv-on #placeRow,body.dv-on #slotRow,body.dv-on #qfBar,body.dv-on #history,body.dv-on #specBar,body.dv-on #rejNote,body.dv-on #filters,body.dv-on #afRow,body.dv-on #summ,body.dv-on .tools>:not(.search){display:none!important}
 #dvRoot{--dv-clay:#a8613a;--dv-sage:#5f7357;max-width:1120px;margin:0 auto}
 #dvRoot button,#dvRoot select,#dvRoot textarea{font-family:inherit;color:var(--ink)}
 .dvWho{font-size:14px;color:var(--ink-soft);margin:6px 0}

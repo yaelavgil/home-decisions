@@ -3003,6 +3003,7 @@ body:has(.cmpBar:not([hidden])) .qfabs{inset-block-end:calc(92px + env(safe-area
 .cstars .cs button:focus-visible,.editb:focus-visible,.selb:focus-visible{outline:2px solid var(--brass-d,#8a5a00);outline-offset:2px}
 body:has(.cmpBar:not([hidden])) .qfabs{inset-block-end:calc(14px + env(safe-area-inset-bottom,0px))}
 __DV_CSS__
+__CAT_CSS__
 </style>
 </head>
 <body>
@@ -3643,29 +3644,6 @@ function chkMark(it,x){
   const m={dead:['🔴','הקישור לא תקין'],moved:['🔴','הדף הוסר'],oos:['⚠️','אזל'],sale:['🏷','מבצע'],blocked:['❔','לא אומת'],noprice:['❔','מחיר לא נקרא']}[c];
   return m?`<span class="sTag ck ${c}" title="${m[1]}">${m[0]} ${m[1]}</span>`:'';
 }
-function refreshStripHTML(cat){
-  if(catState(cat)==='parked') return '';
-  const its=ITEMS.filter(i=>i.cat===cat.key&&!i.hidden&&i.type==='product'&&!i.ordered&&(i.link||(i.stores&&i.stores.length)));
-  if(!its.length) return '';
-  const act=catReqs(cat.key).find(r=>r.reason==='refresh'&&(r.status==='pending'||r.status==='running'));
-  const ts=its.map(i=>(i.chk&&i.chk.t)?Date.parse(i.chk.t):0), never=ts.filter(t=>!t).length, checked=its.length-never;
-  const days=checked?Math.floor((Date.now()-Math.min(...ts.filter(Boolean)))/864e5):null;
-  const bad=its.filter(i=>i.chk&&(i.chk.fl||[]).some(f=>f[0] in CHK_FL)).length;
-  const cls=(never||days>30)?'old':days>14?'mid':'ok';
-  const txt=!checked?'טרם נבדקו':'נבדקו '+checked+' מתוך '+its.length+(never?'':' · הישן ביותר '+chkAgeTxt(days));
-  const _stale=act&&(Date.now()-act.at)>7*864e5;
-  if(act&&!_stale) return `<div class="rsB">🔄 בקשת ${act.mode==='deep'?'רענון + חיפוש חלופות':'רענון'} ${act.status==='running'?'מתבצעת כרגע':'נשלחה וממתינה ל־Claude'} · לפני ${ago(act.at)} <button type="button" onclick="cancelResearch('${act.id}')">ביטול</button></div>`;
-  if(!bad&&cls==='ok') return ''; // all checked recently, nothing to flag: the 🔄 action lives in the ⋯ menu
-  if(!bad&&cls==='mid'&&checked) return '';
-  return `<div class="rfB ${cls}"><span class="rfT">🔄 <b>מחירים וחנויות</b>: ${txt}${bad?` · ⚠ ${bad} דורשים תשומת לב`:''}</span><button type="button" onclick="askRefresh('${esc(cat.key)}','check')" title="בדיקת קישורים, תמונות ומחירים מול האתרים">רענון</button><button type="button" onclick="askRefresh('${esc(cat.key)}','deep')" title="רענון + חיפוש חלופות טובות יותר בחנויות אחרות">רענון + חלופות</button></div>`;
-}
-function askRefresh(key,mode){
-  const c=CATS.find(x=>x.key===key)||{}; const id='r'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
-  const req={cat:key,label:c.label,reason:'refresh',mode,status:'pending',by:(me&&me.name)||'מישהו',at:Date.now(),
-    items:ITEMS.filter(i=>i.cat===key&&!i.hidden).map(i=>({id:i.id,name:i.name,price:i.price,status:itemStatus(i)})),site:location.origin+location.pathname};
-  reqs[id]=req; fetch(`${DB}/requests/${id}.json`,{method:'PUT',body:JSON.stringify(req)}).catch(()=>{});
-  say(mode==='deep'?'🔄 נשלחה בקשת רענון + חיפוש חלופות':'🔄 נשלחה בקשת רענון — המחירים והקישורים ייבדקו',4000); renderCatStrip(); tabsHTML();
-}
 function guessStore(it){
   if(it.orderStore) return it.orderStore;
   if(it.store) return it.store;
@@ -3863,55 +3841,7 @@ function setCatMeta(key,o){
 document.addEventListener('click',e=>{ document.querySelectorAll('details.more[open]').forEach(d=>{ if(!d.contains(e.target)||e.target.closest('.moreBox button')) d.open=false; }); });
 /* category header: a short unique title + one-line description + possible places + optional details (replaces the filter-looking pill) */
 function catTitleParts(c){ const m=String(c.label||'').split(/\s[—–]\s|\s(?=\()/); const t=(m[0]||c.label||'').trim(); let sub=(c.desc&&c.desc!==c.label&&c.desc!==t)?c.desc:(m.length>1?m.slice(1).join(' — ').replace(/^\(|\)$/g,''):''); return {t,sub}; }
-function renderCatHead(cat){
-  const el=document.getElementById('catHead'); if(!el) return;
-  if(!cat){ el.style.display='none'; el.innerHTML=''; return; }
-  const {t,sub}=catTitleParts(cat), n=ITEMS.filter(i=>i.cat===cat.key&&!i.hidden).length;
-  const pls=(cat.places||[]).filter(Boolean);
-  const cnt=new Map(); ITEMS.forEach(i=>{ if(i.cat===cat.key&&!i.hidden) itemPlaces(i).forEach(x=>cnt.set(x,(cnt.get(x)||0)+1)); });
-  el.innerHTML=`<div class="chCrumb"><button type="button" onclick="setCat('all')">הכול</button><span>›</span><span>${esc(cat.group||'קטגוריה')}</span></div>`
-    +`<div class="chTitle"><span class="chIc">${esc(cat.icon||'📦')}</span><h1>${esc(t)}</h1><span class="chN">${n} ${n===1?'אפשרות':'אפשרויות'}</span></div>`
-    +(sub?`<p class="chDesc">${esc(sub)}</p>`:'')
-    +(pls.length?`<div class="chPl"><b>📍 מיקומים אפשריים</b>${pls.map(x=>`<button type="button" class="${placef.has(x)?'on':''}" data-k="${esc(x)}" title="להציג רק פריטים ששויכו למקום הזה" onclick="togglePlaceF(this.dataset.k);renderCatHead(CATS.find(c=>c.key==='${esc(cat.key)}'))">${esc(x)}${cnt.get(x)?`<small>${cnt.get(x)}</small>`:''}</button>`).join('')}</div>`:'')
-    +(cat.details?`<details class="chDet"><summary>פרטים נוספים על הקטגוריה</summary><div>${esc(cat.details)}</div></details>`:'');
-  el.style.display='flex';
-}
-function renderCatStrip(){
-  const el=document.getElementById('catStrip'); if(!el) return;
-  const cat=selCats.size===1?CATS.find(c=>selCats.has(c.key)):null;
-  try{ renderCatHead(cat); }catch(e){}
-  if(!cat){ el.style.display='none'; el.innerHTML=''; return; }
-  const its=ITEMS.filter(i=>i.cat===cat.key&&!i.hidden);
-  const ord=its.filter(i=>i.ordered).sort((a,b)=>(b.orderedAt||0)-(a.orderedAt||0));
-  const stt=catState(cat), chosenN=its.filter(i=>!i.ordered&&i.decision==='chosen').length, stLab={open:'🔴 ממתין להחלטה',pick:'🟡 נבחר — צריך להזמין'+(chosenN>1?' ('+chosenN+')':''),done:'🟢 נקנה',parked:'⏸ לא מיועדת להזמנה'}[stt]||'';
-  const goal=cat.due?`🎯 יעד קנייה: <b>${fmtDate(cat.due)}</b> ${stt==='done'?'':dueRel(cat.due)}`:(cat.wishlist?'💭 Wishlist — בלי תאריך':'');
-  const dn=docsList('cat_'+cat.key).length;
-  const vc=viewCounts();
-  const fs=catFeats(cat.key), miss=fs.length?its.filter(i=>featMissing(i).length).length:0, nImg=imgDocs('cat_'+cat.key).length, subsN=(cat.subs||[]).length;
-  const mi=(fn,lab)=>`<button type="button" onclick="${fn}">${lab}</button>`;
-  const menu=`<details class="more"><summary title="עוד פעולות בקטגוריה">⋯ עוד</summary><div class="moreBox">`
-    +mi(`shareCat('${esc(cat.key)}')`,'🔗 שיתוף הקטגוריה')
-    +mi(`setQpMode(${!qpMode})`,qpMode?'✓ שיוך מהיר למקומות (פעיל)':'⚡ שיוך מהיר למקומות')
-    +(stt!=='done'&&stt!=='parked'?mi(`closeCat('${esc(cat.key)}')`,'✅ סימון הקטגוריה כהוזמנה (סיימתי)'):'')
-    +(stt==='parked'?mi(`unparkCat('${esc(cat.key)}')`,'↩ להחזיר להזמנה'):mi(`parkCat('${esc(cat.key)}')`,'⏸ לא רלוונטית להזמנה (נשארת נגישה)'))
-    +mi(`askRefresh('${esc(cat.key)}','check')`,'🔄 בדיקת מחירים וחנויות')
-    +mi(`openCatSettings('${esc(cat.key)}')`,'⚙ הגדרות הקטגוריה')
-    +mi(`openReorg()`,'🧩 איחוד / פיצול קטגוריות')
-    +mi(`archiveCat('${esc(cat.key)}')`,'🗄 העברה לארכיון (לא תופיע בתפריט)')
-    +mi(`deleteCat('${esc(cat.key)}')`,'🗑 מחיקה לגמרי')
-    +mi(`openSubMgr('${esc(cat.key)}')`,subsN?'✎ ניהול תתי־קטגוריות':'＋ הוספת תת־קטגוריה')
-    +(fs.length?mi(`openFeatDlg('${esc(cat.key)}')`,'🏷 שיוך מהיר של פיצ\'רים'+(miss?` (${miss} חסרים)`:'')):'')
-    +mi(`openFeatMgr('${esc(cat.key)}')`,fs.length?'⚙ ניהול פיצ\'רים':'＋ פיצ\'רים / לייבלים')
-    +mi(`askResearch('${esc(cat.key)}',normSearch(CATS.find(x=>x.key==='${esc(cat.key)}').search),normSearch(CATS.find(x=>x.key==='${esc(cat.key)}').search),true)`,'🔎 חיפוש מחדש')
-    +mi(`openDocs('cat_${esc(cat.key)}','${esc(cat.label)}')`,'📎 מסמכי הקטגוריה'+(dn?' ('+dn+')':''))
-    +(nImg?mi(`openDocGallery('cat_${esc(cat.key)}','${esc(cat.label)} — תוכניות ותמונות')`,`🗺 תוכניות / תמונות (${nImg})`):'')
-    +`</div></details>`;
-  const sl=[vc.ordered?`<button class="o" onclick="setView('ordered')">📦 הוזמן ${vc.ordered}</button>`:'',vc.toorder?`<button class="c" onclick="setView('toorder')">🛒 להזמין ${vc.toorder}</button>`:'',vc.rejected?`<button class="r" onclick="setView('rejected')">↩ הוסרו ${vc.rejected}</button>`:''].join('');
-  let h=`<div class="csrow"><span class="st">${stLab}</span>${(stt!=='done'&&ord.length)?`<button type="button" class="reopen" onclick="closeCat('${esc(cat.key)}')" title="אין יותר מה להזמין בקטגוריה — מעביר אותה ל'הוזמן'">✅ סיימתי — הקטגוריה הוזמנה</button>`:''}${stt==='done'?`<button type="button" class="reopen" onclick="reopenCat('${esc(cat.key)}')" title="לקנות עוד מהקטגוריה או לרענן אותה במוצרים חדשים / דגשים אחרים">↩ להחזיר להחלטה</button>`:''}${goal?`<span>${goal}</span>`:''}${sl?`<span class="statline">${sl}</span>`:''}${menu}</div>`;
-  h+=refreshStripHTML(cat)+researchStripHTML(cat);
-  if(chosenN>1&&!cat.multi) h+=`<div class="warnB">⚠ שימי לב: נבחרו ${chosenN} פריטים בקטגוריה. אם זה מכוון (למשל כמה פריטים לאותו חלל), אפשר לאשר בהגדרות הקטגוריה — "מותר לבחור כמה".</div>`;
-  el.innerHTML=h; el.style.display='flex'; renderPlaceRow();
-}
+__CAT_JS__
 
 /* ===== category search parameters + research requests + suggestions ===== */
 const SEARCH_QUALITY=[['','לא הוגדר'],['1','לא חשוב'],['3','חשוב'],['5','קריטי — חומרים טובים ושיחזיק שנים']];
@@ -3949,7 +3879,7 @@ function cancelResearch(id){ delete reqs[id]; fetch(`${DB}/requests/${id}.json`,
 function ago(ts){ const m=Math.round((Date.now()-ts)/60000); return m<1?'הרגע':(m<60?m+' דק׳':(m<1440?Math.round(m/60)+' שעות':Math.round(m/1440)+' ימים')); }
 function researchStripHTML(cat){
   let h=''; const rq=catReqs(cat.key).filter(r=>r.reason!=='refresh'), active=rq.find(r=>r.status==='pending'||r.status==='running'), sg=catSuggs(cat.key);
-  if(active) h+=`<div class="rsB">🔎 חיפוש מחדש ${active.status==='running'?'מתבצע כרגע':'נשלח וממתין ל־Claude'} · לפני ${ago(active.at)} <button type="button" onclick="cancelResearch('${active.id}')">ביטול</button></div>`;
+  if(active) h+=`<div class="rsB">🔎 חיפוש פריטים נוספים ${active.status==='running'?'מתבצע כרגע':'נשלח וממתין ל־Claude'} · לפני ${ago(active.at)} <button type="button" onclick="cancelResearch('${active.id}')">ביטול</button></div>`;
   if(sg.length) h+=`<div class="rsB ready">💡 נמצאו ${sg.length} הצעות חדשות לפי הגדרות החיפוש <button type="button" onclick="openSuggestions('${esc(cat.key)}')">צפייה והחלטה</button></div>`;
   else { const done=rq.find(r=>r.status==='done'&&Date.now()-(r.at||0)<864e5); if(done&&!active) h+=`<div class="rsB">✓ החיפוש האחרון הסתיים${done.summary?': '+esc(done.summary):' — לא נמצא משהו מתאים יותר'}</div>`; }
   return h;
@@ -7406,7 +7336,12 @@ def _apply_checks(_data):
 print("refresh overlay:",_apply_checks(DATA),"items")
 
 _dv=lambda f:open(os.path.join(REPO,f),encoding="utf-8").read()
-out=(tpl.replace("__DV_CSS__",_dv("decide_view.css")).replace("__DV_JS__",_dv("decide_view.js"))
+_cp=os.path.join(REPO,"refresh","coupons.json")
+_coupons={h:v["items"] for h,v in json.load(open(_cp,encoding="utf-8")).items() if v.get("items")} if os.path.exists(_cp) else {}
+out=(tpl.replace("__CAT_CSS__",_dv("cat_actions.css")).replace("__CAT_JS__",_dv("cat_actions.js"))
+        .replace("__CATMSG__",json.dumps({k:t(v) for k,v in i18n.UI_CAT.items()},ensure_ascii=False))
+        .replace("__COUPONS__",json.dumps(_coupons,ensure_ascii=False).replace("<","\\u003c"))
+        .replace("__DV_CSS__",_dv("decide_view.css")).replace("__DV_JS__",_dv("decide_view.js"))
         .replace("__DVMSG__",json.dumps({k:t(v) for k,v in i18n.UI_DV.items()},ensure_ascii=False))
         .replace("__DATA__",json.dumps(DATA,ensure_ascii=False))
         .replace("__CATS__",json.dumps(CATS,ensure_ascii=False))

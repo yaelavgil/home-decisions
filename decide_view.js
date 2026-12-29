@@ -128,7 +128,7 @@ function dvTitle(it){
 function dvStoreTag(it){
   const n=storeShort(it); if(n==='ללא חנות') return '';
   const r=recStore(it), href=(r&&r.l)||it.link||'', h=hostOf(href);
-  const inner=(h?`<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(h)}&sz=64" alt="" loading="lazy" onerror="this.remove()">`:'')+`<b>${esc(n)}</b>`;
+  const inner=(h?`<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(h)}&sz=64" alt="" loading="lazy" onerror="this.remove()">`:'')+`<b>${esc(n)}</b>`+(h&&couponsFor(h).length?'<span>🏷</span>':'');
   return /^https?:/.test(href)?`<a class="dvStore" href="${esc(href)}" target="_blank" rel="noopener" title="${esc(dvFmt(DVM.buyAt,{store:n}))}">${inner}</a>`:`<span class="dvStore">${inner}</span>`;
 }
 function dvCard(it,drag){

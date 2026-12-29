@@ -173,6 +173,12 @@ def main():
     sc = collections.Counter(r["status"] for rs in by.values() for r in rs)
     print("url status:", dict(sc))
     print("flags:", dict(c))
+    import coupons
+    found, unread = coupons.update(lib.host_of(u) for it in todo for _, u, _ in refs_of(it) if u.startswith("http"))
+    for h, offers in found.items():
+        print("coupon", h, [x["text"] for x in offers])
+    if unread:
+        print("home page not readable:", ",".join(unread))
 
 
 if __name__ == "__main__":
