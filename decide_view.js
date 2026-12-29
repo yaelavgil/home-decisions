@@ -2,28 +2,38 @@
    Same data as the list view - stars, marks, places, sub, note and hiding are all the board's own fields.
    Strings come from i18n.py (UI_DV) through __DVMSG__. */
 const DVM=__DVMSG__;
-const DV={on:false, sort:'', filt:'', who:'me', sig:''};
-try{ DV.on=localStorage.getItem('dvOn')==='1'; DV.sort=localStorage.getItem('dvSort')||''; DV.who=localStorage.getItem('dvWho')||'me'; }catch(e){}
-if(new URLSearchParams(location.search).get('view')==='cards') DV.on=true;
+const DV={view:'cards', sort:'', filt:'', who:'me', sig:'', shared:null, last:null};
+try{ DV.view=localStorage.getItem('dvView')==='list'?'list':'cards'; DV.sort=localStorage.getItem('dvSort')||''; DV.who=localStorage.getItem('dvWho')||'me'; }catch(e){}
+const DVQ=new URLSearchParams(location.search);
+if(DVQ.get('view')==='list'||DVQ.get('view')==='cards') DV.view=DVQ.get('view');
+/* ?l=<id> is a list that was sent: exactly its groups and items, in the list display */
+const DVL=(DVQ.get('l')||'').replace(/[^a-z0-9]/gi,'');
+if(DVL){ DV.view='list'; DV.shared={loading:true};
+  const got=p=>{ DV.shared=p&&p.groups?p:{missing:true}; DV.sig=''; try{ dvRender(); }catch(e){ console.warn(e); } };
+  fetch(`${DB}/picks/_exports/${DVL}.json`).then(r=>r.json()).then(got).catch(()=>got(null)); }
 const dvKeep=(k,v)=>{ try{ localStorage.setItem(k,v); }catch(e){} };
 const dvFmt=(s,o)=>String(s).replace(/\{(\w+)\}/g,(m,k)=>o[k]==null?'':o[k]);
-const dvActive=()=>DV.on&&selCats.size>0&&!cur;
+/* the card grid is kept for the editing modes that work on its cards */
+const dvInCat=()=>selCats.size>0&&!cur&&!cleanMode&&!qpMode;
+const dvActive=()=>!!DV.shared||dvInCat();
 const DV_STAR_RANK={yes:0,maybe:1,no:2};
 let dvDrag=null, dvArm=null, dvMarksMap=new Map();
 
 (function(){
   const sw=document.createElement('div'); sw.id='dvSwitch'; sw.className='dvSwitch'; sw.hidden=true;
-  sw.innerHTML=`<button type="button" data-m="list">${esc(DVM.list)}</button><button type="button" data-m="dv">${esc(DVM.cards)}</button>`;
-  sw.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; DV.on=b.dataset.m==='dv'; dvKeep('dvOn',DV.on?'1':''); DV.sig=''; RE(); });
+  sw.innerHTML=`<button type="button" data-m="cards">${esc(DVM.cards)}</button><button type="button" data-m="list">${esc(DVM.list)}</button>`;
+  sw.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; DV.view=b.dataset.m; dvKeep('dvView',DV.view); DV.sig=''; RE(); });
   const root=document.createElement('div'); root.id='dvRoot'; root.hidden=true;
   const dock=document.createElement('div'); dock.id='dvDock'; dock.className='dvDock';
   const head=document.getElementById('catHead');
   head.after(sw); grid.before(root); document.body.appendChild(dock);
 })();
 
+const dvBase=()=>ITEMS.filter(inCats);
+/* the board's own filters and order, plus the hidden ones for the restore list */
 function dvItems(){
-  const q=(document.getElementById('q').value||'').trim();
-  return ITEMS.filter(i=>inCats(i)&&(!q||String(i.name||'').includes(q)));
+  const vis=visible(), hid=viewMode==='hidden'?[]:dvBase().filter(i=>i.hidden&&!vis.includes(i));
+  return vis.concat(hid);
 }
 function dvBuildMarks(){
   const m=new Map();
@@ -162,33 +172,66 @@ function dvCard(it,drag){
   </article>`;
 }
 
+/* ---------- list row ---------- */
+function dvRow(it){
+  const id=it.id, mine=(me&&st.s[id])||{}, ms=mine.status&&mine.status!=='none'?mine.status:'', tt=dvTitle(it), stt=itemStatus(it);
+  const pic=it.type==='color'?`<span class="dvSwatch" style="background:${esc(it.hex)}"></span>`
+    :it.img?`<img src="${esc(it.img)}" alt="" loading="lazy">`:`<span class="dvNoImg">${(CATS.find(x=>x.key===it.cat)||{}).icon||'📦'}</span>`;
+  const badge={ordered:DVM.stOrdered,chosen:DVM.stChosen,rejected:DVM.stRejected}[stt];
+  return `<div class="dvr${ms?' s-'+ms:''}${stt==='rejected'?' rej':''}" data-id="${esc(id)}">
+    <button type="button" class="dvrPic" data-act="open" aria-label="${esc(DVM.details)}">${pic}</button>
+    <div class="dvrMain">
+      <button type="button" class="dvrName" data-act="open">${it.pick?'⭐ ':''}${esc(tt[0])}</button>
+      ${tt[1]?`<div class="dvRest">${esc(tt[1])}</div>`:''}
+      <div class="dvrMeta"><b>${it.price?nis(it.price):esc(DVM.noPriceCard)}</b>${dvStoreTag(it)}${badge?`<span class="dvState ${stt}">${esc(badge)}</span>`:''}${it.oos?`<span class="dvrOos">${esc(DVM.outStock)}</span>`:''}</div>
+    </div>
+    <div class="dvrActs">
+      <div class="dvSts">${[['yes','🛒',DVM.buy],['maybe','🤔',DVM.maybe],['no','🙅',DVM.no]].map(([k,ic,l])=>`<button type="button" data-act="mark" data-v="${k}" class="${k}" aria-pressed="${ms===k}" title="${esc(l)}" aria-label="${esc(l)}">${ic}</button>`).join('')}</div>
+      <div class="dvStars">${[1,2,3,4,5].map(n=>`<button type="button" data-act="star" data-n="${n}" class="${n<=(mine.h||0)?'on':''}" aria-label="${n}">★</button>`).join('')}</div>
+    </div>
+  </div>`;
+}
+
 /* ---------- page ---------- */
+function dvTitleNow(){ return CATS.filter(c=>selCats.has(c.key)).map(c=>catTitleParts(c).t).join(' · '); }
 function dvRender(){
   const root=document.getElementById('dvRoot'), sw=document.getElementById('dvSwitch'); if(!root) return;
-  sw.hidden=!(selCats.size>0&&!cur);
-  sw.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.m==='dv')===DV.on)));
+  sw.hidden=!(dvInCat()&&!DV.shared);
+  sw.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===DV.view)));
   const on=dvActive();
-  document.body.classList.toggle('dv-on',on); root.hidden=!on;
+  document.body.classList.toggle('dv-on',on); document.body.classList.toggle('dv-shared',!!DV.shared); root.hidden=!on;
   if(!on){ root.innerHTML=''; DV.sig=''; return; }
   if(dvDrag||(root.contains(document.activeElement)&&/^(TEXTAREA|SELECT)$/.test(document.activeElement.tagName))) return;
   dvBuildMarks();
-  const all=dvItems(), live=all.filter(i=>!i.hidden), hid=all.filter(i=>i.hidden);
-  const sorts=dvSorts(all);
-  if(!sorts.some(s=>s[0]===DV.sort)) DV.sort=dvDefaultSort(all);
   if(!me) DV.who='all';
-  const shown=live.filter(i=>!DV.filt||dvStatus(i.id)===DV.filt);
-  const sig=JSON.stringify([DV.sort,DV.filt,DV.who,me&&me.name,[...selCats],all.map(i=>[i.id,i.name,i.price,i.sub,itemPlaces(i),i.hidden?1:0,itemStatus(i),i.oos?1:0,i.img,i.dims,dvVotes(i.id),(st.s[i.id]||{}).note||''])]);
+  const list=DV.view==='list', sh=DV.shared;
+  let all=[], groups=[], sorts=[], live=[], hid=[];
+  if(sh){
+    groups=(sh.groups||[]).map((g,k)=>({key:String(k),title:g.n,cls:'',its:Object.values(g.items||{}).map(i=>byId[i]).filter(Boolean)})).filter(g=>g.its.length);
+    all=groups.flatMap(g=>g.its); live=all;
+  } else {
+    const base=dvBase(); sorts=dvSorts(base);
+    if(!sorts.some(s=>s[0]===DV.sort)) DV.sort=dvDefaultSort(base);
+    all=dvItems(); live=viewMode==='hidden'?all:all.filter(i=>!i.hidden); hid=viewMode==='hidden'?[]:all.filter(i=>i.hidden);
+  }
+  const shown=sh?all:live.filter(i=>!DV.filt||dvStatus(i.id)===DV.filt);
+  const sig=JSON.stringify([DV.view,sh?[sh.t,sh.loading,sh.missing]:0,DV.sort,DV.filt,DV.who,me&&me.name,[...selCats],all.map(i=>[i.id,i.name,i.price,i.sub,itemPlaces(i),i.hidden?1:0,itemStatus(i),i.oos?1:0,i.img,i.dims,dvVotes(i.id),(me&&st.s[i.id])||0])]);
   if(sig===DV.sig) return; DV.sig=sig;
-  const drag=DV.sort==='place'||DV.sort==='sub';
+  if(!sh) groups=dvGroups(shown,dvBase());
+  const sortName=(sorts.find(s=>s[0]===DV.sort)||[])[1];
+  DV.last={title:sh?sh.t||'':dvTitleNow(), note:sortName?dvFmt(DVM.sortedBy,{s:sortName}):'', groups};
+  const drag=!list&&(DV.sort==='place'||DV.sort==='sub');
   const seg=(act,pairs,val)=>`<div class="dvSeg">${pairs.map(([k,l])=>`<button type="button" data-act="${act}" data-v="${k}" aria-pressed="${val===k}">${esc(l)}</button>`).join('')}</div>`;
-  let h=`<div class="dvWho">${me?`${esc(DVM.markingAs)} <b>${esc(me.name)}</b> · <button type="button" class="dvLink" data-act="me">${esc(DVM.changeName)}</button>`:`<button type="button" class="dvLink" data-act="me">${esc(DVM.identify)}</button>`}</div>
-    <div class="dvBar"><span class="dvStat">${esc(dvFmt(DVM.count,{n:live.length}))} <small>${esc(dvFmt(DVM.opinions,{n:live.filter(i=>dvVotes(i.id).length).length}))}</small></span>
+  let h=`<div class="dvWho">${me?`${esc(DVM.markingAs)} <b>${esc(me.name)}</b> · <button type="button" class="dvLink" data-act="me">${esc(DVM.changeName)}</button>`:`<button type="button" class="dvLink" data-act="me">${esc(DVM.identify)}</button>`}</div>`;
+  if(sh) h+=`<div class="dvHead"><h1>${esc(sh.loading?DVM.preparing:sh.missing?DVM.listMissing:sh.t||'')}</h1><button type="button" class="dvLink" data-act="board">${esc(DVM.toBoard)}</button></div>`;
+  else h+=`<div class="dvBar"><span class="dvStat">${esc(dvFmt(DVM.count,{n:shown.length}))} <small>${esc(dvFmt(DVM.opinions,{n:shown.filter(i=>dvVotes(i.id).length).length}))}</small></span>
       <label class="dvCtl">${esc(DVM.sortBy)} <select class="dvSort">${sorts.map(([k,l])=>`<option value="${k}" ${k===DV.sort?'selected':''}>${esc(l)}</option>`).join('')}</select></label>
       <div class="dvCtl">${esc(DVM.show)} ${seg('filt',[['',DVM.all],['yes',DVM.onlyBuy],['maybe',DVM.onlyMaybe]],DV.filt)}</div>
       ${me?`<div class="dvCtl">${esc(DVM.opinionOf)} ${seg('who',[['me',DVM.mine],['all',DVM.everyone]],DV.who)}</div>`:''}
     </div>`;
-  dvGroups(shown,all).forEach(g=>{ h+=`<section class="dvGrp ${g.cls}" data-gk="${esc(g.key)}"><h2>${esc(g.title)} <span>${esc(g.its.length===1?DVM.oneItem:dvFmt(DVM.nItems,{n:g.its.length}))}</span></h2><div class="dvGrid">${g.its.map(i=>dvCard(i,drag)).join('')}</div></section>`; });
-  if(!shown.length) h+=`<div class="dvEmpty">${esc(DV.filt?DVM.emptyFilter:DVM.empty)}</div>`;
+  if(list&&shown.length) h+=`<div class="dvOut">${sh?'':`<button type="button" data-act="send">${esc(DVM.send)}</button>`}<button type="button" data-act="img">${esc(DVM.image)}</button><button type="button" data-act="pdf">${esc(DVM.pdf)}</button></div>`;
+  groups.forEach(g=>{ h+=`<section class="dvGrp ${g.cls}" data-gk="${esc(g.key)}"><h2>${esc(g.title)} <span>${esc(g.its.length===1?DVM.oneItem:dvFmt(DVM.nItems,{n:g.its.length}))}</span></h2><div class="${list?'dvList':'dvGrid'}">${g.its.map(i=>list?dvRow(i):dvCard(i,drag)).join('')}</div></section>`; });
+  if(!shown.length&&!(sh&&(sh.loading||sh.missing))) h+=`<div class="dvEmpty">${esc(DV.filt?DVM.emptyFilter:DVM.empty)}</div>`;
   if(hid.length) h+=`<details class="dvTrash"><summary>${esc(hid.length===1?DVM.hiddenOne:dvFmt(DVM.hiddenN,{n:hid.length}))}</summary>${hid.map(i=>`<div class="it">${i.img?`<img src="${esc(i.img)}" alt="" loading="lazy">`:''}<span>${esc(dvPlain(i.name))}</span><button type="button" data-act="restore" data-id="${esc(i.id)}">${esc(DVM.restore)}</button></div>`).join('')}</details>`;
   const open=!!root.querySelector('.dvTrash[open]');
   root.innerHTML=h;
@@ -210,8 +253,11 @@ function dvKindSelect(btn,id){
 }
 document.getElementById('dvRoot').addEventListener('click',e=>{
   const a=e.target.closest('[data-act]'); if(!a||e.target.closest('a')) return;
-  const card=e.target.closest('.dvc'), id=card?card.dataset.id:a.dataset.id, act=a.dataset.act;
+  const card=e.target.closest('.dvc,.dvr'), id=card?card.dataset.id:a.dataset.id, act=a.dataset.act;
   if(act==='me') openMe();
+  else if(act==='send') dvSend();
+  else if(act==='img'||act==='pdf') dvExport(act);
+  else if(act==='board') location.href=cmpBase();
   else if(act==='filt'){ DV.filt=a.dataset.v; dvRender(); }
   else if(act==='who'){ DV.who=a.dataset.v; dvKeep('dvWho',DV.who); dvRender(); }
   else if(act==='open') openItem(id);
@@ -244,7 +290,7 @@ function dvStartDrag(e){
   const sec=card.closest('.dvGrp'), from=sec?sec.dataset.gk:'';
   const ghost=card.cloneNode(true); ghost.className='dvc dvGhost'; document.body.appendChild(ghost);
   card.classList.add('dragging'); dvDrag={id,ghost,card,from,over:null};
-  const list=DV.sort==='place'?placesList().map(p=>p.n):dvSubList(dvItems());
+  const list=DV.sort==='place'?placesList().map(p=>p.n):dvSubList(dvBase());
   const dock=document.getElementById('dvDock');
   dock.innerHTML=`<b>${esc(DV.sort==='place'?DVM.dropRoom:DVM.dropKind)}</b><div>${list.concat(['']).map(p=>`<span class="d" data-drop="${esc(p)}">${esc(p||DVM.dropOut)}</span>`).join('')}</div>`;
   dock.classList.add('on'); document.body.style.userSelect='none'; dvMoveDrag(e);
@@ -272,6 +318,10 @@ addEventListener('pointermove',e=>{ if(dvArm&&!dvDrag&&Math.hypot(e.clientX-dvAr
 addEventListener('pointerup',()=>{ if(dvDrag) dvEndDrag(true); dvArm=null; });
 addEventListener('pointercancel',()=>{ if(dvDrag) dvEndDrag(false); dvArm=null; });
 
+/* entering or leaving an editing mode swaps between the card grid and these displays */
+{ const _q=setQpMode; setQpMode=function(v){ _q(v); RE(); }; }
+{ const _tc=toggleClean; toggleClean=function(){ _tc(); dvRender(); }; }
+{ const _cs=curStart; curStart=function(){ _cs(); dvRender(); }; }
 { const _R=RE; RE=function(a){ _R(a); try{ dvRender(); }catch(e){ console.warn(e); } }; }
 { const _rp=renderPeople; renderPeople=function(){ _rp(); try{ if(dvActive()) dvRender(); }catch(e){ console.warn(e); } }; }
 document.getElementById('q').addEventListener('input',()=>dvRender());

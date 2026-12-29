@@ -4185,7 +4185,7 @@ function renderPlaceRow(){
     +(none||placef.has('__none')?chip('__none','ללא מיקום',none).replace('<button type="button" class="','<button type="button" class="warn '):'');
   el.style.display=(its.length&&(names.length>=2||placef.size||qpMode||none))?'flex':'none';
 }
-function togglePlaceF(k){ placef.has(k)?placef.delete(k):placef.add(k); renderPlaceRow(); RE(); }
+function togglePlaceF(k){ qfFlip(placef,k); renderPlaceRow(); RE(); }
 
 /* ---------- 📍 שיוך מרוכז: כל הפריטים ללא מיקום ברשימה אחת (2.12.2026, בקשת יעל) ----------
    בוחרים מקום אחד או יותר למעלה, מסמנים פריטים (גם טווח עם Shift, או כל קבוצה), לוחצים שייכי.
@@ -4323,7 +4323,7 @@ document.addEventListener('click',e=>{ if(!cleanMode) return;
      גם הוא על document ובאותו שלב לכידה, ומאזין על אותו צומת לא נעצר בלי זה. */
   e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); cleanPick(c.dataset.id); },true);
 
-function toggleSubF(k){ subf.has(k)?subf.delete(k):subf.add(k); renderSubRow(); RE(); }
+function toggleSubF(k){ qfFlip(subf,k); renderSubRow(); RE(); }
 function renderSubRow(){
   const el=document.getElementById('subRow'); if(!el) return;
   const cat=selCats.size===1?CATS.find(c=>selCats.has(c.key)):null;
@@ -6345,7 +6345,7 @@ function qfRender(){
   const avail=D.all.filter(f=>!ids.includes(f.id)&&(f.vals.length>=2||qfConfig(cat,D).includes(f.id)===false&&f.vals.length>=2));
   const menu=_qfMenu?'<div class="qfMenu">'+(D.all.filter(f=>!qfConfig(cat,D).includes(f.id)).map(f=>'<button type="button" data-act="add" data-f="'+f.id+'"'+(f.vals.length<2?' disabled':'')+'>'+f.icon+' '+esc(f.label)+' <small>'+(f.vals.length>=2?f.vals.length+' ערכים':'אין עדיין ערכים')+'</small></button>').join('')||'<span class="qfNo">כל הסינונים כבר בשורה</span>')+'<button type="button" class="rst" data-act="reset">↺ איפוס לברירת מחדל</button></div>':'';
   const total=its.length, shown=visible().length;
-  bar.innerHTML='<div class="qfTabs">'+tabs+'<span class="qfAddW"><button type="button" class="qfAdd" data-act="menu">＋ סינון</button>'+menu+'</span>'
+  bar.innerHTML='<div class="qfTabs"><label class="qfMulti'+(QF_MULTI?' on':'')+'"><input type="checkbox" class="qfMultiBox"'+(QF_MULTI?' checked':'')+'> '+esc(CAM.multi)+'</label>'+tabs+'<span class="qfAddW"><button type="button" class="qfAdd" data-act="menu">＋ סינון</button>'+menu+'</span>'
     +'<span class="qfSum">מציג <b>'+shown+'</b> מתוך '+total+'</span>'+(anyOn?'<button type="button" class="qfClr" data-act="clr">נקה</button>':'')+'</div>'+panels;
   bar.style.display='block';
   // picking a value re-renders the whole bar; put the caret back so she can keep typing in the ⋯ search
@@ -6356,7 +6356,7 @@ document.getElementById('qfBar').addEventListener('click',e=>{
   if(a==='menu'){ _qfMenu=!_qfMenu; _qfMore=null; qfRender(); return; }
   if(a==='more'){ _qfMore=(_qfMore===b.dataset.f?null:b.dataset.f); _qfQ=''; _qfMenu=false; qfRender();
     if(_qfMore){ const s=document.querySelector('.qfPop .qfSrch'); if(s) s.focus(); } return; }
-  if(a==='pick'){ const f=D.by[b.dataset.f]; if(f){ f.tog(b.dataset.k); RE(); } return; }   // multi-select; the popup stays open
+  if(a==='pick'){ const f=D.by[b.dataset.f]; if(f){ qfPick(f,b.dataset.k); RE(); } return; }   // the popup stays open
   if(a==='pin'){ const f=D.by[b.dataset.f]; if(f){ qfTogglePin(cat,f.id,b.dataset.k,f.vals.map(v=>v.k)); qfRender(); } return; }
   if(a==='unpin'){ qfSetPins(cat,b.dataset.f,null); qfRender(); return; }
   const ids=qfConfig(cat,D);
@@ -6365,8 +6365,10 @@ document.getElementById('qfBar').addEventListener('click',e=>{
   if(a==='add'){ const S=qfOpenSet(cat,ids); S.add(b.dataset.f); qfSaveOpen(cat,S); _qfMenu=false; qfSaveCfg(cat,D,[...ids,b.dataset.f]); RE(); return; }
   if(a==='reset'){ _qfMenu=false; qfSaveCfg(cat,D,(QF_DEF[cat.key]||QF_GEN).filter(id=>D.by[id])); RE(); return; }
   if(a==='clr'){ Object.keys(QF_ST).forEach(k=>QF_ST[k]=new Set()); ['place','slot','sub'].forEach(id=>{ const f=D.by[id]; if(f) f.clr(); }); RE(); return; }
-  if(b.dataset.f){ const f=D.by[b.dataset.f]; if(!f) return; if(b.dataset.k==='') f.clr(); else f.tog(b.dataset.k); RE(); }
+  if(b.dataset.f){ const f=D.by[b.dataset.f]; if(!f) return; qfPick(f,b.dataset.k); RE(); }
 });
+document.getElementById('qfBar').addEventListener('change',e=>{ if(!e.target.classList.contains('qfMultiBox')) return;
+  QF_MULTI=e.target.checked; try{ localStorage.setItem('qfMulti',QF_MULTI?'1':''); }catch(x){} qfRender(); });
 document.getElementById('qfBar').addEventListener('input',e=>{ const s=e.target.closest('.qfSrch'); if(!s) return;
   _qfQ=s.value; const pop=s.closest('.qfPop'); if(!pop) return; const id=pop.dataset.f, D=_qfD, cat=D&&CATS.find(c=>c.key===D.cat), f=D&&D.by[id];
   if(!f||!cat) return; const q=_qfQ.trim().toLowerCase(), base=qfBaseFor(f), S=f.get();
@@ -7341,7 +7343,7 @@ _coupons={h:v["items"] for h,v in json.load(open(_cp,encoding="utf-8")).items() 
 out=(tpl.replace("__CAT_CSS__",_dv("cat_actions.css")).replace("__CAT_JS__",_dv("cat_actions.js"))
         .replace("__CATMSG__",json.dumps({k:t(v) for k,v in i18n.UI_CAT.items()},ensure_ascii=False))
         .replace("__COUPONS__",json.dumps(_coupons,ensure_ascii=False).replace("<","\\u003c"))
-        .replace("__DV_CSS__",_dv("decide_view.css")).replace("__DV_JS__",_dv("decide_view.js"))
+        .replace("__DV_CSS__",_dv("decide_view.css")).replace("__DV_JS__",_dv("decide_view.js")+"\n"+_dv("list_out.js"))
         .replace("__DVMSG__",json.dumps({k:t(v) for k,v in i18n.UI_DV.items()},ensure_ascii=False))
         .replace("__DATA__",json.dumps(DATA,ensure_ascii=False))
         .replace("__CATS__",json.dumps(CATS,ensure_ascii=False))

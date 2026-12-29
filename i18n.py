@@ -200,7 +200,25 @@ UI_DV_DROP_KIND = "ui.dv.dropKind"
 UI_DV_DROP_OUT = "ui.dv.dropOut"
 UI_DV_SAVED = "ui.dv.saved"
 # name used in the page script -> message ID
-UI_DV = {"list": UI_DV_LIST, "cards": UI_DV_CARDS, "sortBy": UI_DV_SORT_BY, "byPlace": UI_DV_BY_PLACE, "bySub": UI_DV_BY_SUB, "byPrice": UI_DV_BY_PRICE, "byStore": UI_DV_BY_STORE, "byStars": UI_DV_BY_STARS, "byStatus": UI_DV_BY_STATUS, "byOrder": UI_DV_BY_ORDER, "byStock": UI_DV_BY_STOCK, "byAdded": UI_DV_BY_ADDED, "byScore": UI_DV_BY_SCORE, "noPlace": UI_DV_NO_PLACE, "noSub": UI_DV_NO_SUB, "noStars": UI_DV_NO_STARS, "noPrice": UI_DV_NO_PRICE, "noPriceCard": UI_DV_NO_PRICE_CARD, "priceLow": UI_DV_PRICE_LOW, "priceMid": UI_DV_PRICE_MID, "priceHigh": UI_DV_PRICE_HIGH, "gBuy": UI_DV_G_BUY, "gMaybe": UI_DV_G_MAYBE, "gNo": UI_DV_G_NO, "gUndecided": UI_DV_G_UNDECIDED, "stChosen": UI_DV_ST_CHOSEN, "stDiscuss": UI_DV_ST_DISCUSS, "stOrdered": UI_DV_ST_ORDERED, "stRejected": UI_DV_ST_REJECTED, "inStock": UI_DV_IN_STOCK, "outStock": UI_DV_OUT_STOCK, "week": UI_DV_WEEK, "month": UI_DV_MONTH, "older": UI_DV_OLDER, "buy": UI_DV_BUY, "maybe": UI_DV_MAYBE, "no": UI_DV_NO, "rooms": UI_DV_ROOMS, "kind": UI_DV_KIND, "addRoom": UI_DV_ADD_ROOM, "addKind": UI_DV_ADD_KIND, "more": UI_DV_MORE, "pickKind": UI_DV_PICK_KIND, "newKind": UI_DV_NEW_KIND, "newKindAsk": UI_DV_NEW_KIND_ASK, "who": UI_DV_WHO, "avg": UI_DV_AVG, "noRating": UI_DV_NO_RATING, "productPage": UI_DV_PRODUCT_PAGE, "details": UI_DV_DETAILS, "addNote": UI_DV_ADD_NOTE, "editNote": UI_DV_EDIT_NOTE, "notePh": UI_DV_NOTE_PH, "drag": UI_DV_DRAG, "hide": UI_DV_HIDE, "buyAt": UI_DV_BUY_AT, "markingAs": UI_DV_MARKING_AS, "changeName": UI_DV_CHANGE_NAME, "identify": UI_DV_IDENTIFY, "count": UI_DV_COUNT, "opinions": UI_DV_OPINIONS, "show": UI_DV_SHOW, "all": UI_DV_ALL, "onlyBuy": UI_DV_ONLY_BUY, "onlyMaybe": UI_DV_ONLY_MAYBE, "opinionOf": UI_DV_OPINION_OF, "mine": UI_DV_MINE, "everyone": UI_DV_EVERYONE, "nItems": UI_DV_N_ITEMS, "oneItem": UI_DV_ONE_ITEM, "emptyFilter": UI_DV_EMPTY_FILTER, "empty": UI_DV_EMPTY, "hiddenN": UI_DV_HIDDEN_N, "hiddenOne": UI_DV_HIDDEN_ONE, "restore": UI_DV_RESTORE, "dropRoom": UI_DV_DROP_ROOM, "dropKind": UI_DV_DROP_KIND, "dropOut": UI_DV_DROP_OUT, "saved": UI_DV_SAVED}
+UI_DV_SEND = "ui.dv.send"
+UI_DV_IMAGE = "ui.dv.image"
+UI_DV_PDF = "ui.dv.pdf"
+UI_DV_PREPARING = "ui.dv.preparing"
+UI_DV_SHARE = "ui.dv.share"
+UI_DV_DOWNLOAD = "ui.dv.download"
+UI_DV_COPY = "ui.dv.copy"
+UI_DV_COPIED = "ui.dv.copied"
+UI_DV_SEND_TITLE = "ui.dv.sendTitle"
+UI_DV_SEND_NOTE = "ui.dv.sendNote"
+UI_DV_SEND_FAIL = "ui.dv.sendFail"
+UI_DV_SORTED_BY = "ui.dv.sortedBy"
+UI_DV_TO_BOARD = "ui.dv.toBoard"
+UI_DV_LIST_MISSING = "ui.dv.listMissing"
+UI_DV_NO_IMAGES = "ui.dv.noImages"
+UI_DV_OUT_TITLE = "ui.dv.outTitle"
+UI_DV_PAGES = "ui.dv.pages"
+UI_DV_OUT_FAIL = "ui.dv.outFail"
+UI_DV = {"send": UI_DV_SEND, "image": UI_DV_IMAGE, "pdf": UI_DV_PDF, "preparing": UI_DV_PREPARING, "share": UI_DV_SHARE, "download": UI_DV_DOWNLOAD, "copy": UI_DV_COPY, "copied": UI_DV_COPIED, "sendTitle": UI_DV_SEND_TITLE, "sendNote": UI_DV_SEND_NOTE, "sendFail": UI_DV_SEND_FAIL, "sortedBy": UI_DV_SORTED_BY, "toBoard": UI_DV_TO_BOARD, "listMissing": UI_DV_LIST_MISSING, "noImages": UI_DV_NO_IMAGES, "outTitle": UI_DV_OUT_TITLE, "pages": UI_DV_PAGES, "outFail": UI_DV_OUT_FAIL, "list": UI_DV_LIST, "cards": UI_DV_CARDS, "sortBy": UI_DV_SORT_BY, "byPlace": UI_DV_BY_PLACE, "bySub": UI_DV_BY_SUB, "byPrice": UI_DV_BY_PRICE, "byStore": UI_DV_BY_STORE, "byStars": UI_DV_BY_STARS, "byStatus": UI_DV_BY_STATUS, "byOrder": UI_DV_BY_ORDER, "byStock": UI_DV_BY_STOCK, "byAdded": UI_DV_BY_ADDED, "byScore": UI_DV_BY_SCORE, "noPlace": UI_DV_NO_PLACE, "noSub": UI_DV_NO_SUB, "noStars": UI_DV_NO_STARS, "noPrice": UI_DV_NO_PRICE, "noPriceCard": UI_DV_NO_PRICE_CARD, "priceLow": UI_DV_PRICE_LOW, "priceMid": UI_DV_PRICE_MID, "priceHigh": UI_DV_PRICE_HIGH, "gBuy": UI_DV_G_BUY, "gMaybe": UI_DV_G_MAYBE, "gNo": UI_DV_G_NO, "gUndecided": UI_DV_G_UNDECIDED, "stChosen": UI_DV_ST_CHOSEN, "stDiscuss": UI_DV_ST_DISCUSS, "stOrdered": UI_DV_ST_ORDERED, "stRejected": UI_DV_ST_REJECTED, "inStock": UI_DV_IN_STOCK, "outStock": UI_DV_OUT_STOCK, "week": UI_DV_WEEK, "month": UI_DV_MONTH, "older": UI_DV_OLDER, "buy": UI_DV_BUY, "maybe": UI_DV_MAYBE, "no": UI_DV_NO, "rooms": UI_DV_ROOMS, "kind": UI_DV_KIND, "addRoom": UI_DV_ADD_ROOM, "addKind": UI_DV_ADD_KIND, "more": UI_DV_MORE, "pickKind": UI_DV_PICK_KIND, "newKind": UI_DV_NEW_KIND, "newKindAsk": UI_DV_NEW_KIND_ASK, "who": UI_DV_WHO, "avg": UI_DV_AVG, "noRating": UI_DV_NO_RATING, "productPage": UI_DV_PRODUCT_PAGE, "details": UI_DV_DETAILS, "addNote": UI_DV_ADD_NOTE, "editNote": UI_DV_EDIT_NOTE, "notePh": UI_DV_NOTE_PH, "drag": UI_DV_DRAG, "hide": UI_DV_HIDE, "buyAt": UI_DV_BUY_AT, "markingAs": UI_DV_MARKING_AS, "changeName": UI_DV_CHANGE_NAME, "identify": UI_DV_IDENTIFY, "count": UI_DV_COUNT, "opinions": UI_DV_OPINIONS, "show": UI_DV_SHOW, "all": UI_DV_ALL, "onlyBuy": UI_DV_ONLY_BUY, "onlyMaybe": UI_DV_ONLY_MAYBE, "opinionOf": UI_DV_OPINION_OF, "mine": UI_DV_MINE, "everyone": UI_DV_EVERYONE, "nItems": UI_DV_N_ITEMS, "oneItem": UI_DV_ONE_ITEM, "emptyFilter": UI_DV_EMPTY_FILTER, "empty": UI_DV_EMPTY, "hiddenN": UI_DV_HIDDEN_N, "hiddenOne": UI_DV_HIDDEN_ONE, "restore": UI_DV_RESTORE, "dropRoom": UI_DV_DROP_ROOM, "dropKind": UI_DV_DROP_KIND, "dropOut": UI_DV_DROP_OUT, "saved": UI_DV_SAVED}
 
 # 29.12.2026: category header actions (cat_actions.js)
 UI_CAT_ST_OPEN = "ui.cat.stOpen"
@@ -263,10 +281,34 @@ UI_CAT_HAVE_LINK = "ui.cat.haveLink"
 UI_CAT_SUGG_READY = "ui.cat.suggReady"
 UI_CAT_FIND_PENDING = "ui.cat.findPending"
 # name used in the page script -> message ID
-UI_CAT = {"stOpen": UI_CAT_ST_OPEN, "stPick": UI_CAT_ST_PICK, "stDone": UI_CAT_ST_DONE, "stParked": UI_CAT_ST_PARKED, "menu": UI_CAT_MENU, "menuTitle": UI_CAT_MENU_TITLE, "find": UI_CAT_FIND, "refresh": UI_CAT_REFRESH, "refreshShort": UI_CAT_REFRESH_SHORT, "refreshTitle": UI_CAT_REFRESH_TITLE, "share": UI_CAT_SHARE, "secOrganize": UI_CAT_SEC_ORGANIZE, "secClose": UI_CAT_SEC_CLOSE, "quick": UI_CAT_QUICK, "quickOn": UI_CAT_QUICK_ON, "subs": UI_CAT_SUBS, "subsAdd": UI_CAT_SUBS_ADD, "featAssign": UI_CAT_FEAT_ASSIGN, "featMgr": UI_CAT_FEAT_MGR, "featAdd": UI_CAT_FEAT_ADD, "docs": UI_CAT_DOCS, "plans": UI_CAT_PLANS, "settings": UI_CAT_SETTINGS, "reorg": UI_CAT_REORG, "markDone": UI_CAT_MARK_DONE, "reopen": UI_CAT_REOPEN, "park": UI_CAT_PARK, "unpark": UI_CAT_UNPARK, "archive": UI_CAT_ARCHIVE, "del": UI_CAT_DEL, "toCheck": UI_CAT_TO_CHECK, "checkedAt": UI_CAT_CHECKED_AT, "close": UI_CAT_CLOSE, "cancel": UI_CAT_CANCEL, "refreshSent": UI_CAT_REFRESH_SENT, "refreshPending": UI_CAT_REFRESH_PENDING, "refreshRunning": UI_CAT_REFRESH_RUNNING, "goal": UI_CAT_GOAL, "nOrdered": UI_CAT_N_ORDERED, "nToOrder": UI_CAT_N_TO_ORDER, "nRejected": UI_CAT_N_REJECTED, "drop": UI_CAT_DROP, "coupon": UI_CAT_COUPON, "manyChosen": UI_CAT_MANY_CHOSEN, "findTitle": UI_CAT_FIND_TITLE, "what": UI_CAT_WHAT, "whatPh": UI_CAT_WHAT_PH, "min": UI_CAT_MIN, "max": UI_CAT_MAX, "count": UI_CAT_COUNT, "stores": UI_CAT_STORES, "storesPh": UI_CAT_STORES_PH, "avoid": UI_CAT_AVOID, "reviews": UI_CAT_REVIEWS, "findNote": UI_CAT_FIND_NOTE, "send": UI_CAT_SEND, "haveLink": UI_CAT_HAVE_LINK, "suggReady": UI_CAT_SUGG_READY, "findPending": UI_CAT_FIND_PENDING}
+UI_CAT_MULTI = "ui.cat.multi"
+UI_CAT_BULK_PLACE = "ui.cat.bulkPlace"
+UI_CAT_PLACES_MGR = "ui.cat.placesMgr"
+UI_CAT = {"multi": UI_CAT_MULTI, "bulkPlace": UI_CAT_BULK_PLACE, "placesMgr": UI_CAT_PLACES_MGR, "stOpen": UI_CAT_ST_OPEN, "stPick": UI_CAT_ST_PICK, "stDone": UI_CAT_ST_DONE, "stParked": UI_CAT_ST_PARKED, "menu": UI_CAT_MENU, "menuTitle": UI_CAT_MENU_TITLE, "find": UI_CAT_FIND, "refresh": UI_CAT_REFRESH, "refreshShort": UI_CAT_REFRESH_SHORT, "refreshTitle": UI_CAT_REFRESH_TITLE, "share": UI_CAT_SHARE, "secOrganize": UI_CAT_SEC_ORGANIZE, "secClose": UI_CAT_SEC_CLOSE, "quick": UI_CAT_QUICK, "quickOn": UI_CAT_QUICK_ON, "subs": UI_CAT_SUBS, "subsAdd": UI_CAT_SUBS_ADD, "featAssign": UI_CAT_FEAT_ASSIGN, "featMgr": UI_CAT_FEAT_MGR, "featAdd": UI_CAT_FEAT_ADD, "docs": UI_CAT_DOCS, "plans": UI_CAT_PLANS, "settings": UI_CAT_SETTINGS, "reorg": UI_CAT_REORG, "markDone": UI_CAT_MARK_DONE, "reopen": UI_CAT_REOPEN, "park": UI_CAT_PARK, "unpark": UI_CAT_UNPARK, "archive": UI_CAT_ARCHIVE, "del": UI_CAT_DEL, "toCheck": UI_CAT_TO_CHECK, "checkedAt": UI_CAT_CHECKED_AT, "close": UI_CAT_CLOSE, "cancel": UI_CAT_CANCEL, "refreshSent": UI_CAT_REFRESH_SENT, "refreshPending": UI_CAT_REFRESH_PENDING, "refreshRunning": UI_CAT_REFRESH_RUNNING, "goal": UI_CAT_GOAL, "nOrdered": UI_CAT_N_ORDERED, "nToOrder": UI_CAT_N_TO_ORDER, "nRejected": UI_CAT_N_REJECTED, "drop": UI_CAT_DROP, "coupon": UI_CAT_COUPON, "manyChosen": UI_CAT_MANY_CHOSEN, "findTitle": UI_CAT_FIND_TITLE, "what": UI_CAT_WHAT, "whatPh": UI_CAT_WHAT_PH, "min": UI_CAT_MIN, "max": UI_CAT_MAX, "count": UI_CAT_COUNT, "stores": UI_CAT_STORES, "storesPh": UI_CAT_STORES_PH, "avoid": UI_CAT_AVOID, "reviews": UI_CAT_REVIEWS, "findNote": UI_CAT_FIND_NOTE, "send": UI_CAT_SEND, "haveLink": UI_CAT_HAVE_LINK, "suggReady": UI_CAT_SUGG_READY, "findPending": UI_CAT_FIND_PENDING}
 
 MESSAGES = {
     "he": {
+        UI_DV_SEND: '📤 שליחה',
+        UI_DV_IMAGE: '🖼 תמונה',
+        UI_DV_PDF: '📄 PDF',
+        UI_DV_PREPARING: 'מכינה…',
+        UI_DV_SHARE: '📤 לשתף',
+        UI_DV_DOWNLOAD: '⬇ להוריד',
+        UI_DV_COPY: 'להעתיק קישור',
+        UI_DV_COPIED: '✓ הקישור הועתק',
+        UI_DV_SEND_TITLE: 'שליחת הרשימה',
+        UI_DV_SEND_NOTE: 'הקישור פותח בדיוק את הרשימה הזאת, לפי אותו סדר.',
+        UI_DV_SEND_FAIL: 'לא הצלחתי לשמור את הרשימה. נסי שוב.',
+        UI_DV_SORTED_BY: 'מסודר לפי {s}',
+        UI_DV_TO_BOARD: 'לכל הלוח',
+        UI_DV_LIST_MISSING: 'הרשימה לא נמצאה',
+        UI_DV_NO_IMAGES: '{n} תמונות מאתרים חיצוניים לא נכנסו לקובץ',
+        UI_DV_OUT_TITLE: 'הקובץ מוכן',
+        UI_DV_PAGES: '{n} עמודים',
+        UI_DV_OUT_FAIL: 'לא הצלחתי להכין את הקובץ',
+        UI_CAT_MULTI: 'בחירה מרובה',
+        UI_CAT_BULK_PLACE: '📍 שיוך מרוכז למקומות',
+        UI_CAT_PLACES_MGR: '✎ ניהול מקומות',
         UI_CAT_ST_OPEN: 'עוד לא בחרנו',
         UI_CAT_ST_PICK: 'נבחר, צריך להזמין',
         UI_CAT_ST_DONE: 'נקנה',

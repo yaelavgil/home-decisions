@@ -25,3 +25,6 @@
 .caGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .caCheck{display:flex;gap:8px;align-items:center;font-size:14px}
 .caDlgBody textarea,#caDlg textarea{height:80px;min-height:0}
+.qfMulti{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;border:1.5px solid var(--line-2);background:#fff;border-radius:99px;padding:4px 12px;cursor:pointer}
+.qfMulti.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.qfMulti input{margin:0;width:15px;height:15px;accent-color:var(--brass-d)}

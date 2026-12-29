@@ -4,6 +4,15 @@
 var CAM=__CATMSG__, COUPONS=__COUPONS__;
 function caFmt(s,o){ return String(s).replace(/\{(\w+)\}/g,function(m,k){ return o[k]==null?'':o[k]; }); }
 
+var QF_MULTI=false; try{ QF_MULTI=localStorage.getItem('qfMulti')==='1'; }catch(e){}
+function qfClearAll(){ Object.keys(QF_ST).forEach(k=>QF_ST[k]=new Set()); placef.clear(); slotf.clear(); subf.clear(); featf=null; }
+/* off: every click replaces the filtering; on: every click adds to it */
+function qfFlip(set,k){ if(QF_MULTI){ set.has(k)?set.delete(k):set.add(k); return; } const was=set.has(k); qfClearAll(); if(!was) set.add(k); }
+function qfPick(f,k){
+  if(QF_MULTI){ k?f.tog(k):f.clr(); return; }
+  const was=!!k&&f.get().has(k); qfClearAll(); if(k&&!was) f.tog(k); renderPlaceRow(); renderSubRow();
+}
+
 function couponsFor(host){ var cut=Date.now()-30*864e5; return (COUPONS[host]||[]).filter(function(c){ return Date.parse(c.since)>=cut; }); }
 function catOpenItems(key){ return ITEMS.filter(i=>i.cat===key&&!i.hidden&&i.type==='product'&&!i.ordered&&(i.link||(i.stores&&i.stores.length))); }
 function priceDrop(it){
@@ -44,6 +53,7 @@ function catActionsHTML(cat){
     +head(CAM.secOrganize)
     +mi(`setQpMode(${!qpMode})`,qpMode?CAM.quickOn:CAM.quick)
     +mi(`openSubMgr('${k}')`,subsN?CAM.subs:CAM.subsAdd)
+    +mi(`openLocBulk()`,CAM.bulkPlace)+mi(`openPlacesMgr()`,CAM.placesMgr)
     +(fs.length?mi(`openFeatDlg('${k}')`,CAM.featAssign+(miss?' ('+miss+')':'')):'')
     +mi(`openFeatMgr('${k}')`,fs.length?CAM.featMgr:CAM.featAdd)
     +mi(`openDocs('cat_${k}','${esc(cat.label)}')`,CAM.docs+(dn?' ('+dn+')':''))

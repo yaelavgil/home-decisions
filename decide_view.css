@@ -3,7 +3,8 @@
 .dvSwitch[hidden],#dvRoot[hidden]{display:none}
 .dvSwitch button{border:0;background:none;font:inherit;font-size:14px;padding:7px 18px;cursor:pointer;color:var(--ink)}
 .dvSwitch button[aria-pressed="true"]{background:var(--ink);color:#fff}
-body.dv-on #grid,body.dv-on #subRow,body.dv-on #placeRow,body.dv-on #slotRow,body.dv-on #qfBar,body.dv-on #history,body.dv-on #specBar,body.dv-on #rejNote,body.dv-on #filters,body.dv-on #afRow,body.dv-on #summ,body.dv-on .tools>:not(.search){display:none!important}
+body.dv-on #grid,body.dv-on #subRow,body.dv-on #placeRow,body.dv-on #slotRow,body.dv-on #history,body.dv-on #rejNote,body.dv-on #sort,body.dv-on #featSortRow{display:none!important}
+body.dv-shared :is(#catHead,#dvSwitch,#catStrip,#summ,#qfBar,#specBar,#filters,#afRow,#curBar,#rankBoard,.deck,.tools,.viewRow,.qfabs){display:none!important}
 #dvRoot{--dv-clay:#a8613a;--dv-sage:#5f7357;max-width:1120px;margin:0 auto}
 #dvRoot button,#dvRoot select,#dvRoot textarea{font-family:inherit;color:var(--ink)}
 .dvWho{font-size:14px;color:var(--ink-soft);margin:6px 0}
@@ -89,3 +90,31 @@ body.dv-on #grid,body.dv-on #subRow,body.dv-on #placeRow,body.dv-on #slotRow,bod
 .dvDock .d{border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:4px 12px;font-size:14px}
 .dvDock .d.dvOver{background:#a8613a;border-color:#a8613a}
 @media (max-width:520px){.dvBar{position:static}.dvGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:2px}.dvBody{padding:8px 8px 10px}.dvBody h3{font-size:14px}.dvPrice{font-size:16px}.dvStars button{font-size:20px}.dvSts button{font-size:11px}.dvStore{font-size:12px}}
+
+.dvHead{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 18px;border-bottom:1px solid var(--line-2);padding-bottom:10px}
+.dvHead h1{margin:0;font-size:24px}
+.dvOut{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.dvOut button{font-size:14px;font-weight:700;border:1.5px solid var(--line-2);background:#fff;border-radius:99px;padding:6px 16px;cursor:pointer}
+.dvList{background:#fff;border:1px solid var(--line-2);border-radius:14px;overflow:hidden}
+.dvr{display:flex;align-items:center;gap:12px;padding:8px 10px;border-bottom:1px solid var(--line);min-width:0}
+.dvr:last-child{border-bottom:0}
+.dvr.s-yes{background:#f1f5ee}
+.dvr.s-no,.dvr.rej{opacity:.65}
+.dvGrp.dvOver .dvList{border-color:var(--dv-clay)}
+#dvRoot .dvrPic{width:64px;height:64px;flex:none;padding:0;border:0;border-radius:10px;overflow:hidden;background:#f1ece3;cursor:pointer;display:grid;place-items:center}
+.dvrPic img,.dvrPic .dvSwatch{width:100%;height:100%;object-fit:cover;position:static}
+.dvrPic .dvNoImg{position:static;font-size:28px}
+.dvrMain{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+#dvRoot .dvrName{background:none;border:0;padding:0;text-align:start;font-size:15px;font-weight:700;cursor:pointer;line-height:1.3}
+.dvr .dvRest{-webkit-line-clamp:1}
+.dvrMeta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:13.5px}
+.dvr .dvStore{position:static;box-shadow:none;font-size:12.5px;padding:2px 9px 2px 7px}
+.dvr .dvStore img{width:15px;height:15px}
+.dvrOos{color:#b3261e;font-weight:700}
+.dvrActs{display:flex;flex-direction:column;align-items:center;gap:4px;flex:none}
+.dvr .dvSts{display:flex;gap:4px}
+.dvr .dvSts button{width:34px;height:32px;padding:0;display:grid;place-items:center;font-size:16px}
+.dvr .dvStars button{font-size:18px}
+.dvPreview{display:block;max-width:100%;max-height:52vh;margin:0 auto;border:1px solid var(--line-2);border-radius:8px}
+.dvUrl{direction:ltr;width:100%;box-sizing:border-box;font:inherit;font-size:14px;padding:8px 10px;border:1.5px solid var(--line-2);border-radius:10px}
+@media (max-width:520px){.dvr{flex-wrap:wrap;gap:8px 10px}#dvRoot .dvrPic{width:56px;height:56px}.dvrActs{flex-direction:row;width:100%;justify-content:space-between}}
