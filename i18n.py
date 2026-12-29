@@ -9,6 +9,7 @@ DEFAULT_LOCALE = "he"
 
 # --- message IDs (constants) -------------------------------------------------------------------
 CATEGORY_KEY_GUEST_WARDROBE = "category.guest_wardrobe.key"
+CATEGORY_KEY_ACCESSORIES = "category.accessories.key"
 SUB_GUEST_WARDROBE_DESK = "sub.guest_wardrobe.desk"
 UI_EDIT_ITEM = "ui.edit_item"
 UI_SUB_LABEL = "ui.sub_label"
@@ -141,6 +142,7 @@ MESSAGES = {
         CATEGORY_KITCHEN_RECYCLING_LABEL: "מחזור במטבח",
         CATEGORY_KITCHEN_RECYCLING_DESC: "נפרד מהפח הראשי",
         CATEGORY_KEY_GUEST_WARDROBE: "ארון לחדר אורחים",
+        CATEGORY_KEY_ACCESSORIES: "אקססוריז",
         SUB_GUEST_WARDROBE_DESK: "שולחן כתיבה / טואלט",
         UI_EDIT_ITEM: "עריכה והעברת קטגוריה",
         UI_SUB_LABEL: "תת־קטגוריה",

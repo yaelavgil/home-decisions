@@ -6676,6 +6676,10 @@ for _o in json.load(open(os.path.join(REPO,"nosekelim-accessories.json"),encodin
     if _o["id"]=="NK09": _o["sub"]=""
     if _o["id"]=="NK35": _o["cat"]=t(i18n.CATEGORY_KEY_GUEST_WARDROBE); _o["sub"]=t(i18n.SUB_GUEST_WARDROBE_DESK)
     DATA.append(_o)
+# 29.12.2026: accessories Yael sends from other stores (one card per product, sizes listed inside it)
+for _o in json.load(open(os.path.join(REPO,"accessories.json"),encoding="utf-8")):
+    _o["cat"]=t(i18n.CATEGORY_KEY_ACCESSORIES); _o["type"]="product"
+    DATA.append(_o)
 # 20.11.2026: sliding wardrobe with mirror for Danny's closet room (alternative to the IKEA PAX+HASVIK design); enrich merged here
 _dw=json.load(open(os.path.join(REPO,"enrich","danny-wardrobe.json"),encoding="utf-8"))
 for _o in json.load(open(os.path.join(REPO,"danny-wardrobe.json"),encoding="utf-8")):
