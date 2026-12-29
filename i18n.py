@@ -146,7 +146,7 @@ MESSAGES = {
         CATEGORY_KEY_GUEST_WARDROBE: "ארון לחדר אורחים",
         CATEGORY_KEY_ACCESSORIES: "אקססוריז",
         CATEGORY_KEY_LIVING_ARMCHAIRS: "כורסאות לסלון",
-        SUB_ACCESSORIES_CABINETS: "ארוניות",
+        SUB_ACCESSORIES_CABINETS: "ארוניות ומדפים",
         SUB_GUEST_WARDROBE_DESK: "שולחן כתיבה / טואלט",
         UI_EDIT_ITEM: "עריכה והעברת קטגוריה",
         UI_SUB_LABEL: "תת־קטגוריה",
