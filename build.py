@@ -1608,7 +1608,7 @@ CATS=[{"key":"all","label":"הכול","icon":"✦","slug":"all"},
       # הסלון (400 ס״מ, מודפס בתוכנית הקרקע) ולא מהספה עצמה.
       {"key":"שולחן סלון","label":t(i18n.CATEGORY_LIVING_TABLE_LABEL),"desc":t(i18n.CATEGORY_LIVING_TABLE_DESC),"icon":"🪵","slug":"living-table","group":"סלון ומשפחה","multi":True,"subs":["שולחן אחד","סט שולחנות","בהזמנה אישית / נגרות"]},
       {"key":"שידות צד מיטה","label":t(i18n.CATEGORY_NIGHTSTANDS_LABEL),"desc":t(i18n.CATEGORY_NIGHTSTANDS_DESC),"icon":"🛏️","slug":"nightstands","group":"חדרי שינה וילדים","multi":True},
-      {"key":"אקססוריז","label":t(i18n.CATEGORY_ACCESSORIES_LABEL),"desc":t(i18n.CATEGORY_ACCESSORIES_DESC),"icon":"🏺","slug":"accessories","group":"סלון ומשפחה","multi":True,"subs":["כלי אוכל", "קישוטי קיר", "מתלים", "מגשים", "סלים", "צמחים מלאכותיים", "שטיחים", "מעמדי ירקות", "שולחן לחדר אורחים", "מנורת שולחן", "מראה לשולחן איפור"]},
+      {"key":"אקססוריז","label":t(i18n.CATEGORY_ACCESSORIES_LABEL),"desc":t(i18n.CATEGORY_ACCESSORIES_DESC),"icon":"🏺","slug":"accessories","group":"סלון ומשפחה","multi":True,"subs":["כלי אוכל", "קישוטי קיר", "מתלים", "מגשים", "סלים", "צמחים מלאכותיים", "שטיחים", "מעמדי ירקות", "מנורת שולחן", "מראה לשולחן איפור"]},
       {"key":"אינטרקום וידאו","label":t(i18n.CATEGORY_INTERCOM_LABEL),"desc":t(i18n.CATEGORY_INTERCOM_DESC),"icon":"📹","slug":"video-intercom","group":"בית חכם"},
       {"key":"מנעול חכם","label":"מנעול חכם לדלתות","icon":"🔐","slug":"smart-lock","group":"בית חכם"},
       {"key":"ספות לפינת משפחה","label":"ספות לפינת משפחה","icon":"🛋️","slug":"family-sofas"},
@@ -3253,8 +3253,9 @@ body:has(.cmpBar:not([hidden])) .qfabs{inset-block-end:calc(14px + env(safe-area
           <label>שם הפריט<input id="a_name" placeholder="שם המוצר"></label>
           <div class="row2">
             <label style="flex:1">מחיר ₪<input id="a_price" type="number" min="0" inputmode="numeric" placeholder="לא חובה"></label>
-            <label style="flex:1">קטגוריה<select id="a_sec" onchange="addToggle()"></select></label>
+            <label style="flex:1;min-width:0">קטגוריה<select id="a_sec" onchange="addToggle()" style="width:100%;min-width:0"></select></label>
           </div>
+          <label id="a_subWrap" hidden><span id="a_subLab"></span><select id="a_sub" style="width:100%;min-width:0"></select></label>
         </div>
       </div>
       <div id="a_prodFields">
@@ -3299,6 +3300,7 @@ body:has(.cmpBar:not([hidden])) .qfabs{inset-block-end:calc(14px + env(safe-area
 <script>
 const BITEMS=__DATA__, BCATS=__CATS__, BCRIT=__CRIT__;
 const DB="__DBURL__";
+const MSG=__MSG__;
 const KEY="ida-board-v1";
 try{ window._qp0=!!localStorage.getItem('qpMode'); }catch(e){ window._qp0=false; }
 let st=JSON.parse(localStorage.getItem(KEY)||"{}"); st.s=st.s||{}; st.custom=st.custom||{cats:[],items:[],seq:0}; st.ord=st.ord||{}; st.dec=st.dec||{};
@@ -5246,7 +5248,7 @@ function cardEl(it){
   c.querySelectorAll('.cmpb').forEach(e=>e.remove());
   c.querySelectorAll('.thumb img').forEach(i=>{ if(i.complete&&i.naturalWidth) i.closest('.thumb').classList.add('imgok'); });
   if(it.type==='product'){ c.querySelectorAll('.selb,.editb').forEach(e=>e.remove()); const cbs=document.createElement('div'); cbs.className='cbtns';
-    cbs.innerHTML=`<button type="button" class="cb sel" onclick="event.stopPropagation();selToggle('${it.id}')">✓</button><button type="button" class="cb rej" onclick="event.stopPropagation();cbReject('${it.id}')">✕</button><button type="button" class="cb del" title="מחיקה לצמיתות (אפשר לבטל מיד אחרי)" aria-label="מחיקה לצמיתות" onclick="event.stopPropagation();deleteItem('${it.id}')">🗑</button>`; c.appendChild(cbs); }
+    cbs.innerHTML=`<button type="button" class="cb sel" onclick="event.stopPropagation();selToggle('${it.id}')">✓</button><button type="button" class="cb rej" onclick="event.stopPropagation();cbReject('${it.id}')">✕</button><button type="button" class="cb edit" title="${esc(MSG.editTitle)}" aria-label="${esc(MSG.editTitle)}" onclick="event.stopPropagation();editItem('${it.id}')">✎</button><button type="button" class="cb del" title="מחיקה לצמיתות (אפשר לבטל מיד אחרי)" aria-label="מחיקה לצמיתות" onclick="event.stopPropagation();deleteItem('${it.id}')">🗑</button>`; c.appendChild(cbs); }
   els.set(it.id,c); grid.appendChild(c); paint(it.id,c); return c;
 }
 document.addEventListener('click',e=>{
@@ -5786,6 +5788,7 @@ function promoteToCart(id){ setS(id,'yes'); openCart(); }
 function addToggle(){
   const sec=document.getElementById('a_sec').value;
   document.getElementById('a_newFields').style.display=sec==='__new__'?'flex':'none';
+  fillSubSel(sec);
   const t=document.getElementById('a_type').value;
   document.getElementById('a_prodFields').style.display=t==='product'?'':'none';
   document.getElementById('a_prodFields2').style.display=t==='product'?'':'none';
@@ -5820,7 +5823,9 @@ function openAdd(){
   a_tagState=[]; renderTagChips(); const ti=document.getElementById('a_tagInput'); if(ti)ti.value='';
   const dh=document.querySelector('#addDlg .dh'); if(dh)dh.textContent='➕ הוספת פריט מכל חנות';
   const sel=document.getElementById('a_sec'); sel.innerHTML="";
-  CATS.filter(c=>c.key!=='all').forEach(c=>{const o=document.createElement('option');o.value=c.key;o.textContent=c.icon+' '+c.label;sel.appendChild(o);});
+  const groups=new Map(); CATS.filter(c=>c.key!=='all').forEach(c=>{const g=c.group||MSG.otherGroup; if(!groups.has(g))groups.set(g,[]); groups.get(g).push(c);});
+  groups.forEach((list,g)=>{const og=document.createElement('optgroup');og.label=g; list.forEach(c=>{const o=document.createElement('option');o.value=c.key;o.textContent=c.icon+' '+c.label;og.appendChild(o);}); sel.appendChild(og);});
+  document.getElementById('a_sub').dataset.cat='';
   const o=document.createElement('option');o.value='__new__';o.textContent='➕ קטגוריה חדשה…';sel.appendChild(o);
   if(selCats.size===1)sel.value=[...selCats][0];
   ['a_name','a_price','a_img','a_url','a_zap','a_code','a_secNew'].forEach(id=>document.getElementById(id).value='');
@@ -5828,6 +5833,15 @@ function openAdd(){
   document.getElementById('a_secIcon').value='📌'; setFetchStatus(''); updateImgPreview();
   addToggle(); document.getElementById('addDlg').showModal();
 }
+function fillSubSel(key){ const s=document.getElementById('a_sub'); const c=CATS.find(x=>x.key===key); const subs=(c&&Array.isArray(c.subs))?c.subs:[];
+  const cur=byId[window._editId]||{}; const keep=s.dataset.cat===key?s.value:(cur.cat===key?(cur.sub||''):'');
+  s.dataset.cat=key; s.innerHTML=''; [''].concat(subs).forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v||MSG.noSub;s.appendChild(o);});
+  s.value=subs.includes(keep)?keep:''; document.getElementById('a_subLab').textContent=MSG.subLabel; document.getElementById('a_subWrap').hidden=!subs.length; }
+/* moving an item patches only cat+sub, so later catalog updates (price, photos) still reach it */
+function moveItem(id,cat,sub,quiet){ const it=byId[id]; if(!it) return; const prev={cat:it.cat,sub:it.sub||''};
+  patchItem(id,{cat,sub}); const l=(st.custom.items||[]).find(x=>x.id===id); if(l){ Object.assign(l,{cat,sub}); save(); }
+  rebuild(); const el=els.get(id); if(el){el.remove();els.delete(id);} buildChips(); tabsHTML(); RE();
+  if(!quiet){ const c=CATS.find(x=>x.key===cat)||{}; undoToast(MSG.movedTo+' '+[c.icon,c.label].filter(Boolean).join(' ')+(sub?' · '+sub:''),()=>moveItem(id,prev.cat,prev.sub,true)); } }
 function editItem(id){ const it=byId[id]; if(!it)return; openAdd();
   window._editId=id; const dh=document.querySelector('#addDlg .dh'); if(dh)dh.textContent='✎ עריכת פריט';
   document.getElementById('a_type').value=it.type||'product';
@@ -5837,6 +5851,7 @@ function editItem(id){ const it=byId[id]; if(!it)return; openAdd();
   else{ document.getElementById('a_price').value=(it.price!=null?it.price:''); document.getElementById('a_img').value=it.img||''; document.getElementById('a_url').value=it.link||''; document.getElementById('a_zap').value=it.zap||'';
     a_tagState=(it.tags||[]).map(t=>({t,f:(it.featTags||[]).includes(t)})); renderTagChips();
     updateImgPreview(); }
+  document.getElementById('a_sub').dataset.cat='';
   addToggle();
 }
 function submitAdd(){
@@ -5855,16 +5870,31 @@ function submitAdd(){
     if(k){ const dup=ITEMS.find(x=>modelKey(x.name)===k)||ITEMS.find(x=>modelKey(x.link)===k);
       if(dup){ alert('⚠️ הדגם '+k+' כבר קיים בלוח: "'+dup.name+'".\nכדי לשנות מחיר/קישור — לחצו ✎ על הכרטיס הקיים במקום להוסיף כפול.'); return; } }
   }
+  const subShown=!document.getElementById('a_subWrap').hidden, subVal=subShown?document.getElementById('a_sub').value:'';
+  const cur=editId?byId[editId]:null;
+  if(cur&&type==='product'&&(cur.type||'product')==='product'&&name===String(cur.name||'').trim()
+     &&gv('a_price')===(cur.price!=null?String(cur.price):'')&&gv('a_img')===String(cur.img||'').trim()&&gv('a_url')===String(cur.link||'').trim()
+     &&gv('a_zap')===String(cur.zap||'').trim()&&JSON.stringify(a_tagState.map(x=>x.t))===JSON.stringify(cur.tags||[])
+     &&JSON.stringify(a_tagState.filter(x=>x.f).map(x=>x.t))===JSON.stringify((cur.featTags||[]).filter(x=>(cur.tags||[]).includes(x)))){
+    const sub=subShown?subVal:(secKey===cur.cat?(cur.sub||''):'');
+    if(newCat) fbPushCatalogCat(newCat);
+    document.getElementById('addDlg').close();
+    if(secKey!==cur.cat||sub!==(cur.sub||'')) moveItem(editId,secKey,sub);
+    return; }
   const base=editId?{...(byId[editId]||{}),id:editId}:{id:'ui'+Date.now().toString(36)+Math.random().toString(16).slice(2,5),custom:true};
   const it={...base,cat:secKey,type:type,name:name,link:type==='product'?gv('a_url'):(base.link||'')};
+  if(subShown) it.sub=subVal; else if(editId&&secKey!==base.cat) it.sub='';
   if(type==='color'){it.hex=document.getElementById('a_hex').value;const cd=gv('a_code');it.code=cd||undefined;it.price=null;if(!it.tags)it.tags=[];}
   else{const p=gv('a_price');it.price=p?Number(p):null;it.img=gv('a_img')||'';
     it.tags=a_tagState.map(t=>t.t); it.featTags=a_tagState.filter(t=>t.f).map(t=>t.t);
     it.zap=gv('a_zap')||'';}
+  /* a card with stores takes its price and link from the recommended one, so an edit has to reach that store */
+  if(editId&&type==='product'&&it.stores){ const list=Object.values(it.stores).map(x=>({...x})), r=list.find(x=>x.rec)||list[0];
+    if(r){ if(it.price!=null&&it.price!==base.price) r.p=it.price; if(it.link&&it.link!==base.link) r.l=it.link; it.stores=list; } }
   const idx=st.custom.items.findIndex(x=>x.id===it.id);
   if(idx>=0) st.custom.items[idx]=it; else st.custom.items.push(it);
   save(); if(newCat) fbPushCatalogCat(newCat); fbPushCatalogItem(it);
-  rebuild(); selCats=new Set([secKey]); stf.clear(); tagf.clear(); syncHash();
+  rebuild(); if(!editId){ selCats=new Set([secKey]); stf.clear(); tagf.clear(); syncHash(); }
   const el=els.get(it.id); if(el){el.remove();els.delete(it.id);}
   document.getElementById('addDlg').close(); buildChips(); tabsHTML(); RE(true);
   if(!editId&&type!=='color') autoAssignSubs(secKey,true);
@@ -6644,6 +6674,7 @@ for _o in json.load(open(os.path.join(REPO,"nightstands.json"),encoding="utf-8")
 for _o in json.load(open(os.path.join(REPO,"nosekelim-accessories.json"),encoding="utf-8")):
     _o["cat"]="שידות צד מיטה" if _o["id"]=="NK09" else "אקססוריז"; _o["type"]="product"
     if _o["id"]=="NK09": _o["sub"]=""
+    if _o["id"]=="NK35": _o["cat"]=t(i18n.CATEGORY_KEY_GUEST_WARDROBE); _o["sub"]=t(i18n.SUB_GUEST_WARDROBE_DESK)
     DATA.append(_o)
 # 20.11.2026: sliding wardrobe with mirror for Danny's closet room (alternative to the IKEA PAX+HASVIK design); enrich merged here
 _dw=json.load(open(os.path.join(REPO,"enrich","danny-wardrobe.json"),encoding="utf-8"))
@@ -7365,6 +7396,7 @@ out=(tpl.replace("__DATA__",json.dumps(DATA,ensure_ascii=False))
         .replace("__CATS__",json.dumps(CATS,ensure_ascii=False))
         .replace("__CRIT__",json.dumps(CRIT,ensure_ascii=False))
         .replace("__DBURL__",DBURL)
+        .replace("__MSG__",json.dumps({k:t(v) for k,v in i18n.UI_MOVE.items()},ensure_ascii=False))
         .replace("__T_EXPORT__",t(i18n.EXPORT_PAGE_NAME))
         .replace("__T_PRICE_ON_REQUEST__",t(i18n.PRICE_ON_REQUEST))
         .replace("__SLOTS__",json.dumps(SLOTS,ensure_ascii=False))

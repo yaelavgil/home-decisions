@@ -8,6 +8,16 @@ without touching callers.
 DEFAULT_LOCALE = "he"
 
 # --- message IDs (constants) -------------------------------------------------------------------
+CATEGORY_KEY_GUEST_WARDROBE = "category.guest_wardrobe.key"
+SUB_GUEST_WARDROBE_DESK = "sub.guest_wardrobe.desk"
+UI_EDIT_ITEM = "ui.edit_item"
+UI_SUB_LABEL = "ui.sub_label"
+UI_SUB_NONE = "ui.sub_none"
+UI_MOVED_TO = "ui.moved_to"
+UI_OTHER_GROUP = "ui.other_group"
+# name used in the page script -> message ID
+UI_MOVE = {"editTitle": UI_EDIT_ITEM, "subLabel": UI_SUB_LABEL, "noSub": UI_SUB_NONE,
+           "movedTo": UI_MOVED_TO, "otherGroup": UI_OTHER_GROUP}
 GROUP_BATHROOM = "group.bathroom"
 PLACE_MASTER_BATH = "place.master_bath"
 PLACE_KIDS_BATH = "place.kids_bath"
@@ -130,6 +140,13 @@ MESSAGES = {
         CATEGORY_BALCONY_COVER_DESC: "פרגולה / כיסוי למרפסת העליונה",
         CATEGORY_KITCHEN_RECYCLING_LABEL: "מחזור במטבח",
         CATEGORY_KITCHEN_RECYCLING_DESC: "נפרד מהפח הראשי",
+        CATEGORY_KEY_GUEST_WARDROBE: "ארון לחדר אורחים",
+        SUB_GUEST_WARDROBE_DESK: "שולחן כתיבה / טואלט",
+        UI_EDIT_ITEM: "עריכה והעברת קטגוריה",
+        UI_SUB_LABEL: "תת־קטגוריה",
+        UI_SUB_NONE: "ללא",
+        UI_MOVED_TO: "הועבר אל",
+        UI_OTHER_GROUP: "אחר",
         CATEGORY_GUEST_WARDROBE_LABEL: "ארון לאורחים",
         CATEGORY_GUEST_WARDROBE_DESC: "ארונות וקומבינציה לחדר אורחים",
         CATEGORY_SNOOKER_LABEL: "שולחן סנוקר",
