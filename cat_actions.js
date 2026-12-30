@@ -49,8 +49,9 @@ function catActionsHTML(cat){
   const mi=(fn,t)=>`<button type="button" onclick="${fn}">${esc(t)}</button>`;
   const head=t=>`<span class="caSec">${esc(t)}</span>`;
   const menu=`<details class="more caMenu"><summary title="${esc(CAM.menuTitle)}">${esc(CAM.menu)}</summary><div class="moreBox">`
-    +mi(`openFind('${k}')`,CAM.find)+mi(`askRefresh('${k}')`,CAM.refresh)+mi(`shareCat('${k}')`,CAM.share)
+    +mi(`openFind('${k}')`,CAM.find)+mi(`askRefresh('${k}')`,CAM.refresh)+mi(`shareCat('${k}')`,CAM.share)+mi(`openExport()`,CAM.export)
     +head(CAM.secOrganize)
+    +mi(`curStart()`,CAM.curate)+mi(`toggleClean()`,CAM.clean)+mi(`toggleFilters()`,CAM.who)
     +mi(`setQpMode(${!qpMode})`,qpMode?CAM.quickOn:CAM.quick)
     +mi(`openSubMgr('${k}')`,subsN?CAM.subs:CAM.subsAdd)
     +mi(`openLocBulk()`,CAM.bulkPlace)+mi(`openPlacesMgr()`,CAM.placesMgr)

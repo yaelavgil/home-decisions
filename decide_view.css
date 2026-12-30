@@ -1,22 +1,22 @@
 /* ===== decision view (see decide_view.js) ===== */
-.dvSwitch{display:flex;justify-content:center;gap:0;margin:10px auto 6px;width:max-content;max-width:100%;border:1px solid var(--line-2);border-radius:99px;overflow:hidden;background:#fff}
+.dvSwitch{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;max-width:1120px;margin:4px auto 8px;padding:8px 0;position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line-2)}
+.dvSwitch button,.dvSwitch select{font-family:inherit;color:var(--ink)}
+.dvFbtn{margin-inline-start:auto;border:1px solid var(--line-2);border-radius:99px;background:#fff;font-size:13.5px;padding:6px 16px;cursor:pointer}
+.dvSwitch .dvFbtn[aria-pressed="true"]{background:var(--ink);color:#fff}
 .dvSwitch[hidden],#dvRoot[hidden]{display:none}
-.dvSwitch button{border:0;background:none;font:inherit;font-size:14px;padding:7px 18px;cursor:pointer;color:var(--ink)}
-.dvSwitch button[aria-pressed="true"]{background:var(--ink);color:#fff}
 body.dv-on #grid,body.dv-on #subRow,body.dv-on #placeRow,body.dv-on #slotRow,body.dv-on #history,body.dv-on #rejNote,body.dv-on #sort,body.dv-on #featSortRow{display:none!important}
 body.dv-shared :is(#catHead,#dvSwitch,#catStrip,#summ,#qfBar,#specBar,#filters,#afRow,#curBar,#rankBoard,.deck,.tools,.viewRow,.qfabs){display:none!important}
 #dvRoot{--dv-clay:#a8613a;--dv-sage:#5f7357;max-width:1120px;margin:0 auto}
 #dvRoot button,#dvRoot select,#dvRoot textarea{font-family:inherit;color:var(--ink)}
 .dvWho{font-size:14px;color:var(--ink-soft);margin:6px 0}
 .dvLink{background:none;border:0;padding:0;font-size:inherit;font-weight:700;text-decoration:underline;cursor:pointer;color:var(--dv-clay)!important}
-.dvBar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:10px 0;background:var(--bg);border-bottom:1px solid var(--line-2)}
 .dvStat{font-weight:700}
 .dvStat small{font-weight:400;color:var(--ink-soft)}
 .dvCtl{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--ink-soft)}
 .dvSort{font-size:14px;padding:6px 10px;border:1px solid var(--line-2);border-radius:10px;background:#fff}
 .dvSeg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line-2);border-radius:99px;overflow:hidden;background:#fff}
 .dvSeg button{border:0;background:none;font-size:13.5px;padding:5px 12px;cursor:pointer}
-#dvRoot .dvSeg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.dvSwitch .dvSeg button[aria-pressed="true"],#dvRoot .dvSeg button[aria-pressed="true"]{background:var(--ink);color:#fff}
 .dvGrp{margin:24px 0 0}
 .dvGrp>h2{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px;margin:0 0 10px;font-size:21px;font-weight:800}
 .dvGrp>h2 span{font-size:14px;font-weight:400;color:var(--ink-soft)}
@@ -89,7 +89,7 @@ body.dv-shared :is(#catHead,#dvSwitch,#catStrip,#summ,#qfBar,#specBar,#filters,#
 .dvDock>div{display:flex;flex-wrap:wrap;gap:6px}
 .dvDock .d{border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:4px 12px;font-size:14px}
 .dvDock .d.dvOver{background:#a8613a;border-color:#a8613a}
-@media (max-width:520px){.dvBar{position:static}.dvGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:2px}.dvBody{padding:8px 8px 10px}.dvBody h3{font-size:14px}.dvPrice{font-size:16px}.dvStars button{font-size:20px}.dvSts button{font-size:11px}.dvStore{font-size:12px}}
+@media (max-width:520px){.dvGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:2px}.dvBody{padding:8px 8px 10px}.dvBody h3{font-size:14px}.dvPrice{font-size:16px}.dvStars button{font-size:20px}.dvSts button{font-size:11px}.dvStore{font-size:12px}}
 
 .dvHead{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 18px;border-bottom:1px solid var(--line-2);padding-bottom:10px}
 .dvHead h1{margin:0;font-size:24px}
@@ -118,3 +118,19 @@ body.dv-shared :is(#catHead,#dvSwitch,#catStrip,#summ,#qfBar,#specBar,#filters,#
 .dvPreview{display:block;max-width:100%;max-height:52vh;margin:0 auto;border:1px solid var(--line-2);border-radius:8px}
 .dvUrl{direction:ltr;width:100%;box-sizing:border-box;font:inherit;font-size:14px;padding:8px 10px;border:1.5px solid var(--line-2);border-radius:10px}
 @media (max-width:520px){.dvr{flex-wrap:wrap;gap:8px 10px}#dvRoot .dvrPic{width:56px;height:56px}.dvrActs{flex-direction:row;width:100%;justify-content:space-between}}
+
+/* 30.12.2026: a category page has one row of tools. Everything else lives in the category's actions menu */
+body.dv-on:not(.dv-shared) .deck{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px}
+body.dv-on:not(.dv-shared) .deck>.tools{flex:1 1 220px;min-width:0}
+body.dv-on:not(.dv-shared) .deck>.tools>:not(.search){display:none!important}
+body.dv-on:not(.dv-shared) .deck>.tools>.search{flex:1}
+body.dv-on:not(.dv-shared) .deck>.filters,body.dv-on:not(.dv-shared) .deck>.afRow,body.dv-on:not(.dv-shared) .deck>.summ{flex-basis:100%}
+body.dv-on:not(.dv-shared) #afRow:not(:has(.afc,.afq.on)){display:none!important}
+body.dv-on #afRow :is(.afN,.afexp,.afq:not(.on)){display:none}
+body.dv-on:not(.dv-filters) #qfBar{display:none!important}
+body.dv-on #catHead{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 14px}
+body.dv-on #catHead .chCrumb{display:none}
+body.dv-on #catHead .chDesc{margin:0;order:1}
+body.dv-on #catHead .caRow{order:2;margin-inline-start:auto;width:auto;gap:8px}
+body.dv-on #catHead :is(.chPl,.chDet){order:3;flex-basis:100%}
+@media (max-width:640px){ .dvSwitch{position:static;gap:8px} .dvFbtn{margin-inline-start:0} .dvSwitch .dvLbl{display:none} .dvSwitch .dvSeg button{padding:5px 10px} .dvSwitch .dvSort{padding:5px 8px} }

@@ -1291,24 +1291,24 @@ body:has(.cmpBar:not([hidden])) .qfabs{inset-block-end:calc(92px + env(safe-area
 .cstars .cs button:focus-visible,.editb:focus-visible,.selb:focus-visible{outline:2px solid var(--brass-d,#8a5a00);outline-offset:2px}
 body:has(.cmpBar:not([hidden])) .qfabs{inset-block-end:calc(14px + env(safe-area-inset-bottom,0px))}
 /* ===== decision view (see decide_view.js) ===== */
-.dvSwitch{display:flex;justify-content:center;gap:0;margin:10px auto 6px;width:max-content;max-width:100%;border:1px solid var(--line-2);border-radius:99px;overflow:hidden;background:#fff}
+.dvSwitch{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;max-width:1120px;margin:4px auto 8px;padding:8px 0;position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line-2)}
+.dvSwitch button,.dvSwitch select{font-family:inherit;color:var(--ink)}
+.dvFbtn{margin-inline-start:auto;border:1px solid var(--line-2);border-radius:99px;background:#fff;font-size:13.5px;padding:6px 16px;cursor:pointer}
+.dvSwitch .dvFbtn[aria-pressed="true"]{background:var(--ink);color:#fff}
 .dvSwitch[hidden],#dvRoot[hidden]{display:none}
-.dvSwitch button{border:0;background:none;font:inherit;font-size:14px;padding:7px 18px;cursor:pointer;color:var(--ink)}
-.dvSwitch button[aria-pressed="true"]{background:var(--ink);color:#fff}
 body.dv-on #grid,body.dv-on #subRow,body.dv-on #placeRow,body.dv-on #slotRow,body.dv-on #history,body.dv-on #rejNote,body.dv-on #sort,body.dv-on #featSortRow{display:none!important}
 body.dv-shared :is(#catHead,#dvSwitch,#catStrip,#summ,#qfBar,#specBar,#filters,#afRow,#curBar,#rankBoard,.deck,.tools,.viewRow,.qfabs){display:none!important}
 #dvRoot{--dv-clay:#a8613a;--dv-sage:#5f7357;max-width:1120px;margin:0 auto}
 #dvRoot button,#dvRoot select,#dvRoot textarea{font-family:inherit;color:var(--ink)}
 .dvWho{font-size:14px;color:var(--ink-soft);margin:6px 0}
 .dvLink{background:none;border:0;padding:0;font-size:inherit;font-weight:700;text-decoration:underline;cursor:pointer;color:var(--dv-clay)!important}
-.dvBar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:10px 0;background:var(--bg);border-bottom:1px solid var(--line-2)}
 .dvStat{font-weight:700}
 .dvStat small{font-weight:400;color:var(--ink-soft)}
 .dvCtl{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--ink-soft)}
 .dvSort{font-size:14px;padding:6px 10px;border:1px solid var(--line-2);border-radius:10px;background:#fff}
 .dvSeg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line-2);border-radius:99px;overflow:hidden;background:#fff}
 .dvSeg button{border:0;background:none;font-size:13.5px;padding:5px 12px;cursor:pointer}
-#dvRoot .dvSeg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.dvSwitch .dvSeg button[aria-pressed="true"],#dvRoot .dvSeg button[aria-pressed="true"]{background:var(--ink);color:#fff}
 .dvGrp{margin:24px 0 0}
 .dvGrp>h2{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px;margin:0 0 10px;font-size:21px;font-weight:800}
 .dvGrp>h2 span{font-size:14px;font-weight:400;color:var(--ink-soft)}
@@ -1381,7 +1381,7 @@ body.dv-shared :is(#catHead,#dvSwitch,#catStrip,#summ,#qfBar,#specBar,#filters,#
 .dvDock>div{display:flex;flex-wrap:wrap;gap:6px}
 .dvDock .d{border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:4px 12px;font-size:14px}
 .dvDock .d.dvOver{background:#a8613a;border-color:#a8613a}
-@media (max-width:520px){.dvBar{position:static}.dvGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:2px}.dvBody{padding:8px 8px 10px}.dvBody h3{font-size:14px}.dvPrice{font-size:16px}.dvStars button{font-size:20px}.dvSts button{font-size:11px}.dvStore{font-size:12px}}
+@media (max-width:520px){.dvGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:2px}.dvBody{padding:8px 8px 10px}.dvBody h3{font-size:14px}.dvPrice{font-size:16px}.dvStars button{font-size:20px}.dvSts button{font-size:11px}.dvStore{font-size:12px}}
 
 .dvHead{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 18px;border-bottom:1px solid var(--line-2);padding-bottom:10px}
 .dvHead h1{margin:0;font-size:24px}
@@ -1410,6 +1410,22 @@ body.dv-shared :is(#catHead,#dvSwitch,#catStrip,#summ,#qfBar,#specBar,#filters,#
 .dvPreview{display:block;max-width:100%;max-height:52vh;margin:0 auto;border:1px solid var(--line-2);border-radius:8px}
 .dvUrl{direction:ltr;width:100%;box-sizing:border-box;font:inherit;font-size:14px;padding:8px 10px;border:1.5px solid var(--line-2);border-radius:10px}
 @media (max-width:520px){.dvr{flex-wrap:wrap;gap:8px 10px}#dvRoot .dvrPic{width:56px;height:56px}.dvrActs{flex-direction:row;width:100%;justify-content:space-between}}
+
+/* 30.12.2026: a category page has one row of tools. Everything else lives in the category's actions menu */
+body.dv-on:not(.dv-shared) .deck{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px}
+body.dv-on:not(.dv-shared) .deck>.tools{flex:1 1 220px;min-width:0}
+body.dv-on:not(.dv-shared) .deck>.tools>:not(.search){display:none!important}
+body.dv-on:not(.dv-shared) .deck>.tools>.search{flex:1}
+body.dv-on:not(.dv-shared) .deck>.filters,body.dv-on:not(.dv-shared) .deck>.afRow,body.dv-on:not(.dv-shared) .deck>.summ{flex-basis:100%}
+body.dv-on:not(.dv-shared) #afRow:not(:has(.afc,.afq.on)){display:none!important}
+body.dv-on #afRow :is(.afN,.afexp,.afq:not(.on)){display:none}
+body.dv-on:not(.dv-filters) #qfBar{display:none!important}
+body.dv-on #catHead{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 14px}
+body.dv-on #catHead .chCrumb{display:none}
+body.dv-on #catHead .chDesc{margin:0;order:1}
+body.dv-on #catHead .caRow{order:2;margin-inline-start:auto;width:auto;gap:8px}
+body.dv-on #catHead :is(.chPl,.chDet){order:3;flex-basis:100%}
+@media (max-width:640px){ .dvSwitch{position:static;gap:8px} .dvFbtn{margin-inline-start:0} .dvSwitch .dvLbl{display:none} .dvSwitch .dvSeg button{padding:5px 10px} .dvSwitch .dvSort{padding:5px 8px} }
 
 /* ===== category header actions (see cat_actions.js) ===== */
 .caRow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -2281,8 +2297,8 @@ document.addEventListener('click',e=>{ document.querySelectorAll('details.more[o
 function catTitleParts(c){ const m=String(c.label||'').split(/\s[—–]\s|\s(?=\()/); const t=(m[0]||c.label||'').trim(); let sub=(c.desc&&c.desc!==c.label&&c.desc!==t)?c.desc:(m.length>1?m.slice(1).join(' — ').replace(/^\(|\)$/g,''):''); return {t,sub}; }
 /* ===== category header actions (29.12.2026): status chip + one menu next to the title, refresh = prices and
    stock only, shop coupons and sharp price drops, and a panel for finding more items.
-   Strings come from i18n.py (UI_CAT) through {"multi": "בחירה מרובה", "bulkPlace": "📍 שיוך מרוכז למקומות", "placesMgr": "✎ ניהול מקומות", "stOpen": "עוד לא בחרנו", "stPick": "נבחר, צריך להזמין", "stDone": "נקנה", "stParked": "לא להזמנה", "menu": "⋯ פעולות", "menuTitle": "פעולות בקטגוריה", "find": "🔎 למצוא פריטים נוספים", "refresh": "🔄 רענון מחירים ומלאי", "refreshShort": "🔄 רענון", "refreshTitle": "מחירים, מלאי, קישורים שבורים, ירידות מחיר וקופונים", "share": "🔗 שיתוף הקטגוריה", "secOrganize": "סידור", "secClose": "סגירה", "quick": "⚡ שיוך מהיר למקומות", "quickOn": "✓ שיוך מהיר למקומות (פעיל)", "subs": "✎ ניהול תתי־קטגוריות", "subsAdd": "＋ הוספת תת־קטגוריה", "featAssign": "🏷 שיוך מהיר של פיצ׳רים", "featMgr": "⚙ ניהול פיצ׳רים", "featAdd": "＋ פיצ׳רים / לייבלים", "docs": "📎 מסמכי הקטגוריה", "plans": "🗺 תוכניות / תמונות", "settings": "⚙ הגדרות הקטגוריה", "reorg": "🧩 איחוד / פיצול קטגוריות", "markDone": "✅ סיימתי, הקטגוריה הוזמנה", "reopen": "↩ להחזיר להחלטה", "park": "⏸ לא רלוונטית להזמנה", "unpark": "↩ להחזיר להזמנה", "archive": "🗄 העברה לארכיון", "del": "🗑 מחיקה לגמרי", "toCheck": "⚠ {n} לבדיקה", "checkedAt": "הבדיקה הישנה ביותר: {t}", "close": "סגור", "cancel": "ביטול", "refreshSent": "🔄 בקשת הרענון נשלחה", "refreshPending": "🔄 בקשת רענון ממתינה ל־Claude · לפני {t}", "refreshRunning": "🔄 רענון מתבצע · התחיל לפני {t}", "goal": "יעד קנייה:", "nOrdered": "📦 הוזמן", "nToOrder": "🛒 להזמין", "nRejected": "↩ הוסרו", "drop": "📉 ירידת מחיר: {name} · {now} במקום {was}", "coupon": "🏷 קופון ב־{store}: {text}", "manyChosen": "⚠ נבחרו {n} פריטים. אם זה מכוון, אפשר לאשר בהגדרות הקטגוריה.", "findTitle": "🔎 למצוא פריטים נוספים · {cat}", "what": "מה לחפש", "whatPh": "למשל: כסא לבן עם ידיות, בלי גלגלים", "min": "מחיר מ־", "max": "עד", "count": "כמה הצעות", "stores": "חנויות מועדפות", "storesPh": "למשל: חותם, נושא כלים", "avoid": "להימנע מ־", "reviews": "רק עם ביקורות טובות", "findNote": "הבקשה נשמרת ומחכה ל־Claude. ההצעות יופיעו בראש הקטגוריה, ותחליטי מה להוסיף.", "send": "לשלוח בקשה", "haveLink": "יש לי לינק", "suggReady": "💡 מחכות {n} הצעות", "findPending": "בקשת חיפוש קודמת ממתינה · לפני {t}"}. */
-var CAM={"multi": "בחירה מרובה", "bulkPlace": "📍 שיוך מרוכז למקומות", "placesMgr": "✎ ניהול מקומות", "stOpen": "עוד לא בחרנו", "stPick": "נבחר, צריך להזמין", "stDone": "נקנה", "stParked": "לא להזמנה", "menu": "⋯ פעולות", "menuTitle": "פעולות בקטגוריה", "find": "🔎 למצוא פריטים נוספים", "refresh": "🔄 רענון מחירים ומלאי", "refreshShort": "🔄 רענון", "refreshTitle": "מחירים, מלאי, קישורים שבורים, ירידות מחיר וקופונים", "share": "🔗 שיתוף הקטגוריה", "secOrganize": "סידור", "secClose": "סגירה", "quick": "⚡ שיוך מהיר למקומות", "quickOn": "✓ שיוך מהיר למקומות (פעיל)", "subs": "✎ ניהול תתי־קטגוריות", "subsAdd": "＋ הוספת תת־קטגוריה", "featAssign": "🏷 שיוך מהיר של פיצ׳רים", "featMgr": "⚙ ניהול פיצ׳רים", "featAdd": "＋ פיצ׳רים / לייבלים", "docs": "📎 מסמכי הקטגוריה", "plans": "🗺 תוכניות / תמונות", "settings": "⚙ הגדרות הקטגוריה", "reorg": "🧩 איחוד / פיצול קטגוריות", "markDone": "✅ סיימתי, הקטגוריה הוזמנה", "reopen": "↩ להחזיר להחלטה", "park": "⏸ לא רלוונטית להזמנה", "unpark": "↩ להחזיר להזמנה", "archive": "🗄 העברה לארכיון", "del": "🗑 מחיקה לגמרי", "toCheck": "⚠ {n} לבדיקה", "checkedAt": "הבדיקה הישנה ביותר: {t}", "close": "סגור", "cancel": "ביטול", "refreshSent": "🔄 בקשת הרענון נשלחה", "refreshPending": "🔄 בקשת רענון ממתינה ל־Claude · לפני {t}", "refreshRunning": "🔄 רענון מתבצע · התחיל לפני {t}", "goal": "יעד קנייה:", "nOrdered": "📦 הוזמן", "nToOrder": "🛒 להזמין", "nRejected": "↩ הוסרו", "drop": "📉 ירידת מחיר: {name} · {now} במקום {was}", "coupon": "🏷 קופון ב־{store}: {text}", "manyChosen": "⚠ נבחרו {n} פריטים. אם זה מכוון, אפשר לאשר בהגדרות הקטגוריה.", "findTitle": "🔎 למצוא פריטים נוספים · {cat}", "what": "מה לחפש", "whatPh": "למשל: כסא לבן עם ידיות, בלי גלגלים", "min": "מחיר מ־", "max": "עד", "count": "כמה הצעות", "stores": "חנויות מועדפות", "storesPh": "למשל: חותם, נושא כלים", "avoid": "להימנע מ־", "reviews": "רק עם ביקורות טובות", "findNote": "הבקשה נשמרת ומחכה ל־Claude. ההצעות יופיעו בראש הקטגוריה, ותחליטי מה להוסיף.", "send": "לשלוח בקשה", "haveLink": "יש לי לינק", "suggReady": "💡 מחכות {n} הצעות", "findPending": "בקשת חיפוש קודמת ממתינה · לפני {t}"}, COUPONS={"kualastyle.com": [{"since": "2026-12-29", "text": "EXTRA DAYS ✨ 10% אקסטרה בקוד: EXTRA10"}]};
+   Strings come from i18n.py (UI_CAT) through {"who": "סינון לפי מי בחר ולפי סטטוס", "clean": "ניקוי: הסתרה או מחיקה של כמה פריטים", "curate": "בחירה ודירוג בכוכבים", "export": "ייצוא / סיכום", "multi": "בחירה מרובה", "bulkPlace": "📍 שיוך מרוכז למקומות", "placesMgr": "✎ ניהול מקומות", "stOpen": "עוד לא בחרנו", "stPick": "נבחר, צריך להזמין", "stDone": "נקנה", "stParked": "לא להזמנה", "menu": "⋯ פעולות", "menuTitle": "פעולות בקטגוריה", "find": "🔎 למצוא פריטים נוספים", "refresh": "🔄 רענון מחירים ומלאי", "refreshShort": "🔄 רענון", "refreshTitle": "מחירים, מלאי, קישורים שבורים, ירידות מחיר וקופונים", "share": "🔗 שיתוף הקטגוריה", "secOrganize": "סידור", "secClose": "סגירה", "quick": "⚡ שיוך מהיר למקומות", "quickOn": "✓ שיוך מהיר למקומות (פעיל)", "subs": "✎ ניהול תתי־קטגוריות", "subsAdd": "＋ הוספת תת־קטגוריה", "featAssign": "🏷 שיוך מהיר של פיצ׳רים", "featMgr": "⚙ ניהול פיצ׳רים", "featAdd": "＋ פיצ׳רים / לייבלים", "docs": "📎 מסמכי הקטגוריה", "plans": "🗺 תוכניות / תמונות", "settings": "⚙ הגדרות הקטגוריה", "reorg": "🧩 איחוד / פיצול קטגוריות", "markDone": "✅ סיימתי, הקטגוריה הוזמנה", "reopen": "↩ להחזיר להחלטה", "park": "⏸ לא רלוונטית להזמנה", "unpark": "↩ להחזיר להזמנה", "archive": "🗄 העברה לארכיון", "del": "🗑 מחיקה לגמרי", "toCheck": "⚠ {n} לבדיקה", "checkedAt": "הבדיקה הישנה ביותר: {t}", "close": "סגור", "cancel": "ביטול", "refreshSent": "🔄 בקשת הרענון נשלחה", "refreshPending": "🔄 בקשת רענון ממתינה ל־Claude · לפני {t}", "refreshRunning": "🔄 רענון מתבצע · התחיל לפני {t}", "goal": "יעד קנייה:", "nOrdered": "📦 הוזמן", "nToOrder": "🛒 להזמין", "nRejected": "↩ הוסרו", "drop": "📉 ירידת מחיר: {name} · {now} במקום {was}", "coupon": "🏷 קופון ב־{store}: {text}", "manyChosen": "⚠ נבחרו {n} פריטים. אם זה מכוון, אפשר לאשר בהגדרות הקטגוריה.", "findTitle": "🔎 למצוא פריטים נוספים · {cat}", "what": "מה לחפש", "whatPh": "למשל: כסא לבן עם ידיות, בלי גלגלים", "min": "מחיר מ־", "max": "עד", "count": "כמה הצעות", "stores": "חנויות מועדפות", "storesPh": "למשל: חותם, נושא כלים", "avoid": "להימנע מ־", "reviews": "רק עם ביקורות טובות", "findNote": "הבקשה נשמרת ומחכה ל־Claude. ההצעות יופיעו בראש הקטגוריה, ותחליטי מה להוסיף.", "send": "לשלוח בקשה", "haveLink": "יש לי לינק", "suggReady": "💡 מחכות {n} הצעות", "findPending": "בקשת חיפוש קודמת ממתינה · לפני {t}"}. */
+var CAM={"who": "סינון לפי מי בחר ולפי סטטוס", "clean": "ניקוי: הסתרה או מחיקה של כמה פריטים", "curate": "בחירה ודירוג בכוכבים", "export": "ייצוא / סיכום", "multi": "בחירה מרובה", "bulkPlace": "📍 שיוך מרוכז למקומות", "placesMgr": "✎ ניהול מקומות", "stOpen": "עוד לא בחרנו", "stPick": "נבחר, צריך להזמין", "stDone": "נקנה", "stParked": "לא להזמנה", "menu": "⋯ פעולות", "menuTitle": "פעולות בקטגוריה", "find": "🔎 למצוא פריטים נוספים", "refresh": "🔄 רענון מחירים ומלאי", "refreshShort": "🔄 רענון", "refreshTitle": "מחירים, מלאי, קישורים שבורים, ירידות מחיר וקופונים", "share": "🔗 שיתוף הקטגוריה", "secOrganize": "סידור", "secClose": "סגירה", "quick": "⚡ שיוך מהיר למקומות", "quickOn": "✓ שיוך מהיר למקומות (פעיל)", "subs": "✎ ניהול תתי־קטגוריות", "subsAdd": "＋ הוספת תת־קטגוריה", "featAssign": "🏷 שיוך מהיר של פיצ׳רים", "featMgr": "⚙ ניהול פיצ׳רים", "featAdd": "＋ פיצ׳רים / לייבלים", "docs": "📎 מסמכי הקטגוריה", "plans": "🗺 תוכניות / תמונות", "settings": "⚙ הגדרות הקטגוריה", "reorg": "🧩 איחוד / פיצול קטגוריות", "markDone": "✅ סיימתי, הקטגוריה הוזמנה", "reopen": "↩ להחזיר להחלטה", "park": "⏸ לא רלוונטית להזמנה", "unpark": "↩ להחזיר להזמנה", "archive": "🗄 העברה לארכיון", "del": "🗑 מחיקה לגמרי", "toCheck": "⚠ {n} לבדיקה", "checkedAt": "הבדיקה הישנה ביותר: {t}", "close": "סגור", "cancel": "ביטול", "refreshSent": "🔄 בקשת הרענון נשלחה", "refreshPending": "🔄 בקשת רענון ממתינה ל־Claude · לפני {t}", "refreshRunning": "🔄 רענון מתבצע · התחיל לפני {t}", "goal": "יעד קנייה:", "nOrdered": "📦 הוזמן", "nToOrder": "🛒 להזמין", "nRejected": "↩ הוסרו", "drop": "📉 ירידת מחיר: {name} · {now} במקום {was}", "coupon": "🏷 קופון ב־{store}: {text}", "manyChosen": "⚠ נבחרו {n} פריטים. אם זה מכוון, אפשר לאשר בהגדרות הקטגוריה.", "findTitle": "🔎 למצוא פריטים נוספים · {cat}", "what": "מה לחפש", "whatPh": "למשל: כסא לבן עם ידיות, בלי גלגלים", "min": "מחיר מ־", "max": "עד", "count": "כמה הצעות", "stores": "חנויות מועדפות", "storesPh": "למשל: חותם, נושא כלים", "avoid": "להימנע מ־", "reviews": "רק עם ביקורות טובות", "findNote": "הבקשה נשמרת ומחכה ל־Claude. ההצעות יופיעו בראש הקטגוריה, ותחליטי מה להוסיף.", "send": "לשלוח בקשה", "haveLink": "יש לי לינק", "suggReady": "💡 מחכות {n} הצעות", "findPending": "בקשת חיפוש קודמת ממתינה · לפני {t}"}, COUPONS={"kualastyle.com": [{"since": "2026-12-29", "text": "EXTRA DAYS ✨ 10% אקסטרה בקוד: EXTRA10"}]};
 function caFmt(s,o){ return String(s).replace(/\{(\w+)\}/g,function(m,k){ return o[k]==null?'':o[k]; }); }
 
 var QF_MULTI=false; try{ QF_MULTI=localStorage.getItem('qfMulti')==='1'; }catch(e){}
@@ -2330,8 +2346,9 @@ function catActionsHTML(cat){
   const mi=(fn,t)=>`<button type="button" onclick="${fn}">${esc(t)}</button>`;
   const head=t=>`<span class="caSec">${esc(t)}</span>`;
   const menu=`<details class="more caMenu"><summary title="${esc(CAM.menuTitle)}">${esc(CAM.menu)}</summary><div class="moreBox">`
-    +mi(`openFind('${k}')`,CAM.find)+mi(`askRefresh('${k}')`,CAM.refresh)+mi(`shareCat('${k}')`,CAM.share)
+    +mi(`openFind('${k}')`,CAM.find)+mi(`askRefresh('${k}')`,CAM.refresh)+mi(`shareCat('${k}')`,CAM.share)+mi(`openExport()`,CAM.export)
     +head(CAM.secOrganize)
+    +mi(`curStart()`,CAM.curate)+mi(`toggleClean()`,CAM.clean)+mi(`toggleFilters()`,CAM.who)
     +mi(`setQpMode(${!qpMode})`,qpMode?CAM.quickOn:CAM.quick)
     +mi(`openSubMgr('${k}')`,subsN?CAM.subs:CAM.subsAdd)
     +mi(`openLocBulk()`,CAM.bulkPlace)+mi(`openPlacesMgr()`,CAM.placesMgr)
@@ -4976,10 +4993,10 @@ document.addEventListener('keydown',e=>{ if(e.key!=='Escape') return;
 
 /* ===== decision view (29.12.2026): the designer-page layout, available in every category.
    Same data as the list view - stars, marks, places, sub, note and hiding are all the board's own fields.
-   Strings come from i18n.py (UI_DV) through {"send": "📤 שליחה", "image": "🖼 תמונה", "pdf": "📄 PDF", "preparing": "מכינה…", "share": "📤 לשתף", "download": "⬇ להוריד", "copy": "להעתיק קישור", "copied": "✓ הקישור הועתק", "sendTitle": "שליחת הרשימה", "sendNote": "הקישור פותח בדיוק את הרשימה הזאת, לפי אותו סדר.", "sendFail": "לא הצלחתי לשמור את הרשימה. נסי שוב.", "sortedBy": "מסודר לפי {s}", "toBoard": "לכל הלוח", "listMissing": "הרשימה לא נמצאה", "noImages": "{n} תמונות מאתרים חיצוניים לא נכנסו לקובץ", "outTitle": "הקובץ מוכן", "pages": "{n} עמודים", "outFail": "לא הצלחתי להכין את הקובץ", "list": "☰ רשימה", "cards": "▦ תצוגת החלטה", "sortBy": "מסדרים לפי", "byPlace": "מיקום", "bySub": "סוג", "byPrice": "מחיר", "byStore": "חנות", "byStars": "כוכבים", "byStatus": "ההחלטה שלנו", "byOrder": "מצב הזמנה", "byStock": "זמינות", "byAdded": "מתי נוסף", "byScore": "התאמה לצרכים", "noPlace": "עוד בלי כתובת", "noSub": "בלי סוג", "noStars": "עוד בלי כוכבים", "noPrice": "בלי מחיר", "noPriceCard": "מחיר לא פורסם", "priceLow": "זולים יותר", "priceMid": "באמצע", "priceHigh": "יקרים יותר", "gBuy": "לרכוש — קדימה לעגלה", "gMaybe": "אולי — מתלבטים", "gNo": "ממש לא — נפרדים בכבוד", "gUndecided": "עוד לא החלטנו", "stChosen": "🛒 נבחר להזמנה", "stDiscuss": "עוד לא הוחלט", "stOrdered": "📦 הוזמן", "stRejected": "↩ הוסר מההזמנה", "inStock": "במלאי", "outStock": "אזל מהמלאי", "week": "השבוע", "month": "בחודש האחרון", "older": "לפני יותר מחודש", "buy": "לרכוש", "maybe": "אולי", "no": "ממש לא", "rooms": "חדרים", "kind": "סוג", "addRoom": "＋ חדר", "addKind": "＋ סוג", "more": "✎ עוד", "pickKind": "בחרי סוג…", "newKind": "＋ סוג חדש…", "newKindAsk": "שם הסוג החדש:", "who": "מי סימן מה ({n})", "avg": "ממוצע {a} · {n} דירגו", "noRating": "עוד אין דירוג", "productPage": "לדף המוצר ↗", "details": "פרטים מלאים", "addNote": "+ הערה", "editNote": "✎ הערה", "notePh": "הערה לפריט…", "drag": "גרירה", "hide": "הסתרה (אפשר להחזיר מסוף הדף)", "buyAt": "קונים מ־{store}", "markingAs": "מסמנים בשם", "changeName": "להחליף שם", "identify": "להזדהות כדי לסמן", "count": "{n} מועמדים", "opinions": "· {n} עם דעה", "show": "מראים", "all": "הכול", "onlyBuy": "🛒 רק לרכישה", "onlyMaybe": "🤔 רק אולי", "opinionOf": "הדעה של", "mine": "שלי", "everyone": "כולם", "nItems": "{n} פריטים", "oneItem": "פריט אחד", "emptyFilter": "אין כאן פריטים בסטטוס הזה.", "empty": "אין פריטים להצגה.", "hiddenN": "הוסתרו: {n} פריטים (אפשר להחזיר)", "hiddenOne": "הוסתר: פריט אחד (אפשר להחזיר)", "restore": "להחזיר", "dropRoom": "משחררים על החדר", "dropKind": "משחררים על הסוג", "dropOut": "מוציאים מהקבוצה הזאת", "saved": "✓ נשמר"}. */
-const DVM={"send": "📤 שליחה", "image": "🖼 תמונה", "pdf": "📄 PDF", "preparing": "מכינה…", "share": "📤 לשתף", "download": "⬇ להוריד", "copy": "להעתיק קישור", "copied": "✓ הקישור הועתק", "sendTitle": "שליחת הרשימה", "sendNote": "הקישור פותח בדיוק את הרשימה הזאת, לפי אותו סדר.", "sendFail": "לא הצלחתי לשמור את הרשימה. נסי שוב.", "sortedBy": "מסודר לפי {s}", "toBoard": "לכל הלוח", "listMissing": "הרשימה לא נמצאה", "noImages": "{n} תמונות מאתרים חיצוניים לא נכנסו לקובץ", "outTitle": "הקובץ מוכן", "pages": "{n} עמודים", "outFail": "לא הצלחתי להכין את הקובץ", "list": "☰ רשימה", "cards": "▦ תצוגת החלטה", "sortBy": "מסדרים לפי", "byPlace": "מיקום", "bySub": "סוג", "byPrice": "מחיר", "byStore": "חנות", "byStars": "כוכבים", "byStatus": "ההחלטה שלנו", "byOrder": "מצב הזמנה", "byStock": "זמינות", "byAdded": "מתי נוסף", "byScore": "התאמה לצרכים", "noPlace": "עוד בלי כתובת", "noSub": "בלי סוג", "noStars": "עוד בלי כוכבים", "noPrice": "בלי מחיר", "noPriceCard": "מחיר לא פורסם", "priceLow": "זולים יותר", "priceMid": "באמצע", "priceHigh": "יקרים יותר", "gBuy": "לרכוש — קדימה לעגלה", "gMaybe": "אולי — מתלבטים", "gNo": "ממש לא — נפרדים בכבוד", "gUndecided": "עוד לא החלטנו", "stChosen": "🛒 נבחר להזמנה", "stDiscuss": "עוד לא הוחלט", "stOrdered": "📦 הוזמן", "stRejected": "↩ הוסר מההזמנה", "inStock": "במלאי", "outStock": "אזל מהמלאי", "week": "השבוע", "month": "בחודש האחרון", "older": "לפני יותר מחודש", "buy": "לרכוש", "maybe": "אולי", "no": "ממש לא", "rooms": "חדרים", "kind": "סוג", "addRoom": "＋ חדר", "addKind": "＋ סוג", "more": "✎ עוד", "pickKind": "בחרי סוג…", "newKind": "＋ סוג חדש…", "newKindAsk": "שם הסוג החדש:", "who": "מי סימן מה ({n})", "avg": "ממוצע {a} · {n} דירגו", "noRating": "עוד אין דירוג", "productPage": "לדף המוצר ↗", "details": "פרטים מלאים", "addNote": "+ הערה", "editNote": "✎ הערה", "notePh": "הערה לפריט…", "drag": "גרירה", "hide": "הסתרה (אפשר להחזיר מסוף הדף)", "buyAt": "קונים מ־{store}", "markingAs": "מסמנים בשם", "changeName": "להחליף שם", "identify": "להזדהות כדי לסמן", "count": "{n} מועמדים", "opinions": "· {n} עם דעה", "show": "מראים", "all": "הכול", "onlyBuy": "🛒 רק לרכישה", "onlyMaybe": "🤔 רק אולי", "opinionOf": "הדעה של", "mine": "שלי", "everyone": "כולם", "nItems": "{n} פריטים", "oneItem": "פריט אחד", "emptyFilter": "אין כאן פריטים בסטטוס הזה.", "empty": "אין פריטים להצגה.", "hiddenN": "הוסתרו: {n} פריטים (אפשר להחזיר)", "hiddenOne": "הוסתר: פריט אחד (אפשר להחזיר)", "restore": "להחזיר", "dropRoom": "משחררים על החדר", "dropKind": "משחררים על הסוג", "dropOut": "מוציאים מהקבוצה הזאת", "saved": "✓ נשמר"};
+   Strings come from i18n.py (UI_DV) through {"filters": "סינון", "send": "📤 שליחה", "image": "🖼 תמונה", "pdf": "📄 PDF", "preparing": "מכינה…", "share": "📤 לשתף", "download": "⬇ להוריד", "copy": "להעתיק קישור", "copied": "✓ הקישור הועתק", "sendTitle": "שליחת הרשימה", "sendNote": "הקישור פותח בדיוק את הרשימה הזאת, לפי אותו סדר.", "sendFail": "לא הצלחתי לשמור את הרשימה. נסי שוב.", "sortedBy": "מסודר לפי {s}", "toBoard": "לכל הלוח", "listMissing": "הרשימה לא נמצאה", "noImages": "{n} תמונות מאתרים חיצוניים לא נכנסו לקובץ", "outTitle": "הקובץ מוכן", "pages": "{n} עמודים", "outFail": "לא הצלחתי להכין את הקובץ", "list": "☰ רשימה", "cards": "▦ תצוגת החלטה", "sortBy": "מסדרים לפי", "byPlace": "מיקום", "bySub": "סוג", "byPrice": "מחיר", "byStore": "חנות", "byStars": "כוכבים", "byStatus": "ההחלטה שלנו", "byOrder": "מצב הזמנה", "byStock": "זמינות", "byAdded": "מתי נוסף", "byScore": "התאמה לצרכים", "noPlace": "עוד בלי כתובת", "noSub": "בלי סוג", "noStore": "ללא חנות", "noStars": "עוד בלי כוכבים", "noPrice": "בלי מחיר", "noPriceCard": "מחיר לא פורסם", "priceLow": "זולים יותר", "priceMid": "באמצע", "priceHigh": "יקרים יותר", "gBuy": "לרכוש — קדימה לעגלה", "gMaybe": "אולי — מתלבטים", "gNo": "ממש לא — נפרדים בכבוד", "gUndecided": "עוד לא החלטנו", "stChosen": "🛒 נבחר להזמנה", "stDiscuss": "עוד לא הוחלט", "stOrdered": "📦 הוזמן", "stRejected": "↩ הוסר מההזמנה", "inStock": "במלאי", "outStock": "אזל מהמלאי", "week": "השבוע", "month": "בחודש האחרון", "older": "לפני יותר מחודש", "buy": "לרכוש", "maybe": "אולי", "no": "ממש לא", "rooms": "חדרים", "kind": "סוג", "addRoom": "＋ חדר", "addKind": "＋ סוג", "more": "✎ עוד", "pickKind": "בחרי סוג…", "newKind": "＋ סוג חדש…", "newKindAsk": "שם הסוג החדש:", "who": "מי סימן מה ({n})", "avg": "ממוצע {a} · {n} דירגו", "noRating": "עוד אין דירוג", "productPage": "לדף המוצר ↗", "details": "פרטים מלאים", "addNote": "+ הערה", "editNote": "✎ הערה", "notePh": "הערה לפריט…", "drag": "גרירה", "hide": "הסתרה (אפשר להחזיר מסוף הדף)", "buyAt": "קונים מ־{store}", "markingAs": "מסמנים בשם", "changeName": "להחליף שם", "identify": "להזדהות כדי לסמן", "count": "{n} מועמדים", "opinions": "· {n} עם דעה", "show": "מראים", "all": "הכול", "onlyBuy": "🛒 רק לרכישה", "onlyMaybe": "🤔 רק אולי", "opinionOf": "הדעה של", "mine": "שלי", "everyone": "כולם", "nItems": "{n} פריטים", "oneItem": "פריט אחד", "emptyFilter": "אין כאן פריטים בסטטוס הזה.", "empty": "אין פריטים להצגה.", "hiddenN": "הוסתרו: {n} פריטים (אפשר להחזיר)", "hiddenOne": "הוסתר: פריט אחד (אפשר להחזיר)", "restore": "להחזיר", "dropRoom": "משחררים על החדר", "dropKind": "משחררים על הסוג", "dropOut": "מוציאים מהקבוצה הזאת", "saved": "✓ נשמר"}. */
+const DVM={"filters": "סינון", "send": "📤 שליחה", "image": "🖼 תמונה", "pdf": "📄 PDF", "preparing": "מכינה…", "share": "📤 לשתף", "download": "⬇ להוריד", "copy": "להעתיק קישור", "copied": "✓ הקישור הועתק", "sendTitle": "שליחת הרשימה", "sendNote": "הקישור פותח בדיוק את הרשימה הזאת, לפי אותו סדר.", "sendFail": "לא הצלחתי לשמור את הרשימה. נסי שוב.", "sortedBy": "מסודר לפי {s}", "toBoard": "לכל הלוח", "listMissing": "הרשימה לא נמצאה", "noImages": "{n} תמונות מאתרים חיצוניים לא נכנסו לקובץ", "outTitle": "הקובץ מוכן", "pages": "{n} עמודים", "outFail": "לא הצלחתי להכין את הקובץ", "list": "☰ רשימה", "cards": "▦ תצוגת החלטה", "sortBy": "מסדרים לפי", "byPlace": "מיקום", "bySub": "סוג", "byPrice": "מחיר", "byStore": "חנות", "byStars": "כוכבים", "byStatus": "ההחלטה שלנו", "byOrder": "מצב הזמנה", "byStock": "זמינות", "byAdded": "מתי נוסף", "byScore": "התאמה לצרכים", "noPlace": "עוד בלי כתובת", "noSub": "בלי סוג", "noStore": "ללא חנות", "noStars": "עוד בלי כוכבים", "noPrice": "בלי מחיר", "noPriceCard": "מחיר לא פורסם", "priceLow": "זולים יותר", "priceMid": "באמצע", "priceHigh": "יקרים יותר", "gBuy": "לרכוש — קדימה לעגלה", "gMaybe": "אולי — מתלבטים", "gNo": "ממש לא — נפרדים בכבוד", "gUndecided": "עוד לא החלטנו", "stChosen": "🛒 נבחר להזמנה", "stDiscuss": "עוד לא הוחלט", "stOrdered": "📦 הוזמן", "stRejected": "↩ הוסר מההזמנה", "inStock": "במלאי", "outStock": "אזל מהמלאי", "week": "השבוע", "month": "בחודש האחרון", "older": "לפני יותר מחודש", "buy": "לרכוש", "maybe": "אולי", "no": "ממש לא", "rooms": "חדרים", "kind": "סוג", "addRoom": "＋ חדר", "addKind": "＋ סוג", "more": "✎ עוד", "pickKind": "בחרי סוג…", "newKind": "＋ סוג חדש…", "newKindAsk": "שם הסוג החדש:", "who": "מי סימן מה ({n})", "avg": "ממוצע {a} · {n} דירגו", "noRating": "עוד אין דירוג", "productPage": "לדף המוצר ↗", "details": "פרטים מלאים", "addNote": "+ הערה", "editNote": "✎ הערה", "notePh": "הערה לפריט…", "drag": "גרירה", "hide": "הסתרה (אפשר להחזיר מסוף הדף)", "buyAt": "קונים מ־{store}", "markingAs": "מסמנים בשם", "changeName": "להחליף שם", "identify": "להזדהות כדי לסמן", "count": "{n} מועמדים", "opinions": "· {n} עם דעה", "show": "מראים", "all": "הכול", "onlyBuy": "🛒 רק לרכישה", "onlyMaybe": "🤔 רק אולי", "opinionOf": "הדעה של", "mine": "שלי", "everyone": "כולם", "nItems": "{n} פריטים", "oneItem": "פריט אחד", "emptyFilter": "אין כאן פריטים בסטטוס הזה.", "empty": "אין פריטים להצגה.", "hiddenN": "הוסתרו: {n} פריטים (אפשר להחזיר)", "hiddenOne": "הוסתר: פריט אחד (אפשר להחזיר)", "restore": "להחזיר", "dropRoom": "משחררים על החדר", "dropKind": "משחררים על הסוג", "dropOut": "מוציאים מהקבוצה הזאת", "saved": "✓ נשמר"};
 const DV={view:'cards', sort:'', filt:'', who:'me', sig:'', shared:null, last:null};
-try{ DV.view=localStorage.getItem('dvView')==='list'?'list':'cards'; DV.sort=localStorage.getItem('dvSort')||''; DV.who=localStorage.getItem('dvWho')||'me'; }catch(e){}
+try{ DV.view=localStorage.getItem('dvView')==='list'?'list':'cards'; DV.sort=localStorage.getItem('dvSort2')||''; DV.who=localStorage.getItem('dvWho')||'me'; }catch(e){}
 const DVQ=new URLSearchParams(location.search);
 if(DVQ.get('view')==='list'||DVQ.get('view')==='cards') DV.view=DVQ.get('view');
 /* ?l=<id> is a list that was sent: exactly its groups and items, in the list display */
@@ -4997,8 +5014,6 @@ let dvDrag=null, dvArm=null, dvMarksMap=new Map();
 
 (function(){
   const sw=document.createElement('div'); sw.id='dvSwitch'; sw.className='dvSwitch'; sw.hidden=true;
-  sw.innerHTML=`<button type="button" data-m="cards">${esc(DVM.cards)}</button><button type="button" data-m="list">${esc(DVM.list)}</button>`;
-  sw.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; DV.view=b.dataset.m; dvKeep('dvView',DV.view); DV.sig=''; RE(); });
   const root=document.createElement('div'); root.id='dvRoot'; root.hidden=true;
   const dock=document.createElement('div'); dock.id='dvDock'; dock.className='dvDock';
   const head=document.getElementById('catHead');
@@ -5038,20 +5053,16 @@ function dvSetStars(id,n){
 
 /* ---------- sort = grouping ---------- */
 function dvSorts(its){
-  const live=its.filter(i=>!i.hidden), has=f=>live.some(f), out=[['place',DVM.byPlace]];
+  const live=its.filter(i=>!i.hidden), has=f=>live.some(f), out=[['store',DVM.byStore],['place',DVM.byPlace]];
   if(has(i=>i.sub)) out.push(['sub',DVM.bySub]);
-  out.push(['price',DVM.byPrice],['store',DVM.byStore],['stars',DVM.byStars],['status',DVM.byStatus],['order',DVM.byOrder]);
+  out.push(['price',DVM.byPrice],['stars',DVM.byStars],['status',DVM.byStatus],['order',DVM.byOrder]);
   if(has(i=>i.oos)) out.push(['stock',DVM.byStock]);
   if(has(i=>addedTs(i))) out.push(['added',DVM.byAdded]);
   if(has(i=>i.score!=null)) out.push(['score',DVM.byScore]);
   return out;
 }
-function dvDefaultSort(its){
-  const live=its.filter(i=>!i.hidden);
-  if(new Set(live.map(i=>i.sub||'')).size>1) return 'sub';
-  if(new Set(live.map(i=>itemPlaces(i)[0]||'')).size>1) return 'place';
-  return 'price';
-}
+/* 30.12.2026: every category opens grouped by shop */
+function dvDefaultSort(){ return 'store'; }
 function dvSubList(its){
   const out=[]; CATS.filter(c=>selCats.has(c.key)).forEach(c=>(c.subs||[]).forEach(x=>{ if(!out.includes(x)) out.push(x); }));
   its.forEach(i=>{ if(i.sub&&!out.includes(i.sub)) out.push(i.sub); });
@@ -5079,7 +5090,7 @@ function dvGroups(its,all){
     add('x',DVM.noPrice,its.filter(i=>!i.price),'un');
   } else if(mode==='store'){
     const m=new Map(); its.forEach(i=>{ const k=storeShort(i); if(!m.has(k)) m.set(k,[]); m.get(k).push(i); });
-    [...m].sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0],'he')).forEach(([k,l])=>add(k,k,l));
+    [...m].sort((a,b)=>(a[0]===DVM.noStore)-(b[0]===DVM.noStore)||b[1].length-a[1].length||a[0].localeCompare(b[0],'he')).forEach(([k,l])=>add(k,k,l));
   } else if(mode==='stars'){
     for(let n=5;n>=1;n--) add(String(n),'★'.repeat(n),its.filter(i=>dvStars(i.id)===n));
     add('',DVM.noStars,its.filter(i=>!dvStars(i.id)),'un');
@@ -5173,11 +5184,13 @@ function dvTitleNow(){ return CATS.filter(c=>selCats.has(c.key)).map(c=>catTitle
 function dvRender(){
   const root=document.getElementById('dvRoot'), sw=document.getElementById('dvSwitch'); if(!root) return;
   sw.hidden=!(dvInCat()&&!DV.shared);
-  sw.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===DV.view)));
   const on=dvActive();
   document.body.classList.toggle('dv-on',on); document.body.classList.toggle('dv-shared',!!DV.shared); root.hidden=!on;
-  if(!on){ root.innerHTML=''; DV.sig=''; return; }
-  if(dvDrag||(root.contains(document.activeElement)&&/^(TEXTAREA|SELECT)$/.test(document.activeElement.tagName))) return;
+  if(!on){ root.innerHTML=''; sw.innerHTML=''; DV.sig=''; document.body.classList.remove('dv-filters'); return; }
+  /* the quick filter bar stays folded until asked for, or while something in it is filtering */
+  const nf=qfOwnIds().length+placef.size+slotf.size+subf.size+(featf?1:0);
+  document.body.classList.toggle('dv-filters',!!DV.fopen||nf>0);
+  if(dvDrag||((root.contains(document.activeElement)||sw.contains(document.activeElement))&&/^(TEXTAREA|SELECT)$/.test(document.activeElement.tagName))) return;
   dvBuildMarks();
   if(!me) DV.who='all';
   const list=DV.view==='list', sh=DV.shared;
@@ -5187,24 +5200,25 @@ function dvRender(){
     all=groups.flatMap(g=>g.its); live=all;
   } else {
     const base=dvBase(); sorts=dvSorts(base);
-    if(!sorts.some(s=>s[0]===DV.sort)) DV.sort=dvDefaultSort(base);
+    if(!sorts.some(s=>s[0]===DV.sort)) DV.sort=dvDefaultSort();
     all=dvItems(); live=viewMode==='hidden'?all:all.filter(i=>!i.hidden); hid=viewMode==='hidden'?[]:all.filter(i=>i.hidden);
   }
   const shown=sh?all:live.filter(i=>!DV.filt||dvStatus(i.id)===DV.filt);
-  const sig=JSON.stringify([DV.view,sh?[sh.t,sh.loading,sh.missing]:0,DV.sort,DV.filt,DV.who,me&&me.name,[...selCats],all.map(i=>[i.id,i.name,i.price,i.sub,itemPlaces(i),i.hidden?1:0,itemStatus(i),i.oos?1:0,i.img,i.dims,dvVotes(i.id),(me&&st.s[i.id])||0])]);
+  const sig=JSON.stringify([DV.view,nf,!!DV.fopen,sh?[sh.t,sh.loading,sh.missing]:0,DV.sort,DV.filt,DV.who,me&&me.name,[...selCats],all.map(i=>[i.id,i.name,i.price,i.sub,itemPlaces(i),i.hidden?1:0,itemStatus(i),i.oos?1:0,i.img,i.dims,dvVotes(i.id),(me&&st.s[i.id])||0])]);
   if(sig===DV.sig) return; DV.sig=sig;
   if(!sh) groups=dvGroups(shown,dvBase());
   const sortName=(sorts.find(s=>s[0]===DV.sort)||[])[1];
   DV.last={title:sh?sh.t||'':dvTitleNow(), note:sortName?dvFmt(DVM.sortedBy,{s:sortName}):'', groups};
   const drag=!list&&(DV.sort==='place'||DV.sort==='sub');
   const seg=(act,pairs,val)=>`<div class="dvSeg">${pairs.map(([k,l])=>`<button type="button" data-act="${act}" data-v="${k}" aria-pressed="${val===k}">${esc(l)}</button>`).join('')}</div>`;
-  let h=`<div class="dvWho">${me?`${esc(DVM.markingAs)} <b>${esc(me.name)}</b> · <button type="button" class="dvLink" data-act="me">${esc(DVM.changeName)}</button>`:`<button type="button" class="dvLink" data-act="me">${esc(DVM.identify)}</button>`}</div>`;
+  /* the header already says who is marking; only ask when nobody is identified */
+  let h=me?'':`<div class="dvWho"><button type="button" class="dvLink" data-act="me">${esc(DVM.identify)}</button></div>`;
+  sw.innerHTML=sh?'':`${seg('view',[['cards',DVM.cards],['list',DVM.list]],DV.view)}
+      <label class="dvCtl"><span class="dvLbl">${esc(DVM.sortBy)}</span> <select class="dvSort" aria-label="${esc(DVM.sortBy)}">${sorts.map(([k,l])=>`<option value="${k}" ${k===DV.sort?'selected':''}>${esc(l)}</option>`).join('')}</select></label>
+      <div class="dvCtl">${seg('filt',[['',DVM.all],['yes',DVM.onlyBuy],['maybe',DVM.onlyMaybe]],DV.filt)}</div>
+      ${me?`<div class="dvCtl"><span class="dvLbl">${esc(DVM.opinionOf)}</span> ${seg('who',[['me',DVM.mine],['all',DVM.everyone]],DV.who)}</div>`:''}
+      <button type="button" class="dvFbtn" data-act="filters" aria-pressed="${!!DV.fopen||nf>0}">${esc(DVM.filters)}${nf?' ('+nf+')':''}</button>`;
   if(sh) h+=`<div class="dvHead"><h1>${esc(sh.loading?DVM.preparing:sh.missing?DVM.listMissing:sh.t||'')}</h1><button type="button" class="dvLink" data-act="board">${esc(DVM.toBoard)}</button></div>`;
-  else h+=`<div class="dvBar"><span class="dvStat">${esc(dvFmt(DVM.count,{n:shown.length}))} <small>${esc(dvFmt(DVM.opinions,{n:shown.filter(i=>dvVotes(i.id).length).length}))}</small></span>
-      <label class="dvCtl">${esc(DVM.sortBy)} <select class="dvSort">${sorts.map(([k,l])=>`<option value="${k}" ${k===DV.sort?'selected':''}>${esc(l)}</option>`).join('')}</select></label>
-      <div class="dvCtl">${esc(DVM.show)} ${seg('filt',[['',DVM.all],['yes',DVM.onlyBuy],['maybe',DVM.onlyMaybe]],DV.filt)}</div>
-      ${me?`<div class="dvCtl">${esc(DVM.opinionOf)} ${seg('who',[['me',DVM.mine],['all',DVM.everyone]],DV.who)}</div>`:''}
-    </div>`;
   if(list&&shown.length) h+=`<div class="dvOut">${sh?'':`<button type="button" data-act="send">${esc(DVM.send)}</button>`}<button type="button" data-act="img">${esc(DVM.image)}</button><button type="button" data-act="pdf">${esc(DVM.pdf)}</button></div>`;
   groups.forEach(g=>{ h+=`<section class="dvGrp ${g.cls}" data-gk="${esc(g.key)}"><h2>${esc(g.title)} <span>${esc(g.its.length===1?DVM.oneItem:dvFmt(DVM.nItems,{n:g.its.length}))}</span></h2><div class="${list?'dvList':'dvGrid'}">${g.its.map(i=>list?dvRow(i):dvCard(i,drag)).join('')}</div></section>`; });
   if(!shown.length&&!(sh&&(sh.loading||sh.missing))) h+=`<div class="dvEmpty">${esc(DV.filt?DVM.emptyFilter:DVM.empty)}</div>`;
@@ -5227,13 +5241,15 @@ function dvKindSelect(btn,id){
     DV.sig=''; if(v!=='__keep') setSub(id,v); else dvRender(); };
   sel.onblur=()=>{ setTimeout(()=>{ if(sel.isConnected){ DV.sig=''; dvRender(); } },150); };
 }
-document.getElementById('dvRoot').addEventListener('click',e=>{
+function dvOnClick(e){
   const a=e.target.closest('[data-act]'); if(!a||e.target.closest('a')) return;
   const card=e.target.closest('.dvc,.dvr'), id=card?card.dataset.id:a.dataset.id, act=a.dataset.act;
   if(act==='me') openMe();
   else if(act==='send') dvSend();
   else if(act==='img'||act==='pdf') dvExport(act);
   else if(act==='board') location.href=cmpBase();
+  else if(act==='view'){ DV.view=a.dataset.v; dvKeep('dvView',DV.view); DV.sig=''; RE(); }
+  else if(act==='filters'){ DV.fopen=!DV.fopen; DV.sig=''; dvRender(); }
   else if(act==='filt'){ DV.filt=a.dataset.v; dvRender(); }
   else if(act==='who'){ DV.who=a.dataset.v; dvKeep('dvWho',DV.who); dvRender(); }
   else if(act==='open') openItem(id);
@@ -5243,10 +5259,11 @@ document.getElementById('dvRoot').addEventListener('click',e=>{
   else if(act==='place') openPlaceDlg(id);
   else if(act==='sub') dvKindSelect(a,id);
   else if(act==='note'){ const t=card.querySelector('.dvNote'); t.hidden=!t.hidden; if(!t.hidden) t.focus(); }
-});
-document.getElementById('dvRoot').addEventListener('change',e=>{
-  if(e.target.classList.contains('dvSort')){ DV.sort=e.target.value; dvKeep('dvSort',DV.sort); e.target.blur(); DV.sig=''; dvRender(); }
-});
+}
+function dvOnSort(e){
+  if(e.target.classList.contains('dvSort')){ DV.sort=e.target.value; dvKeep('dvSort2',DV.sort); e.target.blur(); DV.sig=''; dvRender(); }
+}
+['dvRoot','dvSwitch'].forEach(x=>{ const el=document.getElementById(x); el.addEventListener('click',dvOnClick); el.addEventListener('change',dvOnSort); });
 document.getElementById('dvRoot').addEventListener('focusout',e=>{
   const t=e.target; if(!t.classList.contains('dvNote')) return;
   const id=t.closest('.dvc').dataset.id, v=t.value.trim(); if(((st.s[id]||{}).note||'')===v) return;

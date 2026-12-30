@@ -3,7 +3,7 @@
    Strings come from i18n.py (UI_DV) through __DVMSG__. */
 const DVM=__DVMSG__;
 const DV={view:'cards', sort:'', filt:'', who:'me', sig:'', shared:null, last:null};
-try{ DV.view=localStorage.getItem('dvView')==='list'?'list':'cards'; DV.sort=localStorage.getItem('dvSort')||''; DV.who=localStorage.getItem('dvWho')||'me'; }catch(e){}
+try{ DV.view=localStorage.getItem('dvView')==='list'?'list':'cards'; DV.sort=localStorage.getItem('dvSort2')||''; DV.who=localStorage.getItem('dvWho')||'me'; }catch(e){}
 const DVQ=new URLSearchParams(location.search);
 if(DVQ.get('view')==='list'||DVQ.get('view')==='cards') DV.view=DVQ.get('view');
 /* ?l=<id> is a list that was sent: exactly its groups and items, in the list display */
@@ -21,8 +21,6 @@ let dvDrag=null, dvArm=null, dvMarksMap=new Map();
 
 (function(){
   const sw=document.createElement('div'); sw.id='dvSwitch'; sw.className='dvSwitch'; sw.hidden=true;
-  sw.innerHTML=`<button type="button" data-m="cards">${esc(DVM.cards)}</button><button type="button" data-m="list">${esc(DVM.list)}</button>`;
-  sw.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; DV.view=b.dataset.m; dvKeep('dvView',DV.view); DV.sig=''; RE(); });
   const root=document.createElement('div'); root.id='dvRoot'; root.hidden=true;
   const dock=document.createElement('div'); dock.id='dvDock'; dock.className='dvDock';
   const head=document.getElementById('catHead');
@@ -62,20 +60,16 @@ function dvSetStars(id,n){
 
 /* ---------- sort = grouping ---------- */
 function dvSorts(its){
-  const live=its.filter(i=>!i.hidden), has=f=>live.some(f), out=[['place',DVM.byPlace]];
+  const live=its.filter(i=>!i.hidden), has=f=>live.some(f), out=[['store',DVM.byStore],['place',DVM.byPlace]];
   if(has(i=>i.sub)) out.push(['sub',DVM.bySub]);
-  out.push(['price',DVM.byPrice],['store',DVM.byStore],['stars',DVM.byStars],['status',DVM.byStatus],['order',DVM.byOrder]);
+  out.push(['price',DVM.byPrice],['stars',DVM.byStars],['status',DVM.byStatus],['order',DVM.byOrder]);
   if(has(i=>i.oos)) out.push(['stock',DVM.byStock]);
   if(has(i=>addedTs(i))) out.push(['added',DVM.byAdded]);
   if(has(i=>i.score!=null)) out.push(['score',DVM.byScore]);
   return out;
 }
-function dvDefaultSort(its){
-  const live=its.filter(i=>!i.hidden);
-  if(new Set(live.map(i=>i.sub||'')).size>1) return 'sub';
-  if(new Set(live.map(i=>itemPlaces(i)[0]||'')).size>1) return 'place';
-  return 'price';
-}
+/* 30.12.2026: every category opens grouped by shop */
+function dvDefaultSort(){ return 'store'; }
 function dvSubList(its){
   const out=[]; CATS.filter(c=>selCats.has(c.key)).forEach(c=>(c.subs||[]).forEach(x=>{ if(!out.includes(x)) out.push(x); }));
   its.forEach(i=>{ if(i.sub&&!out.includes(i.sub)) out.push(i.sub); });
@@ -103,7 +97,7 @@ function dvGroups(its,all){
     add('x',DVM.noPrice,its.filter(i=>!i.price),'un');
   } else if(mode==='store'){
     const m=new Map(); its.forEach(i=>{ const k=storeShort(i); if(!m.has(k)) m.set(k,[]); m.get(k).push(i); });
-    [...m].sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0],'he')).forEach(([k,l])=>add(k,k,l));
+    [...m].sort((a,b)=>(a[0]===DVM.noStore)-(b[0]===DVM.noStore)||b[1].length-a[1].length||a[0].localeCompare(b[0],'he')).forEach(([k,l])=>add(k,k,l));
   } else if(mode==='stars'){
     for(let n=5;n>=1;n--) add(String(n),'★'.repeat(n),its.filter(i=>dvStars(i.id)===n));
     add('',DVM.noStars,its.filter(i=>!dvStars(i.id)),'un');
@@ -197,11 +191,13 @@ function dvTitleNow(){ return CATS.filter(c=>selCats.has(c.key)).map(c=>catTitle
 function dvRender(){
   const root=document.getElementById('dvRoot'), sw=document.getElementById('dvSwitch'); if(!root) return;
   sw.hidden=!(dvInCat()&&!DV.shared);
-  sw.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===DV.view)));
   const on=dvActive();
   document.body.classList.toggle('dv-on',on); document.body.classList.toggle('dv-shared',!!DV.shared); root.hidden=!on;
-  if(!on){ root.innerHTML=''; DV.sig=''; return; }
-  if(dvDrag||(root.contains(document.activeElement)&&/^(TEXTAREA|SELECT)$/.test(document.activeElement.tagName))) return;
+  if(!on){ root.innerHTML=''; sw.innerHTML=''; DV.sig=''; document.body.classList.remove('dv-filters'); return; }
+  /* the quick filter bar stays folded until asked for, or while something in it is filtering */
+  const nf=qfOwnIds().length+placef.size+slotf.size+subf.size+(featf?1:0);
+  document.body.classList.toggle('dv-filters',!!DV.fopen||nf>0);
+  if(dvDrag||((root.contains(document.activeElement)||sw.contains(document.activeElement))&&/^(TEXTAREA|SELECT)$/.test(document.activeElement.tagName))) return;
   dvBuildMarks();
   if(!me) DV.who='all';
   const list=DV.view==='list', sh=DV.shared;
@@ -211,24 +207,25 @@ function dvRender(){
     all=groups.flatMap(g=>g.its); live=all;
   } else {
     const base=dvBase(); sorts=dvSorts(base);
-    if(!sorts.some(s=>s[0]===DV.sort)) DV.sort=dvDefaultSort(base);
+    if(!sorts.some(s=>s[0]===DV.sort)) DV.sort=dvDefaultSort();
     all=dvItems(); live=viewMode==='hidden'?all:all.filter(i=>!i.hidden); hid=viewMode==='hidden'?[]:all.filter(i=>i.hidden);
   }
   const shown=sh?all:live.filter(i=>!DV.filt||dvStatus(i.id)===DV.filt);
-  const sig=JSON.stringify([DV.view,sh?[sh.t,sh.loading,sh.missing]:0,DV.sort,DV.filt,DV.who,me&&me.name,[...selCats],all.map(i=>[i.id,i.name,i.price,i.sub,itemPlaces(i),i.hidden?1:0,itemStatus(i),i.oos?1:0,i.img,i.dims,dvVotes(i.id),(me&&st.s[i.id])||0])]);
+  const sig=JSON.stringify([DV.view,nf,!!DV.fopen,sh?[sh.t,sh.loading,sh.missing]:0,DV.sort,DV.filt,DV.who,me&&me.name,[...selCats],all.map(i=>[i.id,i.name,i.price,i.sub,itemPlaces(i),i.hidden?1:0,itemStatus(i),i.oos?1:0,i.img,i.dims,dvVotes(i.id),(me&&st.s[i.id])||0])]);
   if(sig===DV.sig) return; DV.sig=sig;
   if(!sh) groups=dvGroups(shown,dvBase());
   const sortName=(sorts.find(s=>s[0]===DV.sort)||[])[1];
   DV.last={title:sh?sh.t||'':dvTitleNow(), note:sortName?dvFmt(DVM.sortedBy,{s:sortName}):'', groups};
   const drag=!list&&(DV.sort==='place'||DV.sort==='sub');
   const seg=(act,pairs,val)=>`<div class="dvSeg">${pairs.map(([k,l])=>`<button type="button" data-act="${act}" data-v="${k}" aria-pressed="${val===k}">${esc(l)}</button>`).join('')}</div>`;
-  let h=`<div class="dvWho">${me?`${esc(DVM.markingAs)} <b>${esc(me.name)}</b> · <button type="button" class="dvLink" data-act="me">${esc(DVM.changeName)}</button>`:`<button type="button" class="dvLink" data-act="me">${esc(DVM.identify)}</button>`}</div>`;
+  /* the header already says who is marking; only ask when nobody is identified */
+  let h=me?'':`<div class="dvWho"><button type="button" class="dvLink" data-act="me">${esc(DVM.identify)}</button></div>`;
+  sw.innerHTML=sh?'':`${seg('view',[['cards',DVM.cards],['list',DVM.list]],DV.view)}
+      <label class="dvCtl"><span class="dvLbl">${esc(DVM.sortBy)}</span> <select class="dvSort" aria-label="${esc(DVM.sortBy)}">${sorts.map(([k,l])=>`<option value="${k}" ${k===DV.sort?'selected':''}>${esc(l)}</option>`).join('')}</select></label>
+      <div class="dvCtl">${seg('filt',[['',DVM.all],['yes',DVM.onlyBuy],['maybe',DVM.onlyMaybe]],DV.filt)}</div>
+      ${me?`<div class="dvCtl"><span class="dvLbl">${esc(DVM.opinionOf)}</span> ${seg('who',[['me',DVM.mine],['all',DVM.everyone]],DV.who)}</div>`:''}
+      <button type="button" class="dvFbtn" data-act="filters" aria-pressed="${!!DV.fopen||nf>0}">${esc(DVM.filters)}${nf?' ('+nf+')':''}</button>`;
   if(sh) h+=`<div class="dvHead"><h1>${esc(sh.loading?DVM.preparing:sh.missing?DVM.listMissing:sh.t||'')}</h1><button type="button" class="dvLink" data-act="board">${esc(DVM.toBoard)}</button></div>`;
-  else h+=`<div class="dvBar"><span class="dvStat">${esc(dvFmt(DVM.count,{n:shown.length}))} <small>${esc(dvFmt(DVM.opinions,{n:shown.filter(i=>dvVotes(i.id).length).length}))}</small></span>
-      <label class="dvCtl">${esc(DVM.sortBy)} <select class="dvSort">${sorts.map(([k,l])=>`<option value="${k}" ${k===DV.sort?'selected':''}>${esc(l)}</option>`).join('')}</select></label>
-      <div class="dvCtl">${esc(DVM.show)} ${seg('filt',[['',DVM.all],['yes',DVM.onlyBuy],['maybe',DVM.onlyMaybe]],DV.filt)}</div>
-      ${me?`<div class="dvCtl">${esc(DVM.opinionOf)} ${seg('who',[['me',DVM.mine],['all',DVM.everyone]],DV.who)}</div>`:''}
-    </div>`;
   if(list&&shown.length) h+=`<div class="dvOut">${sh?'':`<button type="button" data-act="send">${esc(DVM.send)}</button>`}<button type="button" data-act="img">${esc(DVM.image)}</button><button type="button" data-act="pdf">${esc(DVM.pdf)}</button></div>`;
   groups.forEach(g=>{ h+=`<section class="dvGrp ${g.cls}" data-gk="${esc(g.key)}"><h2>${esc(g.title)} <span>${esc(g.its.length===1?DVM.oneItem:dvFmt(DVM.nItems,{n:g.its.length}))}</span></h2><div class="${list?'dvList':'dvGrid'}">${g.its.map(i=>list?dvRow(i):dvCard(i,drag)).join('')}</div></section>`; });
   if(!shown.length&&!(sh&&(sh.loading||sh.missing))) h+=`<div class="dvEmpty">${esc(DV.filt?DVM.emptyFilter:DVM.empty)}</div>`;
@@ -251,13 +248,15 @@ function dvKindSelect(btn,id){
     DV.sig=''; if(v!=='__keep') setSub(id,v); else dvRender(); };
   sel.onblur=()=>{ setTimeout(()=>{ if(sel.isConnected){ DV.sig=''; dvRender(); } },150); };
 }
-document.getElementById('dvRoot').addEventListener('click',e=>{
+function dvOnClick(e){
   const a=e.target.closest('[data-act]'); if(!a||e.target.closest('a')) return;
   const card=e.target.closest('.dvc,.dvr'), id=card?card.dataset.id:a.dataset.id, act=a.dataset.act;
   if(act==='me') openMe();
   else if(act==='send') dvSend();
   else if(act==='img'||act==='pdf') dvExport(act);
   else if(act==='board') location.href=cmpBase();
+  else if(act==='view'){ DV.view=a.dataset.v; dvKeep('dvView',DV.view); DV.sig=''; RE(); }
+  else if(act==='filters'){ DV.fopen=!DV.fopen; DV.sig=''; dvRender(); }
   else if(act==='filt'){ DV.filt=a.dataset.v; dvRender(); }
   else if(act==='who'){ DV.who=a.dataset.v; dvKeep('dvWho',DV.who); dvRender(); }
   else if(act==='open') openItem(id);
@@ -267,10 +266,11 @@ document.getElementById('dvRoot').addEventListener('click',e=>{
   else if(act==='place') openPlaceDlg(id);
   else if(act==='sub') dvKindSelect(a,id);
   else if(act==='note'){ const t=card.querySelector('.dvNote'); t.hidden=!t.hidden; if(!t.hidden) t.focus(); }
-});
-document.getElementById('dvRoot').addEventListener('change',e=>{
-  if(e.target.classList.contains('dvSort')){ DV.sort=e.target.value; dvKeep('dvSort',DV.sort); e.target.blur(); DV.sig=''; dvRender(); }
-});
+}
+function dvOnSort(e){
+  if(e.target.classList.contains('dvSort')){ DV.sort=e.target.value; dvKeep('dvSort2',DV.sort); e.target.blur(); DV.sig=''; dvRender(); }
+}
+['dvRoot','dvSwitch'].forEach(x=>{ const el=document.getElementById(x); el.addEventListener('click',dvOnClick); el.addEventListener('change',dvOnSort); });
 document.getElementById('dvRoot').addEventListener('focusout',e=>{
   const t=e.target; if(!t.classList.contains('dvNote')) return;
   const id=t.closest('.dvc').dataset.id, v=t.value.trim(); if(((st.s[id]||{}).note||'')===v) return;
