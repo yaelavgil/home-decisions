@@ -3,7 +3,7 @@
 
     python3 refresh/enrich_links.py            list the waiting cards
     python3 refresh/enrich_links.py apply ID details.json
-        details.json: {"name", "price", "desc", "dims", "sub", "store", "tags": [], "images": ["https://…"]}
+        details.json: {"name", "price", "desc", "dims", "sub", "store", "orderBy", "tags": [], "images": ["https://…"]}
         Downloads the pictures into img/, writes the details onto the card and clears the waiting mark.
         Commit and push img/ afterwards, or the board shows broken pictures.
 """
@@ -55,7 +55,7 @@ def apply(item_id, details_file):
         sys.exit(f"no such card: {item_id}")
     with open(details_file, encoding="utf-8") as f:
         new = json.load(f)
-    patch = {k: new[k] for k in ("name", "price", "desc", "dims", "sub", "store") if new.get(k) not in (None, "")}
+    patch = {k: new[k] for k in ("name", "price", "desc", "dims", "sub", "store", "orderBy") if new.get(k) not in (None, "")}
     imgs = [p for n, u in enumerate((new.get("images") or [])[:MAX_IMAGES], 1) if (p := download(u, item_id, n))]
     if imgs:
         patch.update(img=imgs[0], imgs=imgs)

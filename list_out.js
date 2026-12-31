@@ -57,7 +57,7 @@ function dvDraw(model,blocks,h,first,imgs,fam){
     const name=dvWrap(x,(it.pick?'⭐ ':'')+tt[0],tr-DVPAD-220,2); name.forEach((l,k)=>text(l,tr,top+32+k*36,30,700,'#2b2520'));
     let y=top+32+name.length*36;
     if(tt[1]){ x.font=`400 22px ${fam}`; text(dvWrap(x,tt[1],tr-DVPAD-220,1)[0],tr,y,22,400,'#6b625a'); y+=32; }
-    const meta=[storeShort(it),{yes:'🛒 '+DVM.buy,maybe:'🤔 '+DVM.maybe,no:'🙅 '+DVM.no}[mark]||'',stars?'★'.repeat(stars):'',itemStatus(it)==='ordered'?DVM.stOrdered:'',it.oos?DVM.outStock:''].filter(Boolean).join('  ·  ');
+    const meta=[storeShort(it),{yes:'🛒 '+DVM.buy,maybe:'🤔 '+DVM.maybe,no:'🙅 '+DVM.no}[mark]||'',stars?'★'.repeat(stars):'',itemStatus(it)==='ordered'?DVM.stOrdered:'',it.oos?DVM.outStock:'',...xtPlain(it)].filter(Boolean).join('  ·  ');
     text(meta,tr,Math.max(y+4,top+132),23,600,'#8a4f2c');
     text(it.price?nis(it.price):DVM.noPriceCard,DVPAD,top+32,it.price?32:22,800,'#2b2520','left');
     x.fillStyle='#e6dfd3'; x.fillRect(DVPAD,b.y+DVROW-2,DVW-2*DVPAD,2);

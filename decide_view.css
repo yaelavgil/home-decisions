@@ -134,3 +134,15 @@ body.dv-on #catHead .chDesc{margin:0;order:1}
 body.dv-on #catHead .caRow{order:2;margin-inline-start:auto;width:auto;gap:8px}
 body.dv-on #catHead :is(.chPl,.chDet){order:3;flex-basis:100%}
 @media (max-width:640px){ .dvSwitch{position:static;gap:8px} .dvFbtn{margin-inline-start:0} .dvSwitch .dvLbl{display:none} .dvSwitch .dvSeg button{padding:5px 10px} .dvSwitch .dvSort{padding:5px 8px} }
+
+/* item extras (item_features.js) */
+.xtChips{display:flex;flex-wrap:wrap;gap:6px}
+.xtChips:empty{display:none}
+.xtChip{display:inline-block;font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 10px;line-height:1.5}
+.xtChip.ok{background:#e4f0ea;color:#1f3d36}
+.xtChip.soon{background:#fde8e3;color:#a4351f}
+.xtChip.late{background:#a4351f;color:#fff}
+.xtField{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13.5px}
+.xtField input{font:inherit;padding:5px 9px;border-radius:9px;border:1px solid #d8d2c6;background:#fff;color:inherit}
+.xtField small{color:#6b625a}
+.xtRow{flex-wrap:wrap}

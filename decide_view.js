@@ -66,6 +66,7 @@ function dvSorts(its){
   if(has(i=>i.oos)) out.push(['stock',DVM.byStock]);
   if(has(i=>addedTs(i))) out.push(['added',DVM.byAdded]);
   if(has(i=>i.score!=null)) out.push(['score',DVM.byScore]);
+  out.push(...xtSorts(live));
   return out;
 }
 /* 30.12.2026: every category opens grouped by shop */
@@ -113,6 +114,8 @@ function dvGroups(its,all){
   } else if(mode==='added'){
     const day=86400000, age=i=>addedTs(i)?(Date.now()-addedTs(i))/day:1e9;
     add('w',DVM.week,its.filter(i=>age(i)<=7)); add('m',DVM.month,its.filter(i=>age(i)>7&&age(i)<=30)); add('o',DVM.older,its.filter(i=>age(i)>30));
+  } else if(mode.startsWith('xt:')){
+    (xtGroups(mode,its)||[]).forEach(([k,title,list])=>add(k,title,list,k?'':'un'));
   } else if(mode==='score'){
     const m=new Map(); its.forEach(i=>{ const b=scoreBand(i); if(!m.has(b.k)) m.set(b.k,{o:b.o,l:[]}); m.get(b.k).l.push(i); });
     [...m].sort((a,b)=>a[1].o-b[1].o).forEach(([k,v])=>add(k,k,v.l));
@@ -155,6 +158,7 @@ function dvCard(it,drag){
       ${badge?`<div class="dvState ${stt}">${esc(badge)}</div>`:''}
       ${price}
       ${dims?`<div class="dvDims">📐 ${esc(dims)}</div>`:''}
+      <div class="xtChips">${xtChipsHTML(it)}</div>
       <div class="dvStars">${[1,2,3,4,5].map(n=>`<button type="button" data-act="star" data-n="${n}" class="${n<=(mine.h||0)?'on':''}" aria-label="${n}">★</button>`).join('')}<span>${esc(rated.length?dvFmt(DVM.avg,{a:avg.toFixed(1).replace(/\.0$/,''),n:rated.length}):DVM.noRating)}</span></div>
       <div class="dvSts">${[['yes','🛒',DVM.buy],['maybe','🤔',DVM.maybe],['no','🙅',DVM.no]].map(([k,ic,l])=>`<button type="button" data-act="mark" data-v="${k}" class="${k}" aria-pressed="${ms===k}"><span>${ic}</span>${esc(l)}</button>`).join('')}</div>
       ${tags(DVM.rooms,'pl',places,'place',DVM.addRoom)}
@@ -177,7 +181,7 @@ function dvRow(it){
     <div class="dvrMain">
       <button type="button" class="dvrName" data-act="open">${it.pick?'⭐ ':''}${esc(tt[0])}</button>
       ${tt[1]?`<div class="dvRest">${esc(tt[1])}</div>`:''}
-      <div class="dvrMeta"><b>${it.price?nis(it.price):esc(DVM.noPriceCard)}</b>${dvStoreTag(it)}${badge?`<span class="dvState ${stt}">${esc(badge)}</span>`:''}${it.oos?`<span class="dvrOos">${esc(DVM.outStock)}</span>`:''}</div>
+      <div class="dvrMeta"><b>${it.price?nis(it.price):esc(DVM.noPriceCard)}</b>${dvStoreTag(it)}${badge?`<span class="dvState ${stt}">${esc(badge)}</span>`:''}${it.oos?`<span class="dvrOos">${esc(DVM.outStock)}</span>`:''}${xtChipsHTML(it)}</div>
     </div>
     <div class="dvrActs">
       <div class="dvSts">${[['yes','🛒',DVM.buy],['maybe','🤔',DVM.maybe],['no','🙅',DVM.no]].map(([k,ic,l])=>`<button type="button" data-act="mark" data-v="${k}" class="${k}" aria-pressed="${ms===k}" title="${esc(l)}" aria-label="${esc(l)}">${ic}</button>`).join('')}</div>
@@ -214,7 +218,7 @@ function dvRender(){
     all=dvItems(); live=viewMode==='hidden'?all:all.filter(i=>!i.hidden); hid=viewMode==='hidden'?[]:all.filter(i=>i.hidden);
   }
   const shown=sh?all:live.filter(i=>!DV.filt||dvStatus(i.id)===DV.filt);
-  const sig=JSON.stringify([DV.view,nf,!!DV.fopen,sh?[sh.t,sh.loading,sh.missing]:0,DV.sort,DV.filt,DV.who,me&&me.name,[...selCats],all.map(i=>[i.id,i.name,i.price,i.sub,itemPlaces(i),i.hidden?1:0,itemStatus(i),i.oos?1:0,i.img,i.dims,dvVotes(i.id),(me&&st.s[i.id])||0])]);
+  const sig=JSON.stringify([DV.view,nf,!!DV.fopen,sh?[sh.t,sh.loading,sh.missing]:0,DV.sort,DV.filt,DV.who,me&&me.name,[...selCats],all.map(i=>[i.id,i.name,i.price,i.sub,itemPlaces(i),i.hidden?1:0,itemStatus(i),i.oos?1:0,i.img,i.dims,xtSig(i),dvVotes(i.id),(me&&st.s[i.id])||0])]);
   if(sig===DV.sig) return; DV.sig=sig;
   if(!sh) groups=dvGroups(shown,dvBase());
   const sortName=(sorts.find(s=>s[0]===DV.sort)||[])[1];

@@ -1564,7 +1564,7 @@ for _d in DATA:
 CATS=[{"key":"all","label":"הכול","icon":"✦","slug":"all"},
       {"key":t(i18n.CATEGORY_PRAGUE_LABEL),"label":t(i18n.CATEGORY_PRAGUE_LABEL),"desc":t(i18n.CATEGORY_PRAGUE_DESC),"icon":"🧳","slug":"prague",
        "group":t(i18n.UI_ABROAD_GROUP),"multi":True,"offBudget":True,"defSort":"sub","sortName":t(i18n.PRAGUE_SORT_WHO),
-       "subs":[t(x) for x in (i18n.PRAGUE_SUB_ME,i18n.PRAGUE_SUB_LILI,i18n.PRAGUE_SUB_GUR,i18n.PRAGUE_SUB_DANNY,i18n.PRAGUE_SUB_HOME)]},
+       "subs":[t(x) for x in (i18n.PRAGUE_SUB_ME,i18n.PRAGUE_SUB_SOCKS,i18n.PRAGUE_SUB_LILI,i18n.PRAGUE_SUB_GUR,i18n.PRAGUE_SUB_DANNY,i18n.PRAGUE_SUB_HOME)]},
       {"key":"תאורה","label":"תאורה","icon":"💡","slug":"lighting"},
       {"key":"צבעים","label":"צבעים","icon":"🎨","slug":"colors"},
       {"key":"ידיות","label":"ידיות","icon":"🔩","slug":"handles"},
@@ -3262,6 +3262,7 @@ __CAT_CSS__
             <label style="flex:1;min-width:0">קטגוריה<select id="a_sec" onchange="addToggle()" style="width:100%;min-width:0"></select></label>
           </div>
           <label id="a_subWrap" hidden><span id="a_subLab"></span><select id="a_sub" style="width:100%;min-width:0"></select></label>
+          <div id="a_extras"></div>
         </div>
       </div>
       <div id="a_prodFields">
@@ -3930,6 +3931,7 @@ function openCatSettings(key){
   <div class="csf"><label>מיקומים אפשריים</label><div class="csPl">${placesList().map(pl=>`<label class="nm"><input type="checkbox" class="csPlc" value="${esc(pl.n)}" ${(c.places||[]).includes(pl.n)?'checked':''}> ${esc(pl.n)}</label>`).join('')}</div></div>
   <div class="csf"><label>פרטים נוספים (נפתח בלחיצה) <textarea id="csDetails" rows="3" style="width:420px">${esc(c.details||'')}</textarea></label></div>
   <div class="csf"><label>נושא (קבוצה בתפריט) <input id="csGroup" list="csGroups" value="${esc(c.group||'')}" style="width:200px"><datalist id="csGroups">${GROUP_ORDER.map(g=>`<option value="${esc(g)}">`).join('')}</datalist></label><label>תתי־נושאים (מופרדים בפסיק) <input id="csSubs" value="${esc((c.subs||[]).join(', '))}" style="width:300px"></label></div>
+  ${xtCatFieldsHTML(c)}
   <div class="csf"><label>יעד קנייה <input type="date" id="csDue" value="${esc(c.due||'')}"></label><label><input type="checkbox" id="csWish" ${c.wishlist&&!c.due?'checked':''}> Wishlist (בלי תאריך)</label></div>
   <h4>🔎 פרמטרים לחיפוש מוצרים בקטגוריה</h4>
   <p class="docnote">שינוי כאן מציע חיפוש מחדש: Claude יחפש פריטים שמתאימים להגדרות החדשות ויציע להוסיף או להחליף.</p>
@@ -3959,7 +3961,7 @@ function saveCatSettings(forceSearch){
   const due=document.getElementById('csDue').value||null, wish=document.getElementById('csWish').checked&&!due;
   const cl=document.getElementById('csClosed').value;
   const oldSearch=normSearch((CATS.find(x=>x.key===key)||{}).search), newSearch=normSearch(readSearchForm());
-  setCatMeta(key,{desc:document.getElementById('csDesc').value.trim()||null,details:document.getElementById('csDetails').value.trim()||null,places:[...document.querySelectorAll('.csPlc:checked')].map(x=>x.value),label:document.getElementById('csLabel').value.trim()||undefined,icon:document.getElementById('csIcon').value.trim()||undefined,due,wishlist:wish,perms,multi:document.getElementById('csMulti').checked,closed:cl==='closed'?true:(cl==='open'?false:null),search:newSearch,group:document.getElementById('csGroup').value.trim()||undefined,subs:document.getElementById('csSubs').value.split(',').map(x=>x.trim()).filter(Boolean)});
+  setCatMeta(key,{...xtCatRead(),desc:document.getElementById('csDesc').value.trim()||null,details:document.getElementById('csDetails').value.trim()||null,places:[...document.querySelectorAll('.csPlc:checked')].map(x=>x.value),label:document.getElementById('csLabel').value.trim()||undefined,icon:document.getElementById('csIcon').value.trim()||undefined,due,wishlist:wish,perms,multi:document.getElementById('csMulti').checked,closed:cl==='closed'?true:(cl==='open'?false:null),search:newSearch,group:document.getElementById('csGroup').value.trim()||undefined,subs:document.getElementById('csSubs').value.split(',').map(x=>x.trim()).filter(Boolean)});
   document.getElementById('catSetDlg').close();
   if(forceSearch===true) askResearch(key,oldSearch,newSearch,true);
   else if(JSON.stringify(oldSearch)!==JSON.stringify(newSearch)) askResearch(key,oldSearch,newSearch,false);
@@ -4854,6 +4856,7 @@ function buildDetailSections(cl,it,id){
       ?'<select onchange="setSub(\''+id+'\',this.value)"><option value="">— לא משויך</option>'+cc.subs.map(x=>'<option'+(it.sub===x?' selected':'')+'>'+esc(x)+'</option>').join('')+'</select><button type="button" class="docBtn" title="ניהול סוגים" onclick="openSubMgr(\''+esc(it.cat)+'\')">✎</button>'
       :'<button type="button" class="docBtn" onclick="openSubMgr(\''+esc(it.cat)+'\')">＋ הוספת סוג</button>');
     secs.appendChild(tr); }
+  secs.appendChild(xtSection(it));
   secs.appendChild(isecText(id,'desc','📝','הערה',{ph:'אין עדיין הערה — לחצי להוספה',rows:6}));
   secs.appendChild(isecText(id,'dims','📐','מידות',{raw:i=>dimsOf(i)||'',ph:'מידות לא צוינו — לחצי להוספה',rows:2}));
   secs.appendChild(isecText(id,'loc','📍','פירוט מיקום',{raw:i=>i.loc||'',view:i=>locText(i),ph:'אין פירוט — לחצי להוספה (למשל: 2 יח׳, מעל הכיור)',rows:3}));
@@ -5129,7 +5132,7 @@ function cardEl(it){
   const _np=nameParts(it.name), _nh=_np[1]?`<span class="nm1">${_np[0]}</span><span class="nm2">${_np[1]}</span>`:it.name;
   const nameEl=it.link?`<a class="name" href="${it.link}" target="_blank" rel="noopener" title="${_tt}">${_nh}</a>`:`<span class="name" title="${_tt}">${_nh}</span>`;
   const sub=it.type==='color'?`<div class="code">${it.code||''}</div>`
-    :(it.price!=null?`<div class="priceRow"><div class="price">${nis(it.price)}</div></div>${storeLine(it)}${chkRow(it)}`:it.priceOnRequest?`<div class="price muted">__T_PRICE_ON_REQUEST__</div>${storeLine(it)}`:(it.cat==='מתנות לחנוכה'?'':`<div class="price muted">המחיר בחשבון שלך בחנות</div>`))+dimsRow(it)+pairChip(it)+featChips(it)+useLabel(it);
+    :(it.price!=null?`<div class="priceRow"><div class="price">${nis(it.price)}</div></div>${storeLine(it)}${chkRow(it)}`:it.priceOnRequest?`<div class="price muted">__T_PRICE_ON_REQUEST__</div>${storeLine(it)}`:(it.cat==='מתנות לחנוכה'?'':`<div class="price muted">המחיר בחשבון שלך בחנות</div>`))+dimsRow(it)+xtChipsHTML(it)+pairChip(it)+featChips(it)+useLabel(it);
   const featRow=(it.featTags||[]).length?`<div class="featBadges">${(it.featTags||[]).map(t=>`<span class="featBadge${String(t).startsWith('🎁')?' credit':''}">${t}</span>`).join('')}</div>`:'';
   /* באנר הקטלוג: .featBadges מוסתר לגמרי בתצוגת הרשת, ולכן הסימון לא נראה שם בכלל.
      זאת רצועה נפרדת בראש הכרטיס, שמוצגת בכל התצוגות. */
@@ -5770,7 +5773,7 @@ function openAdd(){
   ['a_name','a_price','a_img','a_url','a_zap','a_code','a_secNew'].forEach(id=>document.getElementById(id).value='');
   document.getElementById('a_type').value='product'; document.getElementById('a_hex').value='#c8bdae';
   document.getElementById('a_secIcon').value='📌'; setFetchStatus(''); updateImgPreview();
-  addToggle(); document.getElementById('addDlg').showModal();
+  xtFill(null); addToggle(); document.getElementById('addDlg').showModal();
 }
 function fillSubSel(key){ const s=document.getElementById('a_sub'); const c=CATS.find(x=>x.key===key); const subs=(c&&Array.isArray(c.subs))?c.subs:[];
   const cur=byId[window._editId]||{}; const keep=s.dataset.cat===key?s.value:(cur.cat===key?(cur.sub||''):'');
@@ -5791,7 +5794,7 @@ function editItem(id){ const it=byId[id]; if(!it)return; openAdd();
     a_tagState=(it.tags||[]).map(t=>({t,f:(it.featTags||[]).includes(t)})); renderTagChips();
     updateImgPreview(); }
   document.getElementById('a_sub').dataset.cat='';
-  addToggle();
+  addToggle(); xtFill(it);
 }
 function submitAdd(){
   const gv=id=>document.getElementById(id).value.trim();
@@ -5814,8 +5817,8 @@ function submitAdd(){
       if(dup){ alert('⚠️ הדגם '+k+' כבר קיים בלוח: "'+dup.name+'".\nכדי לשנות מחיר/קישור — לחצו ✎ על הכרטיס הקיים במקום להוסיף כפול.'); return; } }
   }
   const subShown=!document.getElementById('a_subWrap').hidden, subVal=subShown?document.getElementById('a_sub').value:'';
-  const cur=editId?byId[editId]:null;
-  if(cur&&type==='product'&&(cur.type||'product')==='product'&&name===String(cur.name||'').trim()
+  const cur=editId?byId[editId]:null, extras=xtRead();
+  if(cur&&type==='product'&&xtSame(extras,cur)&&(cur.type||'product')==='product'&&name===String(cur.name||'').trim()
      &&gv('a_price')===(cur.price!=null?String(cur.price):'')&&gv('a_img')===String(cur.img||'').trim()&&gv('a_url')===String(cur.link||'').trim()
      &&gv('a_zap')===String(cur.zap||'').trim()&&JSON.stringify(a_tagState.map(x=>x.t))===JSON.stringify(cur.tags||[])
      &&JSON.stringify(a_tagState.filter(x=>x.f).map(x=>x.t))===JSON.stringify((cur.featTags||[]).filter(x=>(cur.tags||[]).includes(x)))){
@@ -5828,6 +5831,7 @@ function submitAdd(){
   const it={...base,cat:secKey,type:type,name:name,link:type==='product'?gv('a_url'):(base.link||'')};
   if(subShown) it.sub=subVal; else if(editId&&secKey!==base.cat) it.sub='';
   if(pending){ it.pending=true; it.addedAt=Date.now(); } else if(editId) delete it.pending;
+  xtApply(it,extras);
   if(type==='color'){it.hex=document.getElementById('a_hex').value;const cd=gv('a_code');it.code=cd||undefined;it.price=null;if(!it.tags)it.tags=[];}
   else{const p=gv('a_price');it.price=p?Number(p):null;it.img=gv('a_img')||'';
     it.tags=a_tagState.map(t=>t.t); it.featTags=a_tagState.filter(t=>t.f).map(t=>t.t);
@@ -7362,7 +7366,7 @@ print("refresh overlay:",_apply_checks(DATA),"items")
 _dv=lambda f:open(os.path.join(REPO,f),encoding="utf-8").read()
 _cp=os.path.join(REPO,"refresh","coupons.json")
 _coupons={h:v["items"] for h,v in json.load(open(_cp,encoding="utf-8")).items() if v.get("items")} if os.path.exists(_cp) else {}
-out=(tpl.replace("__CAT_CSS__",_dv("cat_actions.css")).replace("__CAT_JS__",_dv("cat_actions.js"))
+out=(tpl.replace("__CAT_CSS__",_dv("cat_actions.css")).replace("__CAT_JS__",_dv("cat_actions.js")+"\nconst FTM="+json.dumps({k:t(v) for k,v in i18n.UI_EXTRAS.items()},ensure_ascii=False)+";\n"+_dv("item_features.js"))
         .replace("__CATMSG__",json.dumps({k:t(v) for k,v in i18n.UI_CAT.items()},ensure_ascii=False))
         .replace("__COUPONS__",json.dumps(_coupons,ensure_ascii=False).replace("<","\\u003c"))
         .replace("__DV_CSS__",_dv("decide_view.css")).replace("__DV_JS__",_dv("decide_view.js")+"\n"+_dv("list_out.js"))
