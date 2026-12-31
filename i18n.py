@@ -222,6 +222,21 @@ UI_DV_NO_IMAGES = "ui.dv.noImages"
 UI_DV_OUT_TITLE = "ui.dv.outTitle"
 UI_DV_PAGES = "ui.dv.pages"
 UI_DV_OUT_FAIL = "ui.dv.outFail"
+CATEGORY_PRAGUE_LABEL = "category.prague.label"
+CATEGORY_PRAGUE_DESC = "category.prague.desc"
+UI_ABROAD_GROUP = "ui.group.abroad"
+PRAGUE_SUB_ME = "prague.sub.me"
+PRAGUE_SUB_LILI = "prague.sub.lili"
+PRAGUE_SUB_GUR = "prague.sub.gur"
+PRAGUE_SUB_DANNY = "prague.sub.danny"
+PRAGUE_SUB_HOME = "prague.sub.home"
+UI_ADD_BY_LINK = "ui.add.byLink"
+UI_ADD_PENDING_NAME = "ui.add.pendingName"
+UI_ADD_PENDING_TAG = "ui.add.pendingTag"
+UI_ADD_LINK_ENOUGH = "ui.add.linkEnough"
+UI_ADD_DUP_LINK = "ui.add.dupLink"
+UI_ADD = {"dupLink": UI_ADD_DUP_LINK, "addByLink": UI_ADD_BY_LINK, "pendingName": UI_ADD_PENDING_NAME, "pendingTag": UI_ADD_PENDING_TAG, "linkEnough": UI_ADD_LINK_ENOUGH}
+
 UI_DV = {"maskedN": UI_DV_MASKED_N, "showAll": UI_DV_SHOW_ALL, "filters": UI_DV_FILTERS, "send": UI_DV_SEND, "image": UI_DV_IMAGE, "pdf": UI_DV_PDF, "preparing": UI_DV_PREPARING, "share": UI_DV_SHARE, "download": UI_DV_DOWNLOAD, "copy": UI_DV_COPY, "copied": UI_DV_COPIED, "sendTitle": UI_DV_SEND_TITLE, "sendNote": UI_DV_SEND_NOTE, "sendFail": UI_DV_SEND_FAIL, "sortedBy": UI_DV_SORTED_BY, "toBoard": UI_DV_TO_BOARD, "listMissing": UI_DV_LIST_MISSING, "noImages": UI_DV_NO_IMAGES, "outTitle": UI_DV_OUT_TITLE, "pages": UI_DV_PAGES, "outFail": UI_DV_OUT_FAIL, "list": UI_DV_LIST, "cards": UI_DV_CARDS, "sortBy": UI_DV_SORT_BY, "byPlace": UI_DV_BY_PLACE, "bySub": UI_DV_BY_SUB, "byPrice": UI_DV_BY_PRICE, "byStore": UI_DV_BY_STORE, "byStars": UI_DV_BY_STARS, "byStatus": UI_DV_BY_STATUS, "byOrder": UI_DV_BY_ORDER, "byStock": UI_DV_BY_STOCK, "byAdded": UI_DV_BY_ADDED, "byScore": UI_DV_BY_SCORE, "noPlace": UI_DV_NO_PLACE, "noSub": UI_DV_NO_SUB, "noStore": UI_DV_NO_STORE, "noStars": UI_DV_NO_STARS, "noPrice": UI_DV_NO_PRICE, "noPriceCard": UI_DV_NO_PRICE_CARD, "priceLow": UI_DV_PRICE_LOW, "priceMid": UI_DV_PRICE_MID, "priceHigh": UI_DV_PRICE_HIGH, "gBuy": UI_DV_G_BUY, "gMaybe": UI_DV_G_MAYBE, "gNo": UI_DV_G_NO, "gUndecided": UI_DV_G_UNDECIDED, "stChosen": UI_DV_ST_CHOSEN, "stDiscuss": UI_DV_ST_DISCUSS, "stOrdered": UI_DV_ST_ORDERED, "stRejected": UI_DV_ST_REJECTED, "inStock": UI_DV_IN_STOCK, "outStock": UI_DV_OUT_STOCK, "week": UI_DV_WEEK, "month": UI_DV_MONTH, "older": UI_DV_OLDER, "buy": UI_DV_BUY, "maybe": UI_DV_MAYBE, "no": UI_DV_NO, "rooms": UI_DV_ROOMS, "kind": UI_DV_KIND, "addRoom": UI_DV_ADD_ROOM, "addKind": UI_DV_ADD_KIND, "more": UI_DV_MORE, "pickKind": UI_DV_PICK_KIND, "newKind": UI_DV_NEW_KIND, "newKindAsk": UI_DV_NEW_KIND_ASK, "who": UI_DV_WHO, "avg": UI_DV_AVG, "noRating": UI_DV_NO_RATING, "productPage": UI_DV_PRODUCT_PAGE, "details": UI_DV_DETAILS, "addNote": UI_DV_ADD_NOTE, "editNote": UI_DV_EDIT_NOTE, "notePh": UI_DV_NOTE_PH, "drag": UI_DV_DRAG, "hide": UI_DV_HIDE, "buyAt": UI_DV_BUY_AT, "markingAs": UI_DV_MARKING_AS, "changeName": UI_DV_CHANGE_NAME, "identify": UI_DV_IDENTIFY, "count": UI_DV_COUNT, "opinions": UI_DV_OPINIONS, "show": UI_DV_SHOW, "all": UI_DV_ALL, "onlyBuy": UI_DV_ONLY_BUY, "onlyMaybe": UI_DV_ONLY_MAYBE, "opinionOf": UI_DV_OPINION_OF, "mine": UI_DV_MINE, "everyone": UI_DV_EVERYONE, "nItems": UI_DV_N_ITEMS, "oneItem": UI_DV_ONE_ITEM, "emptyFilter": UI_DV_EMPTY_FILTER, "empty": UI_DV_EMPTY, "hiddenN": UI_DV_HIDDEN_N, "hiddenOne": UI_DV_HIDDEN_ONE, "restore": UI_DV_RESTORE, "dropRoom": UI_DV_DROP_ROOM, "dropKind": UI_DV_DROP_KIND, "dropOut": UI_DV_DROP_OUT, "saved": UI_DV_SAVED}
 
 # 29.12.2026: category header actions (cat_actions.js)
@@ -456,6 +471,19 @@ MESSAGES = {
         UI_DV_EMPTY: 'אין פריטים להצגה.',
         UI_DV_MASKED_N: '{n} פריטים מוסתרים בגלל חיפוש או סינון.',
         UI_DV_SHOW_ALL: 'להציג את כולם',
+        CATEGORY_PRAGUE_LABEL: 'הזמנות לפראג',
+        CATEGORY_PRAGUE_DESC: 'להזמין כך שיגיע לפראג עד 7.1',
+        UI_ABROAD_GROUP: 'הזמנות מחו״ל',
+        PRAGUE_SUB_ME: 'לי',
+        PRAGUE_SUB_LILI: 'לילי',
+        PRAGUE_SUB_GUR: 'גור',
+        PRAGUE_SUB_DANNY: 'דני',
+        PRAGUE_SUB_HOME: 'לבית',
+        UI_ADD_BY_LINK: 'הוספה מקישור',
+        UI_ADD_DUP_LINK: '⚠️ הקישור הזה כבר בלוח: {name}',
+        UI_ADD_PENDING_NAME: 'ממתין לפרטים · {store}',
+        UI_ADD_PENDING_TAG: '⏳ ממתין לפרטים',
+        UI_ADD_LINK_ENOUGH: 'מספיק להדביק קישור וללחוץ ״הוסף״. שם, מחיר ותמונות יושלמו מהאתר.',
         UI_DV_HIDDEN_N: 'הוסתרו: {n} פריטים (אפשר להחזיר)',
         UI_DV_HIDDEN_ONE: 'הוסתר: פריט אחד (אפשר להחזיר)',
         UI_DV_RESTORE: 'להחזיר',

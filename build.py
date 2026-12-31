@@ -1562,6 +1562,9 @@ for _d in DATA:
     if _d["id"] in _ITEMSUB and not _d.get("sub"): _d["sub"]=_ITEMSUB[_d["id"]]
 
 CATS=[{"key":"all","label":"הכול","icon":"✦","slug":"all"},
+      {"key":t(i18n.CATEGORY_PRAGUE_LABEL),"label":t(i18n.CATEGORY_PRAGUE_LABEL),"desc":t(i18n.CATEGORY_PRAGUE_DESC),"icon":"🧳","slug":"prague",
+       "group":t(i18n.UI_ABROAD_GROUP),"multi":True,"offBudget":True,
+       "subs":[t(x) for x in (i18n.PRAGUE_SUB_ME,i18n.PRAGUE_SUB_LILI,i18n.PRAGUE_SUB_GUR,i18n.PRAGUE_SUB_DANNY,i18n.PRAGUE_SUB_HOME)]},
       {"key":"תאורה","label":"תאורה","icon":"💡","slug":"lighting"},
       {"key":"צבעים","label":"צבעים","icon":"🎨","slug":"colors"},
       {"key":"ידיות","label":"ידיות","icon":"🔩","slug":"handles"},
@@ -2576,7 +2579,9 @@ header h1{font-size:clamp(18px,3vw,23px);white-space:nowrap}
 .qfabs{position:fixed;inset-inline-end:14px;inset-block-end:calc(14px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 .qfab{border:0;cursor:pointer;font:inherit;font-weight:800;border-radius:999px;box-shadow:0 10px 24px -8px rgba(60,40,10,.55);transition:transform .15s}
 .qfab:active{transform:scale(.95)}
-.qfab.add{width:46px;height:46px;font-size:24px;line-height:1;background:var(--paper);color:var(--brass-d);border:1.5px solid var(--brass)}
+.qfab.add{display:flex;align-items:center;gap:8px;height:64px;padding:0 22px 0 26px;background:#1f3d36;color:#fff;font-size:16px;box-shadow:0 14px 30px -10px rgba(10,30,25,.6)}
+.qfab.add b{font-size:36px;font-weight:500;line-height:1}
+@media(max-width:560px){.qfab.add{width:64px;padding:0;justify-content:center}.qfab.add span{display:none}}
 .qfab.cart{padding:12px 18px;font-size:14.5px;background:linear-gradient(180deg,#bf9760,var(--brass-d));color:#fff}
 @media(max-width:560px){.qfab.cart .t{display:none}.qfab.cart{padding:13px 15px;font-size:18px}.hright .whoami{max-width:96px}}
 
@@ -3059,7 +3064,7 @@ __CAT_CSS__
   <div class="summ" id="summ"></div>
 </div>
 
-<div class="qfabs"><button class="qfab add" onclick="openAdd()" title="הוסף פריט" aria-label="הוסף פריט">＋</button><button class="qfab cart" onclick="openCart()" title="עגלה / הזמנה">🛒 <span class="t">עגלה</span></button></div>
+<div class="qfabs"><button class="qfab add" onclick="openAdd()" title="__ADDBYLINK__" aria-label="__ADDBYLINK__"><b aria-hidden="true">＋</b><span>__ADDBYLINK__</span></button><button class="qfab cart" onclick="openCart()" title="עגלה / הזמנה">🛒 <span class="t">עגלה</span></button></div>
 <div class="catHead" id="catHead" style="display:none"></div>
 <div class="catStrip" id="catStrip" style="display:none"></div>
 <div class="subRow" id="subRow" style="display:none"></div>
@@ -3235,6 +3240,7 @@ __CAT_CSS__
 
     <div id="a_prodFields2">
     <div class="addStep">
+      <p class="tip" style="margin:0 0 8px">__LINKENOUGH__</p>
       <div class="addStepTitle"><span class="addStepNum">1</span> הדביקו קישור למוצר</div>
       <input id="a_url" type="url" placeholder="https://… כתובת עמוד המוצר, מכל חנות" dir="ltr" oninput="onUrlInput()" onpaste="setTimeout(onUrlInput,30)">
       <div id="a_fstatus" class="fstatus"></div>
@@ -3708,7 +3714,7 @@ function receiptState(it){
   if(docsList('store_'+guessStore(it)).length) return 'part';
   return 'no';
 }
-function spendItems(){ return ITEMS.filter(i=>i.ordered&&!i.hidden).sort((a,b)=>(b.orderedAt||0)-(a.orderedAt||0)); }
+function spendItems(){ return ITEMS.filter(i=>i.ordered&&!i.hidden&&!(CATS.find(c=>c.key===i.cat)||{}).offBudget).sort((a,b)=>(b.orderedAt||0)-(a.orderedAt||0)); }
 function spendTotals(){ const L=spendItems(); let tot=0,undated=0,noRc=0; L.forEach(i=>{ tot+=lineTotal(i); if(!i.orderedAt) undated++; if(receiptState(i)==='no') noRc++; }); return {L,tot,undated,noRc}; }
 function updateSpendChip(){ const el=document.getElementById('spendTot'); if(!el) return; const t=spendTotals(); el.textContent=nis(t.tot); const e2=document.getElementById('spendTot2'); if(e2) e2.textContent=nis(t.tot); const sb=document.getElementById('spendSub'); if(sb) sb.textContent=t.L.length+' הזמנות'+((t.undated||t.noRc)?' · ⚠ '+(t.noRc)+' בלי אסמכתא':'');
   const chip=document.getElementById('spendChip'); if(chip) chip.title='סך ההוצאות על הלבשת הבית והחצר: '+t.L.length+' הזמנות'+(t.undated?' · '+t.undated+' בלי תאריך':'')+(t.noRc?' · '+t.noRc+' בלי אסמכתא':''); }
@@ -5790,7 +5796,9 @@ function editItem(id){ const it=byId[id]; if(!it)return; openAdd();
 function submitAdd(){
   const gv=id=>document.getElementById(id).value.trim();
   const editId=window._editId; window._editId=null;
-  const name=gv('a_name'); if(!name){alert('צריך שם לפריט');return;}
+  let name=gv('a_name'), pending=false;
+  if(!name&&!editId&&/^https?:\/\//.test(gv('a_url'))){ name=MSG.pendingName.replace('{store}',guessStore({link:gv('a_url')})); pending=true; }
+  if(!name){alert('צריך שם לפריט');return;}
   let secKey=document.getElementById('a_sec').value, newCat=null;
   if(secKey==='__new__'){
     const lab=gv('a_secNew'); if(!lab){alert('צריך שם לקטגוריה החדשה');return;}
@@ -5799,7 +5807,9 @@ function submitAdd(){
   }
   const type=document.getElementById('a_type').value;
   if(!editId&&type==='product'){
-    const k=modelKey(name+' '+gv('a_url'));
+    const same=ITEMS.find(x=>x.link&&x.link===gv('a_url'));
+    if(same){ alert(MSG.dupLink.replace('{name}',same.name)); return; }
+    const k=pending?'':modelKey(name+' '+gv('a_url'));
     if(k){ const dup=ITEMS.find(x=>modelKey(x.name)===k)||ITEMS.find(x=>modelKey(x.link)===k);
       if(dup){ alert('⚠️ הדגם '+k+' כבר קיים בלוח: "'+dup.name+'".\nכדי לשנות מחיר/קישור — לחצו ✎ על הכרטיס הקיים במקום להוסיף כפול.'); return; } }
   }
@@ -5817,10 +5827,11 @@ function submitAdd(){
   const base=editId?{...(byId[editId]||{}),id:editId}:{id:'ui'+Date.now().toString(36)+Math.random().toString(16).slice(2,5),custom:true};
   const it={...base,cat:secKey,type:type,name:name,link:type==='product'?gv('a_url'):(base.link||'')};
   if(subShown) it.sub=subVal; else if(editId&&secKey!==base.cat) it.sub='';
+  if(pending){ it.pending=true; it.addedAt=Date.now(); } else if(editId) delete it.pending;
   if(type==='color'){it.hex=document.getElementById('a_hex').value;const cd=gv('a_code');it.code=cd||undefined;it.price=null;if(!it.tags)it.tags=[];}
   else{const p=gv('a_price');it.price=p?Number(p):null;it.img=gv('a_img')||'';
     it.tags=a_tagState.map(t=>t.t); it.featTags=a_tagState.filter(t=>t.f).map(t=>t.t);
-    it.zap=gv('a_zap')||'';}
+    it.zap=gv('a_zap')||''; if(pending&&!it.tags.includes(MSG.pendingTag)) it.tags.push(MSG.pendingTag);}
   /* a card with stores takes its price and link from the recommended one, so an edit has to reach that store */
   if(editId&&type==='product'&&it.stores){ const list=Object.values(it.stores).map(x=>({...x})), r=list.find(x=>x.rec)||list[0];
     if(r){ if(it.price!=null&&it.price!==base.price) r.p=it.price; if(it.link&&it.link!==base.link) r.l=it.link; it.stores=list; } }
@@ -6618,6 +6629,11 @@ for _o in json.load(open(os.path.join(REPO,"nosekelim-accessories.json"),encodin
     if _o["id"]=="NK09": _o["sub"]=""
     if _o["id"]=="NK35": _o["cat"]=t(i18n.CATEGORY_KEY_GUEST_WARDROBE); _o["sub"]=t(i18n.SUB_GUEST_WARDROBE_DESK)
     DATA.append(_o)
+# 31.12.2026: first picks for the Prague order (Czech shops; price in shekels, the Kč price is a tag)
+if os.path.exists(os.path.join(REPO,"prague.json")):
+    for _o in json.load(open(os.path.join(REPO,"prague.json"),encoding="utf-8")):
+        _o["cat"]=t(i18n.CATEGORY_PRAGUE_LABEL); _o["type"]="product"
+        DATA.append(_o)
 # 29.12.2026: accessories Yael sends from other stores (one card per product, sizes listed inside it)
 for _o in json.load(open(os.path.join(REPO,"accessories.json"),encoding="utf-8")):
     _o["cat"]=t(i18n.CATEGORY_KEY_ACCESSORIES); _o["type"]="product"
@@ -7350,12 +7366,12 @@ out=(tpl.replace("__CAT_CSS__",_dv("cat_actions.css")).replace("__CAT_JS__",_dv(
         .replace("__CATMSG__",json.dumps({k:t(v) for k,v in i18n.UI_CAT.items()},ensure_ascii=False))
         .replace("__COUPONS__",json.dumps(_coupons,ensure_ascii=False).replace("<","\\u003c"))
         .replace("__DV_CSS__",_dv("decide_view.css")).replace("__DV_JS__",_dv("decide_view.js")+"\n"+_dv("list_out.js"))
-        .replace("__DVMSG__",json.dumps({k:t(v) for k,v in i18n.UI_DV.items()},ensure_ascii=False))
+        .replace("__ADDBYLINK__",t(i18n.UI_ADD_BY_LINK)).replace("__LINKENOUGH__",t(i18n.UI_ADD_LINK_ENOUGH)).replace("__DVMSG__",json.dumps({k:t(v) for k,v in i18n.UI_DV.items()},ensure_ascii=False))
         .replace("__DATA__",json.dumps(DATA,ensure_ascii=False))
         .replace("__CATS__",json.dumps(CATS,ensure_ascii=False))
         .replace("__CRIT__",json.dumps(CRIT,ensure_ascii=False))
         .replace("__DBURL__",DBURL)
-        .replace("__MSG__",json.dumps({k:t(v) for k,v in i18n.UI_MOVE.items()},ensure_ascii=False))
+        .replace("__MSG__",json.dumps({k:t(v) for k,v in {**i18n.UI_MOVE,**i18n.UI_ADD}.items()},ensure_ascii=False))
         .replace("__T_EXPORT__",t(i18n.EXPORT_PAGE_NAME))
         .replace("__T_PRICE_ON_REQUEST__",t(i18n.PRICE_ON_REQUEST))
         .replace("__SLOTS__",json.dumps(SLOTS,ensure_ascii=False))
