@@ -1,0 +1,59 @@
+/* "Rak Bodeket" theme: overrides the older tokens. Loaded after every other style. */
+:root{
+  --espresso:#4b2918;--cream:#feeacd;--chestnut:#9e603e;--olive:#7e7a40;--mustard:#dca549;--terracotta:#b65934;
+  --bg:#fcf7ef;--bg2:#f8efe0;--paper:#fffdf9;--surface:#fff;
+  --ink:#3b2114;--ink-soft:#6b4a37;--muted:#9c8572;--faint:#cdbba6;
+  --brass:#9e603e;--brass-d:#7f4a2d;--brass-soft:#fbe9cf;
+  --line:#f1e4d0;--line-2:#e9d8bf;
+  --yes:#6b6832;--yes-bg:#efefda;--maybe:#a8741c;--maybe-bg:#fdefcd;--no:#ac5130;--no-bg:#fae4d9;
+  --ordered:#4b2918;--ordered-bg:#f3e6da;
+  --shadow:0 2px 6px rgba(75,41,24,.05),0 18px 40px -22px rgba(75,41,24,.28);
+  --shadow-h:0 8px 18px rgba(75,41,24,.10),0 30px 60px -24px rgba(75,41,24,.38);
+}
+body{font-family:"Assistant",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:var(--bg)}
+
+/* name and face in the header */
+.brandName{display:flex;align-items:center;gap:10px;margin:0}
+.brandName img{width:54px;height:66px;object-fit:contain;flex:none}
+.brandName span{display:flex;flex-direction:column;line-height:1.05;font-weight:800;color:var(--espresso)}
+.brandName small{font-size:13px;font-weight:600;color:var(--ink-soft);margin-top:4px}
+
+/* hand drawn icons; the emoji stays in the text for copying and searching */
+.ic{display:inline-block;position:relative;width:1.18em;height:1.18em;vertical-align:-.22em;overflow:hidden;line-height:1}
+.ic::before{content:"";position:absolute;inset:0;background-color:currentColor;-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat}
+.ic>i{opacity:0;font-style:normal;position:absolute;inset:0}
+
+/* the character answering what was just done */
+.rbPop{position:fixed;inset:auto auto 92px auto;right:12px;margin:0;border:0;padding:0;background:none;overflow:visible;
+  display:flex;align-items:flex-end;gap:6px;direction:rtl;z-index:2000;cursor:pointer;max-width:min(330px,calc(100vw - 24px))}
+.rbPop:not(:popover-open):not(.on){display:none}
+.rbPop img{height:118px;width:auto;flex:none;filter:drop-shadow(0 6px 10px rgba(75,41,24,.22))}
+.rbPop p{margin:0 0 30px;background:var(--paper);color:var(--espresso);border:2px solid var(--espresso);border-radius:18px 18px 4px 18px;
+  padding:8px 13px;font-weight:700;font-size:15px;line-height:1.3}
+.rbPop{animation:rbIn .28s cubic-bezier(.2,1.5,.5,1)}
+.rbPop.buy img{animation:rbNod .7s .15s}
+.rbPop.maybe img{animation:rbWobble 1s .15s 2}
+.rbPop.no img{animation:rbShake .5s .15s 2}
+.rbPop.arrived img,.rbPop.ordered img,.rbPop.love img{animation:rbJump .6s .15s 2}
+.rbPop.sale img{animation:rbStartle .5s .15s}
+.rbPop.loading img,.rbPop.tracking img{animation:rbBob 1.6s .2s infinite}
+.rbBit{position:fixed;width:8px;height:12px;border-radius:2px;pointer-events:none;animation:rbFall 1.4s ease-in forwards}
+.rbSpark{position:absolute;width:12px;height:12px;background:var(--mustard);pointer-events:none;
+  clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:rbTwinkle .9s ease-out forwards}
+@keyframes rbIn{from{opacity:0;transform:translateY(24px) scale(.85)}}
+@keyframes rbNod{40%{transform:translateY(5px) rotate(-3deg)}}
+@keyframes rbWobble{30%{transform:rotate(-6deg)}70%{transform:rotate(6deg)}}
+@keyframes rbShake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@keyframes rbJump{40%{transform:translateY(-14px)}}
+@keyframes rbStartle{35%{transform:scale(1.14)}}
+@keyframes rbBob{50%{transform:translateY(4px)}}
+@keyframes rbFall{to{transform:translateY(105vh) rotate(540deg);opacity:.3}}
+@keyframes rbTwinkle{40%{opacity:1;transform:scale(1.5)}to{opacity:0;transform:scale(.4) rotate(90deg)}}
+
+/* the character on empty screens */
+.rbFig{display:block;margin:6px auto 8px;height:150px;width:auto;max-width:80%}
+.rbCap{display:block;text-align:center;font-weight:800;font-size:18px;color:var(--espresso);margin:0 0 4px}
+.rbHasFig .big,.rbHasFig>div[style*="font-size:42px"]{display:none}
+
+@media (prefers-reduced-motion:reduce){.rbPop,.rbPop img{animation:none!important}.rbBit,.rbSpark{display:none}}
+@media (max-width:600px){.rbPop img{height:96px}.brandName img{width:44px;height:54px}}

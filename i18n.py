@@ -320,6 +320,25 @@ UI_CAT_CURATE = "ui.cat.curate"
 UI_CAT_EXPORT = "ui.cat.export"
 UI_CAT = {"who": UI_CAT_WHO, "clean": UI_CAT_CLEAN, "curate": UI_CAT_CURATE, "export": UI_CAT_EXPORT, "multi": UI_CAT_MULTI, "bulkPlace": UI_CAT_BULK_PLACE, "placesMgr": UI_CAT_PLACES_MGR, "stOpen": UI_CAT_ST_OPEN, "stPick": UI_CAT_ST_PICK, "stDone": UI_CAT_ST_DONE, "stParked": UI_CAT_ST_PARKED, "menu": UI_CAT_MENU, "menuTitle": UI_CAT_MENU_TITLE, "find": UI_CAT_FIND, "refresh": UI_CAT_REFRESH, "refreshShort": UI_CAT_REFRESH_SHORT, "refreshTitle": UI_CAT_REFRESH_TITLE, "share": UI_CAT_SHARE, "secOrganize": UI_CAT_SEC_ORGANIZE, "secClose": UI_CAT_SEC_CLOSE, "quick": UI_CAT_QUICK, "quickOn": UI_CAT_QUICK_ON, "subs": UI_CAT_SUBS, "subsAdd": UI_CAT_SUBS_ADD, "featAssign": UI_CAT_FEAT_ASSIGN, "featMgr": UI_CAT_FEAT_MGR, "featAdd": UI_CAT_FEAT_ADD, "docs": UI_CAT_DOCS, "plans": UI_CAT_PLANS, "settings": UI_CAT_SETTINGS, "reorg": UI_CAT_REORG, "markDone": UI_CAT_MARK_DONE, "reopen": UI_CAT_REOPEN, "park": UI_CAT_PARK, "unpark": UI_CAT_UNPARK, "archive": UI_CAT_ARCHIVE, "del": UI_CAT_DEL, "toCheck": UI_CAT_TO_CHECK, "checkedAt": UI_CAT_CHECKED_AT, "close": UI_CAT_CLOSE, "cancel": UI_CAT_CANCEL, "refreshSent": UI_CAT_REFRESH_SENT, "refreshPending": UI_CAT_REFRESH_PENDING, "refreshRunning": UI_CAT_REFRESH_RUNNING, "goal": UI_CAT_GOAL, "nOrdered": UI_CAT_N_ORDERED, "nToOrder": UI_CAT_N_TO_ORDER, "nRejected": UI_CAT_N_REJECTED, "drop": UI_CAT_DROP, "coupon": UI_CAT_COUPON, "manyChosen": UI_CAT_MANY_CHOSEN, "findTitle": UI_CAT_FIND_TITLE, "what": UI_CAT_WHAT, "whatPh": UI_CAT_WHAT_PH, "min": UI_CAT_MIN, "max": UI_CAT_MAX, "count": UI_CAT_COUNT, "stores": UI_CAT_STORES, "storesPh": UI_CAT_STORES_PH, "avoid": UI_CAT_AVOID, "reviews": UI_CAT_REVIEWS, "findNote": UI_CAT_FIND_NOTE, "send": UI_CAT_SEND, "haveLink": UI_CAT_HAVE_LINK, "suggReady": UI_CAT_SUGG_READY, "findPending": UI_CAT_FIND_PENDING}
 
+RB_BUY = "brand.cap.buy"
+RB_MAYBE = "brand.cap.maybe"
+RB_NO = "brand.cap.no"
+RB_NEWITEM = "brand.cap.newItem"
+RB_ORDERED = "brand.cap.ordered"
+RB_ARRIVED = "brand.cap.arrived"
+RB_TRACKING = "brand.cap.tracking"
+RB_BUDGET = "brand.cap.budget"
+RB_COMPARE = "brand.cap.compare"
+RB_SALE = "brand.cap.sale"
+RB_EMPTY = "brand.cap.empty"
+RB_LOVE = "brand.cap.love"
+RB_DEADLINE = "brand.cap.deadline"
+RB_LOADING = "brand.cap.loading"
+RB_SEARCH = "brand.cap.search"
+RB_APP_NAME = "brand.appName"
+RB_APP_TAGLINE = "brand.appTagline"
+UI_BRAND = {"buy": RB_BUY, "maybe": RB_MAYBE, "no": RB_NO, "newItem": RB_NEWITEM, "ordered": RB_ORDERED, "arrived": RB_ARRIVED, "tracking": RB_TRACKING, "budget": RB_BUDGET, "compare": RB_COMPARE, "sale": RB_SALE, "empty": RB_EMPTY, "love": RB_LOVE, "deadline": RB_DEADLINE, "loading": RB_LOADING, "search": RB_SEARCH}
+
 MESSAGES = {
     "he": {
         UI_DV_SEND: '📤 שליחה',
@@ -491,6 +510,23 @@ MESSAGES = {
         PRAGUE_SUB_DANNY: 'דני',
         PRAGUE_SUB_HOME: 'לבית',
         UI_ADD_BY_LINK: 'הוספה מקישור',
+        RB_BUY: 'מצאתי. סוף סוף.',
+        RB_MAYBE: 'בואי נפתח עוד טאב.',
+        RB_NO: 'אפילו לי יש סטנדרטים.',
+        RB_NEWITEM: 'שלום, פיתוי חדש.',
+        RB_ORDERED: 'טוב, זה קרה.',
+        RB_ARRIVED: 'הגיע!',
+        RB_TRACKING: 'אני לא אובססיבית. איפה החבילה?',
+        RB_BUDGET: 'לא ניכנס לזה כרגע.',
+        RB_COMPARE: 'מחקר שוק. זה מקצועי.',
+        RB_SALE: 'חסכתי! בערך.',
+        RB_EMPTY: 'זה לא אופייני לי.',
+        RB_LOVE: 'התאהבתי.',
+        RB_DEADLINE: 'השעון מתקתק.',
+        RB_LOADING: 'רגע, בודקת.',
+        RB_SEARCH: 'רק בודקת.',
+        RB_APP_NAME: 'רק בודקת',
+        RB_APP_TAGLINE: 'מה בוחרים לבית',
         FT_ORDER_BY: 'להזמין עד',
         FT_FROM_CATEGORY: 'מהקטגוריה: {v}',
         FT_ORDER_BY_LATE: 'עבר המועד להזמין ({d})',

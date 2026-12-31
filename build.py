@@ -1,5 +1,6 @@
 import json,os,sys,glob,hashlib
 import i18n
+import brand
 from i18n import t, resolve
 
 REPO=os.path.dirname(os.path.abspath(__file__))
@@ -1716,10 +1717,10 @@ tpl=r'''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>לוח החלטות · הבית שלנו</title>
+<title>__APPNAME__ · __APPTAG__</title>
 <meta property="og:type" content="website">
 <meta property="og:url" content="__BASE__">
-<meta property="og:title" content="מה בוחרים לבית — לוח החלטות משותף">
+<meta property="og:title" content="__APPNAME__ — __APPTAG__">
 <meta property="og:description" content="בוחרים יחד לבית — מוצרים מכל חנות. כל אחד מסמן ✓/?/✕ וכולם רואים, בזמן אמת.">
 <meta property="og:site_name" content="הבית שלנו">
 <meta property="og:image" content="__BASE__og.jpg">
@@ -1728,10 +1729,9 @@ tpl=r'''<!doctype html>
 <meta property="og:image:alt" content="לוח החלטות — תאורה, צבעים וידיות מטבח">
 <meta property="og:locale" content="he_IL">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="__BASE__og.jpg">
-<meta name="theme-color" content="#b08a54">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#7e7a40">
+<link rel="icon" type="image/png" sizes="64x64" href="img/brand/favicon-64.png">
+<link rel="apple-touch-icon" href="img/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -3013,7 +3013,7 @@ __CAT_CSS__
 <div class="wrap">
 <header>
   <div class="hrow">
-    <h1>מה בוחרים לבית</h1>
+    <h1 class="brandName"><img src="img/brand/face.webp" alt=""><span>__APPNAME__<small>__APPTAG__</small></span></h1>
     <div class="hright">
       <div class="whoami" id="whoami"></div>
       <a href="#" class="spendBig" id="spendChip" onclick="openSpend();return false" title="סך ההוצאות על הלבשת הבית והחצר — מתעדכן כשמסמנים הזמנה"><span class="sl">💰 הוצאנו עד כה על הבית והחצר</span><b id="spendTot">…</b><small id="spendSub"></small></a>
@@ -6416,6 +6416,7 @@ checkIncomingAdd();
 if(me&&new URLSearchParams(location.search).get('curate')) setTimeout(()=>{ if(!cur) curStart(); },400);
 }
 </script>
+__BRAND__
 </body>
 </html>'''
 # --- upper balcony (מרפסת עליונה, 269×455 printed, open to the sky) seating nook: laptop, morning coffee, a cigarette break ---
@@ -7039,7 +7040,7 @@ try{{fetch('{DBURL}/picks/_catalog/items.json').then(r=>r.json()).then(m=>{{if(!
  document.querySelectorAll('.slot').forEach(sec=>{{const g=sec.querySelector('.grid');if(g&&!g.children.length){{g.outerHTML='<p class="gap">עדיין אין כאן אופציות — מחפשים.</p>';}}}});}}).catch(()=>{{}});}}catch(e){{}}
 </script></body></html>"""
     d=os.path.join(REPO,"d",slug); os.makedirs(d,exist_ok=True)
-    open(os.path.join(d,"index.html"),"w",encoding="utf-8").write(page)
+    open(os.path.join(d,"index.html"),"w",encoding="utf-8").write(brand.brandify_styles(page))
 for _cat,_cfg in SLOTS.items(): build_decision_doc(_cat,_cfg)
 
 # ---- designer brief: a live public page built from the options she marked, per location (designer.json) ----
@@ -7081,7 +7082,7 @@ def build_designer_doc():
                 "__DB__":DBURL,"__DATE__":today,"__SLUG__":e(dz["slug"]),"__BASE__":BASE}.items():
         page=page.replace(k,v)
     d=os.path.join(REPO,"d",dz["slug"]); os.makedirs(d,exist_ok=True)
-    open(os.path.join(d,"index.html"),"w",encoding="utf-8").write(page)
+    open(os.path.join(d,"index.html"),"w",encoding="utf-8").write(brand.brandify_styles(page))
 PAGE_DESIGNER=r'''<!doctype html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>__TITLE__ · הבית שלנו</title><meta name="robots" content="noindex">
@@ -7165,10 +7166,10 @@ def build_compare_page():
     cats={c["key"]:{"l":c["label"],"i":c.get("icon","")} for c in CATS}
     page=PAGE_COMPARE
     for k,v in {"__DATA__":json.dumps(data,ensure_ascii=False),"__SLOTMETA__":json.dumps(smeta,ensure_ascii=False),"__CATS__":json.dumps(cats,ensure_ascii=False),
-                "__DB__":DBURL,"__BASE__":BASE}.items():
+                "__DB__":DBURL,"__BASE__":BASE,"__CMPCAP__":t(i18n.RB_COMPARE)}.items():
         page=page.replace(k,v)
     d=os.path.join(REPO,"compare"); os.makedirs(d,exist_ok=True)
-    open(os.path.join(d,"index.html"),"w",encoding="utf-8").write(page)
+    open(os.path.join(d,"index.html"),"w",encoding="utf-8").write(brand.brandify_styles(page))
 PAGE_COMPARE=r'''<!doctype html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>מסמך השוואה · הבית שלנו</title><meta name="robots" content="noindex">
@@ -7217,7 +7218,7 @@ footer{margin-top:40px;color:var(--soft);font-size:12.5px}
 .loc,.it{scroll-margin-top:84px}
 </style></head><body><div class="wrap">
 <div class="bar" id="bar"><button id="bTab" class="on" onclick="tog('tab')">📋 טבלת השוואה</button><button id="bRule" class="on" onclick="tog('rule')">📏 ציר מחירים</button><button id="bSort" onclick="tog('sort')">↕ מיון: מחיר</button><span class="sp"></span><button onclick="cp()">🔗 העתק קישור</button><button onclick="window.print()">🖨 הדפסה / PDF</button><a class="bt" href="__BASE__">← ללוח</a></div>
-<div class="hero"><div class="k" id="hk"></div><h1 id="ht">מסמך השוואה</h1><p id="hp">טוען…</p></div>
+<div class="hero"><img src="../img/brand/compare.webp" alt="__CMPCAP__" title="__CMPCAP__" style="height:120px;width:auto;float:left"><div class="k" id="hk"></div><h1 id="ht">מסמך השוואה</h1><p id="hp">טוען…</p></div>
 <div class="kpis" id="kpis"></div><div class="nav" id="nav"></div>
 <div id="out"></div>
 <footer>המחירים בש״ח כפי שנמצאו בחנויות; מוצרים מיובאים — בלי מע״מ ומשלוח. המסמך נבנה מהלוח בזמן הפתיחה ומתעדכן עם שינויים שנעשו בו. <span id="fd"></span></footer>
@@ -7367,10 +7368,16 @@ print("refresh overlay:",_apply_checks(DATA),"items")
 _dv=lambda f:open(os.path.join(REPO,f),encoding="utf-8").read()
 _cp=os.path.join(REPO,"refresh","coupons.json")
 _coupons={h:v["items"] for h,v in json.load(open(_cp,encoding="utf-8")).items() if v.get("items")} if os.path.exists(_cp) else {}
-out=(tpl.replace("__CAT_CSS__",_dv("cat_actions.css")).replace("__CAT_JS__",_dv("cat_actions.js")+"\nconst FTM="+json.dumps({k:t(v) for k,v in i18n.UI_EXTRAS.items()},ensure_ascii=False)+";\n"+_dv("item_features.js"))
+_rb=lambda s: brand.brandify(s)
+def _brand_tags():
+    cfg={"cap":{k:t(v) for k,v in i18n.UI_BRAND.items()},"icons":brand.icon_map()}
+    return ("<style>"+_dv("brand.css")+brand.icon_css()+"</style>\n<script>const RB="
+            +json.dumps(cfg,ensure_ascii=False)+";\n"+_dv("brand.js")+"</script>")
+out=(_rb(tpl).replace("__CAT_CSS__",_rb(_dv("cat_actions.css"))).replace("__CAT_JS__",_rb(_dv("cat_actions.js"))+"\nconst FTM="+json.dumps({k:t(v) for k,v in i18n.UI_EXTRAS.items()},ensure_ascii=False)+";\n"+_dv("item_features.js"))
+        .replace("__BRAND__",_brand_tags()).replace("__APPNAME__",t(i18n.RB_APP_NAME)).replace("__APPTAG__",t(i18n.RB_APP_TAGLINE))
         .replace("__CATMSG__",json.dumps({k:t(v) for k,v in i18n.UI_CAT.items()},ensure_ascii=False))
         .replace("__COUPONS__",json.dumps(_coupons,ensure_ascii=False).replace("<","\\u003c"))
-        .replace("__DV_CSS__",_dv("decide_view.css")).replace("__DV_JS__",_dv("decide_view.js")+"\n"+_dv("list_out.js"))
+        .replace("__DV_CSS__",_rb(_dv("decide_view.css"))).replace("__DV_JS__",_rb(_dv("decide_view.js")+"\n"+_dv("list_out.js")))
         .replace("__ADDBYLINK__",t(i18n.UI_ADD_BY_LINK)).replace("__LINKENOUGH__",t(i18n.UI_ADD_LINK_ENOUGH)).replace("__DVMSG__",json.dumps({k:t(v) for k,v in i18n.UI_DV.items()},ensure_ascii=False))
         .replace("__DATA__",json.dumps(DATA,ensure_ascii=False))
         .replace("__CATS__",json.dumps(CATS,ensure_ascii=False))
@@ -7530,7 +7537,7 @@ for _c in [c for c in CATS if c["key"]!="all"]:
     h=hashlib.md5(page.encode("utf-8")).hexdigest()
     hp=os.path.join(REPO,"og",slug+".hash"); jp=os.path.join(REPO,"og",slug+".jpg")
     old=open(hp).read().strip() if os.path.exists(hp) else ""
-    open(os.path.join(REPO,"og",slug+".html"),"w",encoding="utf-8").write(page)
+    open(os.path.join(REPO,"og",slug+".html"),"w",encoding="utf-8").write(brand.brandify_styles(page))
     if (old!=h or not os.path.exists(jp)) and _chrome_ok:
         try:
             png=os.path.join(REPO,"og",slug+".png")
@@ -7551,7 +7558,7 @@ for _c in [c for c in CATS if c["key"]!="all"]:
 <meta http-equiv="refresh" content="0;url={BASE}?v={BUILD_V}#{slug}"><script>location.replace("{BASE}?v={BUILD_V}#{slug}")</script>
 </head><body style="font-family:Arial,sans-serif;text-align:center;padding:40px"><p><a href="{BASE}#{slug}">פתיחת הקטגוריה «{_html.escape(label)}» בלוח ההחלטות</a></p></body></html>"""
     os.makedirs(os.path.join(REPO,"c",slug),exist_ok=True)
-    open(os.path.join(REPO,"c",slug,"index.html"),"w",encoding="utf-8").write(share)
+    open(os.path.join(REPO,"c",slug,"index.html"),"w",encoding="utf-8").write(brand.brandify_styles(share))
 
 
 # --- minimal shareable list page: /s/?i=id1,id2,...&t=title&c=category-slug (data embedded, read-only, no login) ---
@@ -7617,7 +7624,7 @@ let tx=null; lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{pass
 if(location.hash==='#1'&&ids.length) open_(0);
 </script></body></html>"""
 os.makedirs(os.path.join(REPO,"s"),exist_ok=True)
-open(os.path.join(REPO,"s","index.html"),"w",encoding="utf-8").write(
-    _s_tpl.replace("__BASE__",BASE).replace("__ITEMS__",json.dumps(_S_ITEMS,ensure_ascii=False,separators=(",",":"))).replace("__CATS__",json.dumps(_S_CATS,ensure_ascii=False,separators=(",",":"))).replace("__CATOF__",json.dumps(_S_CAT_OF,ensure_ascii=False,separators=(",",":"))))
+open(os.path.join(REPO,"s","index.html"),"w",encoding="utf-8").write(brand.brandify_styles(
+    _s_tpl.replace("__BASE__",BASE).replace("__ITEMS__",json.dumps(_S_ITEMS,ensure_ascii=False,separators=(",",":"))).replace("__CATS__",json.dumps(_S_CATS,ensure_ascii=False,separators=(",",":"))).replace("__CATOF__",json.dumps(_S_CAT_OF,ensure_ascii=False,separators=(",",":")))))
 
 print("board built | items",len(DATA),"| bytes",len(out),"| + /picks/ fresh copy | og.html:",len(og_cats),"cats,",len(og_tiles),"mosaic tiles")
