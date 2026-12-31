@@ -1722,7 +1722,7 @@ tpl=r'''<!doctype html>
 <meta property="og:url" content="__BASE__">
 <meta property="og:title" content="__APPNAME__ — __APPTAG__">
 <meta property="og:description" content="בוחרים יחד לבית — מוצרים מכל חנות. כל אחד מסמן ✓/?/✕ וכולם רואים, בזמן אמת.">
-<meta property="og:site_name" content="הבית שלנו">
+<meta property="og:site_name" content="__APPNAME__">
 <meta property="og:image" content="__BASE__og.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -3703,7 +3703,7 @@ function shareList(){
 function shareCat(key){
   const c=CATS.find(x=>x.key===key); if(!c) return; const slug=c.slug||c.key;
   const url=(onLiveSite()?SITE:location.origin+location.pathname.replace(/[^/]*$/,''))+'c/'+encodeURIComponent(slug)+'/';
-  const title=(c.label||'')+' — לוח החלטות';
+  const title=(c.label||'')+' · __APPNAME__';
   if(navigator.share){ navigator.share({title,url}).catch(()=>{}); return; }
   const done=()=>say('🔗 הקישור לקטגוריה הועתק — כשתשלחי אותו בוואטסאפ תופיע תמונה של הקטגוריה',3500);
   (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(done,()=>prompt('העתיקי את הקישור:',url));
@@ -7546,13 +7546,13 @@ for _c in [c for c in CATS if c["key"]!="all"]:
             Image.open(png).convert("RGB").save(jp,quality=86); os.remove(png); open(hp,"w").write(h)
         except Exception as e: print("og image failed for",slug,e)
     # share page (static OG + redirect to the board with the category selected)
-    title=f"{label} — לוח החלטות · הבית שלנו"
+    title=f"{label} · {t(i18n.RB_APP_NAME)}"
     desc=f"{len(its)} מוצרים"+(f" · {price_txt}" if price_txt else "")+(f" · ⭐ המלצה: {pick['name'][:60]}" if pick else "")
     share=f"""<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{_html.escape(title)}</title>
 <meta property="og:type" content="website"><meta property="og:url" content="{BASE}c/{slug}/">
 <meta property="og:title" content="{_html.escape(title)}"><meta property="og:description" content="{_html.escape(desc)}">
-<meta property="og:site_name" content="הבית שלנו"><meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="{t(i18n.RB_APP_NAME)}"><meta property="og:locale" content="he_IL">
 <meta property="og:image" content="{BASE}og/{slug}.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{BASE}og/{slug}.jpg">
 <meta http-equiv="refresh" content="0;url={BASE}?v={BUILD_V}#{slug}"><script>location.replace("{BASE}?v={BUILD_V}#{slug}")</script>
