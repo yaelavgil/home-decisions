@@ -3020,6 +3020,7 @@ __CAT_CSS__
       <details class="more hmore"><summary title="עוד">⋯</summary><div class="moreBox">
         <a href="#" onclick="openHome();return false">🏠 הבית</a>
         <a href="planner/">🛒 מתכנן קנייה חכם</a>
+        <button type="button" class="triBtn" id="triBtn" onclick="openTriage()" title="__TRI_HINT__">🧹 __TRI_NAME__<b id="triN"></b></button>
         <button type="button" onclick="openExport()" title="כל מה שמוצג עכשיו בעמוד אחד, בחלוקה וממוין כרצונך">📄 __T_EXPORT__</button>
         <button type="button" id="shareListBtn" onclick="shareList()" title="עמוד מינימלי לשיתוף של הרשימה המסוננת">📄 עמוד לשיתוף</button>
         <button class="vbtn" data-v="hidden" onclick="setView('hidden')">🙈 הוסתרו<span class="c" id="hiddenCount" style="display:none"></span></button>
@@ -3030,7 +3031,7 @@ __CAT_CSS__
 </header>
 
 <div class="deck">
-  <div class="catrow"><button type="button" class="rcBtn" id="rcBtn" onclick="openRecents()" aria-label="נוספו לאחרונה">🕒 <span class="t">חדשים</span><b id="rcBadge" hidden></b></button><button type="button" class="spendMini" onclick="openSpend()" title="הוצאות על הלבשת הבית והחצר">💰 <b id="spendTot2"></b></button><button type="button" class="allcats prioBtn" onclick="menuMode='prio';toggleCatMenu(true)" title="סדר קטגוריות לפי דחיפות — מה לסגור ולהזמין קודם">🎯 <span>מה דחוף</span></button><button type="button" class="allcats triBtn" id="triBtn" onclick="openTriage()" title="מעבר על הקטגוריות שעוד ממתינות להכרעה: הוזמנו / להזמין / ארכיון / מחיקה + דחיפות">🧭 <span>מעבר</span><b id="triN"></b></button><button type="button" class="allcats" onclick="toggleCatMenu()">☰ <span>קטגוריות</span><span class="doneN" id="doneN"></span></button><div class="tabs" id="tabs"></div><div class="catMenu" id="catMenu" hidden></div></div>
+  <div class="catrow"><button type="button" class="rcBtn" id="rcBtn" onclick="openRecents()" aria-label="נוספו לאחרונה">🕒 <span class="t">חדשים</span><b id="rcBadge" hidden></b></button><button type="button" class="spendMini" onclick="openSpend()" title="הוצאות על הלבשת הבית והחצר">💰 <b id="spendTot2"></b></button><button type="button" class="allcats prioBtn" onclick="menuMode='prio';toggleCatMenu(true)" title="סדר קטגוריות לפי דחיפות — מה לסגור ולהזמין קודם">🎯 <span>מה דחוף</span></button><button type="button" class="allcats" onclick="toggleCatMenu()">☰ <span>קטגוריות</span><span class="doneN" id="doneN"></span></button><div class="tabs" id="tabs"></div><div class="catMenu" id="catMenu" hidden></div></div>
   <div class="tools">
     <div class="views" id="views">
     <button class="vbtn on" data-v="all" onclick="setView('all')">הכל<span class="vc" data-c="all"></span></button>
@@ -3573,7 +3574,7 @@ let docsMeta={}, _docsSig='', docScope=null;
 const fmtDate=ts=>{ const d=(typeof ts==='number')?new Date(ts):new Date(ts+'T00:00:00'); return isNaN(d)?'':d.toLocaleDateString('he-IL',{day:'numeric',month:'numeric',year:'2-digit'}); };
 function dueRel(due){ const d=new Date(due+'T00:00:00'), n=new Date(); n.setHours(0,0,0,0); const days=Math.round((d-n)/864e5);
   return days<0?`<span class="due over">(איחור ${-days} ימים)</span>`:(days===0?'<span class="due over">(היום!)</span>':`<span class="due">(בעוד ${days} ימים)</span>`); }
-function docsList(scope){ return Object.entries(docsMeta[scope]||{}).map(([id,m])=>({id,...m})).sort((a,b)=>(b.at||0)-(a.at||0)); }
+function docsList(scope){ return Object.entries(docsMeta[fbKey(scope)]||{}).map(([id,m])=>({id,...m})).sort((a,b)=>(b.at||0)-(a.at||0)); }
 function fetchDocsMeta(){ fetch(`${DB}/docs/meta.json`).then(r=>r.json()).then(d=>{ d=d||{}; const sig=JSON.stringify(d); if(sig!==_docsSig){ _docsSig=sig; docsMeta=d; paintDocs(); } }).catch(()=>{}); }
 function paintDocs(){
   els.forEach((c,id)=>{ const b=c.querySelector('.docBtn .dn'); if(b){ const n=docsList('item_'+id).length; b.textContent=n?('('+n+')'):''; } const it=byId[id]; if(it&&it.ordered){ try{ paint(id); }catch(e){} } });
@@ -3803,7 +3804,7 @@ function renderStores(){
     body.appendChild(d); });
 }
 function newDocId(){ return 'd'+Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
-function putDocMeta(scope,id,meta){ docsMeta[scope]=docsMeta[scope]||{}; docsMeta[scope][id]=meta; _docsSig=JSON.stringify(docsMeta);
+function putDocMeta(scope,id,meta){ scope=fbKey(scope); docsMeta[scope]=docsMeta[scope]||{}; docsMeta[scope][id]=meta; _docsSig=JSON.stringify(docsMeta);
   return fetch(`${DB}/docs/meta/${encodeURIComponent(scope)}/${id}.json`,{method:'PUT',body:JSON.stringify(meta)}).then(()=>paintDocs()); }
 function addDocLink(){
   const n=document.getElementById('docName').value.trim(), u=document.getElementById('docUrl').value.trim();
@@ -3832,17 +3833,26 @@ async function openDocFile(m){
   catch(e){ if(w) w.close(); alert('לא הצלחתי לפתוח את הקובץ'); }
 }
 function delDoc(m){
-  const scope=docScope, prev=docsMeta[scope]&&docsMeta[scope][m.id];
+  const scope=fbKey(docScope), prev=docsMeta[scope]&&docsMeta[scope][m.id];
   if(docsMeta[scope]) delete docsMeta[scope][m.id]; _docsSig=JSON.stringify(docsMeta); paintDocs();
   undoToast('🗑 "'+(m.n||'מסמך')+'" נמחק',()=>{ docsMeta[scope]=docsMeta[scope]||{}; if(prev) docsMeta[scope][m.id]=prev; _docsSig=JSON.stringify(docsMeta); if(docScope===scope) paintDocs(); },()=>{
     fetch(`${DB}/docs/meta/${encodeURIComponent(scope)}/${m.id}.json`,{method:'DELETE'}).catch(()=>{});
     if(m.t==='file') fetch(`${DB}/docs/data/${m.id}.json`,{method:'DELETE'}).catch(()=>{});
   });
 }
+/* a database key cannot hold . # $ [ ] / but a category name can, so the node name is made safe and the
+   real name stays in the record's `key` field */
+const fbKey=k=>String(k).replace(/[.#$\[\]\/]/g,'_');
+const catUrl=k=>`${DB}/picks/_catalog/cats/${encodeURIComponent(fbKey(k))}.json`;
+/* category records by real name, whatever node holds them; also reads what a "/" once wrote one level too deep */
+function catsByName(raw){ const out={}, add=v=>{ out[v.key]={...(out[v.key]||{}),...v}; };
+  Object.values(raw||{}).forEach(n=>{ if(n&&typeof n==='object') Object.values(n).forEach(v=>{ if(v&&typeof v==='object'&&typeof v.key==='string'&&v.key.includes('/')) add(v); }); });
+  Object.values(raw||{}).forEach(n=>{ if(n&&typeof n.key==='string') add(n); });
+  return out; }
 function setCatMeta(key,o){
   Object.keys(o).forEach(k=>{ if(o[k]===undefined) delete o[k]; });
   shared.cats=shared.cats||{}; shared.cats[key]={...(shared.cats[key]||{}),key,...o};
-  fetch(`${DB}/picks/_catalog/cats/${encodeURIComponent(key)}.json`,{method:'PATCH',body:JSON.stringify({key,...o})}).catch(()=>{});
+  fetch(catUrl(key),{method:'PATCH',body:JSON.stringify({key,...o})}).catch(()=>{});
   rebuild(); tabsHTML(); renderCatStrip(); RE();
 }
 document.addEventListener('click',e=>{ document.querySelectorAll('details.more[open]').forEach(d=>{ if(!d.contains(e.target)||e.target.closest('.moreBox button')) d.open=false; }); });
@@ -3990,7 +4000,7 @@ document.addEventListener('click',e=>{ const inPill=(e.composedPath?e.composedPa
 function setCatMetaBatch(map){
   shared.cats=shared.cats||{};
   Object.entries(map).forEach(([key,o])=>{ shared.cats[key]={...(shared.cats[key]||{}),key,...o};
-    fetch(`${DB}/picks/_catalog/cats/${encodeURIComponent(key)}.json`,{method:'PATCH',body:JSON.stringify({key,...o})}).catch(()=>{}); });
+    fetch(catUrl(key),{method:'PATCH',body:JSON.stringify({key,...o})}).catch(()=>{}); });
   rebuild(); tabsHTML(); renderCatStrip(); RE(); renderCatMenu();
 }
 function setCatPrio(key,v){ prioPop=null; const c=CATS.find(x=>x.key===key); if(!c) return;
@@ -4494,7 +4504,7 @@ function reorgApply(plan){
   plan.create.forEach(c=>{ shared.cats=shared.cats||{}; shared.cats[c.key]={...c}; catWrites.push(['PUT',c.key,c]); });
   plan.update.forEach(u=>{ shared.cats=shared.cats||{}; shared.cats[u.key]={...(shared.cats[u.key]||{}),key:u.key,subs:u.subs}; catWrites.push(['PATCH',u.key,{key:u.key,subs:u.subs}]); });
   plan.archive.forEach(a=>{ shared.cats=shared.cats||{}; shared.cats[a.key]={...(shared.cats[a.key]||{}),key:a.key,archived:true,mergedInto:a.into}; catWrites.push(['PATCH',a.key,{key:a.key,archived:true,mergedInto:a.into}]); });
-  catWrites.forEach(([m,k,b])=>fetch(`${DB}/picks/_catalog/cats/${encodeURIComponent(k)}.json`,{method:m,body:JSON.stringify(b)}).catch(()=>{}));
+  catWrites.forEach(([m,k,b])=>fetch(catUrl(k),{method:m,body:JSON.stringify(b)}).catch(()=>{}));
   const body={}; shared.items=shared.items||{};
   plan.moves.forEach(m=>{ body[m.id+'/id']=m.id; body[m.id+'/cat']=m.cat; body[m.id+'/sub']=m.sub||''; shared.items[m.id]={...(shared.items[m.id]||{}),id:m.id,cat:m.cat,sub:m.sub||''}; });
   if(plan.moves.length) fetch(`${DB}/picks/_catalog/items.json`,{method:'PATCH',body:JSON.stringify(body)}).catch(()=>{});
@@ -4507,9 +4517,9 @@ function reorgUndo(u){
   const body={}; shared.items=shared.items||{};
   u.moves.forEach(m=>{ body[m.id+'/id']=m.id; body[m.id+'/cat']=m.cat; body[m.id+'/sub']=m.sub||''; shared.items[m.id]={...(shared.items[m.id]||{}),id:m.id,cat:m.cat,sub:m.sub||''}; });
   if(u.moves.length) fetch(`${DB}/picks/_catalog/items.json`,{method:'PATCH',body:JSON.stringify(body)}).catch(()=>{});
-  u.create.forEach(k=>{ if(shared.cats) delete shared.cats[k]; fetch(`${DB}/picks/_catalog/cats/${encodeURIComponent(k)}.json`,{method:'DELETE'}).catch(()=>{}); });
-  u.update.forEach(x=>{ const subs=x.subs||null; shared.cats=shared.cats||{}; shared.cats[x.key]={...(shared.cats[x.key]||{}),key:x.key,subs}; fetch(`${DB}/picks/_catalog/cats/${encodeURIComponent(x.key)}.json`,{method:'PATCH',body:JSON.stringify({key:x.key,subs})}).catch(()=>{}); });
-  u.archive.forEach(k=>{ shared.cats=shared.cats||{}; shared.cats[k]={...(shared.cats[k]||{}),key:k,archived:null,mergedInto:null}; fetch(`${DB}/picks/_catalog/cats/${encodeURIComponent(k)}.json`,{method:'PATCH',body:JSON.stringify({key:k,archived:null,mergedInto:null})}).catch(()=>{}); });
+  u.create.forEach(k=>{ if(shared.cats) delete shared.cats[k]; fetch(catUrl(k),{method:'DELETE'}).catch(()=>{}); });
+  u.update.forEach(x=>{ const subs=x.subs||null; shared.cats=shared.cats||{}; shared.cats[x.key]={...(shared.cats[x.key]||{}),key:x.key,subs}; fetch(catUrl(x.key),{method:'PATCH',body:JSON.stringify({key:x.key,subs})}).catch(()=>{}); });
+  u.archive.forEach(k=>{ shared.cats=shared.cats||{}; shared.cats[k]={...(shared.cats[k]||{}),key:k,archived:null,mergedInto:null}; fetch(catUrl(k),{method:'PATCH',body:JSON.stringify({key:k,archived:null,mergedInto:null})}).catch(()=>{}); });
   rebuild(); tabsHTML(); buildChips(); RE(true); renderCatMenu(); if(document.getElementById('reorgDlg').open) renderReorg();
 }
 let _mergeSel=new Set(), _mergeQ='', _mergeMode='nested', _mergeName='';
@@ -4592,7 +4602,7 @@ function triSave(key,patch,label){
   Object.keys(patch).forEach(k=>prev[k]=(c[k]===undefined?null:c[k]));
   tri.hist.push({key,prev,label}); Object.assign(c,patch);
   shared.cats=shared.cats||{}; shared.cats[key]={...(shared.cats[key]||{}),key,...patch};
-  if(!tri.dry) fetch(`${DB}/picks/_catalog/cats/${encodeURIComponent(key)}.json`,{method:'PATCH',body:JSON.stringify({key,...patch})}).catch(()=>{});
+  if(!tri.dry) fetch(catUrl(key),{method:'PATCH',body:JSON.stringify({key,...patch})}).catch(()=>{});
 }
 function triNext(){ tri.i++; tri.pick=null; tri.delArm=false; renderTriage(); }
 function triPrev(){ if(tri.i>0){ tri.i--; tri.pick=null; tri.delArm=false; renderTriage(); } }
@@ -4600,7 +4610,7 @@ function triUndo(){
   const h=tri.hist.pop(); if(!h){ return; }
   const c=CATS.find(x=>x.key===h.key); if(c) Object.assign(c,h.prev);
   shared.cats[h.key]={...(shared.cats[h.key]||{}),key:h.key,...h.prev};
-  if(!tri.dry) fetch(`${DB}/picks/_catalog/cats/${encodeURIComponent(h.key)}.json`,{method:'PATCH',body:JSON.stringify({key:h.key,...h.prev})}).catch(()=>{});
+  if(!tri.dry) fetch(catUrl(h.key),{method:'PATCH',body:JSON.stringify({key:h.key,...h.prev})}).catch(()=>{});
   const ix=tri.q.indexOf(h.key); if(ix>=0) tri.i=ix; tri.pick=null; tri.delArm=false; renderTriage();
 }
 function triDecide(kind,prio){
@@ -4621,7 +4631,7 @@ function renderTriage(){
   const total=tri.q.length, done=Math.min(tri.i,total);
   if(tri.i>=total){
     const by={}; tri.hist.forEach(h=>{ by[h.label]=(by[h.label]||0)+1; });
-    el.innerHTML=`<div class="triHead"><b>🧭 סיימנו את המעבר</b><button type="button" class="triX" onclick="closeTriage()" aria-label="סגירה">✕</button></div>
+    el.innerHTML=`<div class="triHead"><b>🧹 __TRI_DONE__</b><button type="button" class="triX" onclick="closeTriage()" aria-label="סגירה">✕</button></div>
       <div class="triBody"><div class="triDone"><div style="font-size:46px">✅</div><h2>עברנו על ${total} קטגוריות</h2>
       <ul>${Object.keys(by).map(k=>`<li>${esc(k)} — <b>${by[k]}</b></li>`).join('')||'<li>לא שונה כלום</li>'}</ul>
       <div class="triNav"><button type="button" class="tbtn" onclick="triUndo()"${tri.hist.length?'':' disabled'}>↩ ביטול ההחלטה האחרונה</button><button type="button" class="tbtn primary" onclick="closeTriage()">חזרה ללוח</button></div></div></div>`;
@@ -4634,7 +4644,7 @@ function renderTriage(){
   const cur=Number(c.prio)||0;
   const btn=(k,ic,lab,cls)=>`<button type="button" class="triB ${cls||''}${tri.pick&&k==='order'?' on':''}" onclick="triDecide('${k}')"><span class="ti">${ic}</span>${lab}</button>`;
   const delB=tri.delArm?`<button type="button" class="triB del armed" onclick="triDecide('delete')"><span class="ti">🗑</span>בטוחה? כן, למחוק לגמרי</button>`:btn('delete','🗑','מחיקה','del');
-  el.innerHTML=`<div class="triHead"><b>🧭 מעבר על הקטגוריות</b><span class="triProg">${done+1} מתוך ${total}</span><button type="button" class="triX" onclick="closeTriage()" aria-label="סגירה — ההחלטות כבר נשמרו">✕</button></div>
+  el.innerHTML=`<div class="triHead"><b>🧹 __TRI_NAME__</b><span class="triProg">${done+1} מתוך ${total}</span><button type="button" class="triX" onclick="closeTriage()" aria-label="סגירה — ההחלטות כבר נשמרו">✕</button></div>
     <div class="triBar"><i style="width:${Math.round(done/total*100)}%"></i></div>
     <div class="triBody">
       <div class="triCat"><div class="triIc">${c.icon||'📦'}</div><div><h2>${esc(c.label)}</h2><small>${esc(c.group||'')}${c.desc&&c.desc!==c.label?' · '+esc(c.desc):''}</small></div></div>
@@ -4674,7 +4684,7 @@ function reopenCat(key){
 }
 function setCatClosed(key,val){
   shared.cats=shared.cats||{}; shared.cats[key]={...(shared.cats[key]||{}),key,closed:val};
-  fetch(`${DB}/picks/_catalog/cats/${encodeURIComponent(key)}.json`,{method:'PATCH',body:JSON.stringify({key,closed:val})}).catch(()=>{});
+  fetch(catUrl(key),{method:'PATCH',body:JSON.stringify({key,closed:val})}).catch(()=>{});
   rebuild(); tabsHTML(); openCatPanel(); RE();
 }
 (function(){const t=document.getElementById('tabs'); if(!t||t._wheel) return; t._wheel=1;
@@ -5869,10 +5879,10 @@ function fbPushAll(){ if(!me)return; const items={};
 function fbPushName(){ if(!me)return; fetch(`${DB}/picks/${me.pk}/name.json`,{method:'PUT',body:JSON.stringify(me.name)}).catch(()=>{}); }
 function fbPushCatalogItem(it){ _pendMark(it.id,it); fetch(`${DB}/picks/_catalog/items/${encodeURIComponent(it.id)}.json`,{method:'PUT',body:JSON.stringify(it)}).catch(()=>{}); }
 function fbPushOrdered(id,o){ _pendMark(id,o); fetch(`${DB}/picks/_catalog/items/${encodeURIComponent(id)}.json`,{method:'PATCH',body:JSON.stringify({id,...o})}).catch(()=>{}); }
-function fbPushCatalogCat(c){ fetch(`${DB}/picks/_catalog/cats/${encodeURIComponent(c.key)}.json`,{method:'PUT',body:JSON.stringify(c)}).catch(()=>{}); }
+function fbPushCatalogCat(c){ fetch(catUrl(c.key),{method:'PUT',body:JSON.stringify(c)}).catch(()=>{}); }
 function fbDelCatalogItem(id){ fetch(`${DB}/picks/_catalog/items/${encodeURIComponent(id)}.json`,{method:'DELETE'}).catch(()=>{}); }
 function fbPoll(){ fetch(`${DB}/picks.json`).then(r=>r.json()).then(d=>{
-  d=d||{}; const cat=d._catalog||{items:{},cats:{}}; delete d._catalog; remote=d;
+  d=d||{}; const cat=d._catalog||{items:{},cats:{}}; delete d._catalog; remote=d; cat.cats=catsByName(cat.cats);
   _pendApply(cat); // keep this device's just-made changes on top until the server echoes them back
   const changed=JSON.stringify(cat)!==JSON.stringify(shared); shared=cat;
   // once the server has its own "ordered" value for an id, this device's local
@@ -6018,7 +6028,7 @@ function renderOrder(ids){
 const _oids=orderIdsFromHash();
 if(_oids){
   rebuild(); renderOrder(_oids);
-  fetch(`${DB}/picks.json`).then(r=>r.json()).then(d=>{ shared=(d&&d._catalog)||{items:{},cats:{}}; rebuild(); renderOrder(_oids); }).catch(()=>{});
+  fetch(`${DB}/picks.json`).then(r=>r.json()).then(d=>{ shared=(d&&d._catalog)||{items:{},cats:{}}; shared.cats=catsByName(shared.cats); rebuild(); renderOrder(_oids); }).catch(()=>{});
 }
 else{
 /* ===== modern filtering: active-filter chips + filter sheet (all existing filter rows live inside the sheet) ===== */
@@ -6330,7 +6340,7 @@ function qfOpenSet(cat,ids){ let a=QF_OPEN[cat.key]; if(!Array.isArray(a)){ a=id
 function qfSaveOpen(cat,S){ QF_OPEN[cat.key]=[...S]; try{ localStorage.setItem('qfOpen',JSON.stringify(QF_OPEN)); }catch(e){} }
 function qfSaveCfg(cat,D,ids){ const def=(QF_DEF[cat.key]||QF_GEN).filter(id=>D.by[id]); const val=JSON.stringify(ids)===JSON.stringify(def)?null:(ids.length?ids.slice():['-']); cat.qf=val;
   shared.cats=shared.cats||{}; shared.cats[cat.key]={...(shared.cats[cat.key]||{}),key:cat.key,qf:val};
-  fetch(`${DB}/picks/_catalog/cats/${encodeURIComponent(cat.key)}.json`,{method:'PATCH',body:JSON.stringify({key:cat.key,qf:val})}).catch(()=>{}); }
+  fetch(catUrl(cat.key),{method:'PATCH',body:JSON.stringify({key:cat.key,qf:val})}).catch(()=>{}); }
 function qfRender(){
   const bar=document.getElementById('qfBar'); if(!bar) return;
   const cat=selCats.size===1?CATS.find(c=>selCats.has(c.key)):null;
@@ -7374,7 +7384,7 @@ def _brand_tags():
     return ("<style>"+_dv("brand.css")+brand.icon_css()+"</style>\n<script>const RB="
             +json.dumps(cfg,ensure_ascii=False)+";\n"+_dv("brand.js")+"</script>")
 out=(_rb(tpl).replace("__CAT_CSS__",_rb(_dv("cat_actions.css"))).replace("__CAT_JS__",_rb(_dv("cat_actions.js"))+"\nconst FTM="+json.dumps({k:t(v) for k,v in i18n.UI_EXTRAS.items()},ensure_ascii=False)+";\n"+_dv("item_features.js"))
-        .replace("__BRAND__",_brand_tags()).replace("__APPNAME__",t(i18n.RB_APP_NAME)).replace("__APPTAG__",t(i18n.RB_APP_TAGLINE))
+        .replace("__BRAND__",_brand_tags()).replace("__TRI_NAME__",t(i18n.TRI_NAME)).replace("__TRI_HINT__",t(i18n.TRI_HINT)).replace("__TRI_DONE__",t(i18n.TRI_DONE)).replace("__APPNAME__",t(i18n.RB_APP_NAME)).replace("__APPTAG__",t(i18n.RB_APP_TAGLINE))
         .replace("__CATMSG__",json.dumps({k:t(v) for k,v in i18n.UI_CAT.items()},ensure_ascii=False))
         .replace("__COUPONS__",json.dumps(_coupons,ensure_ascii=False).replace("<","\\u003c"))
         .replace("__DV_CSS__",_rb(_dv("decide_view.css"))).replace("__DV_JS__",_rb(_dv("decide_view.js")+"\n"+_dv("list_out.js")))

@@ -337,6 +337,9 @@ RB_LOADING = "brand.cap.loading"
 RB_SEARCH = "brand.cap.search"
 RB_APP_NAME = "brand.appName"
 RB_APP_TAGLINE = "brand.appTagline"
+TRI_NAME = "triage.name"
+TRI_HINT = "triage.hint"
+TRI_DONE = "triage.done"
 UI_BRAND = {"buy": RB_BUY, "maybe": RB_MAYBE, "no": RB_NO, "newItem": RB_NEWITEM, "ordered": RB_ORDERED, "arrived": RB_ARRIVED, "tracking": RB_TRACKING, "budget": RB_BUDGET, "compare": RB_COMPARE, "sale": RB_SALE, "empty": RB_EMPTY, "love": RB_LOVE, "deadline": RB_DEADLINE, "loading": RB_LOADING, "search": RB_SEARCH}
 
 MESSAGES = {
@@ -527,6 +530,9 @@ MESSAGES = {
         RB_SEARCH: 'אין? אבל אני צריכה.',
         RB_APP_NAME: 'אני צריכה',
         RB_APP_TAGLINE: 'מה בוחרים לבית',
+        TRI_NAME: 'ניקוי הזמנות',
+        TRI_HINT: 'להחליט לגבי כל קטגוריה שעוד פתוחה',
+        TRI_DONE: 'סיימנו את הניקוי',
         FT_ORDER_BY: 'להזמין עד',
         FT_FROM_CATEGORY: 'מהקטגוריה: {v}',
         FT_ORDER_BY_LATE: 'עבר המועד להזמין ({d})',
