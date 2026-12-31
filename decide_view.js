@@ -228,7 +228,11 @@ function dvRender(){
   if(sh) h+=`<div class="dvHead"><h1>${esc(sh.loading?DVM.preparing:sh.missing?DVM.listMissing:sh.t||'')}</h1><button type="button" class="dvLink" data-act="board">${esc(DVM.toBoard)}</button></div>`;
   if(list&&shown.length) h+=`<div class="dvOut">${sh?'':`<button type="button" data-act="send">${esc(DVM.send)}</button>`}<button type="button" data-act="img">${esc(DVM.image)}</button><button type="button" data-act="pdf">${esc(DVM.pdf)}</button></div>`;
   groups.forEach(g=>{ h+=`<section class="dvGrp ${g.cls}" data-gk="${esc(g.key)}"><h2>${esc(g.title)} <span>${esc(g.its.length===1?DVM.oneItem:dvFmt(DVM.nItems,{n:g.its.length}))}</span></h2><div class="${list?'dvList':'dvGrid'}">${g.its.map(i=>list?dvRow(i):dvCard(i,drag)).join('')}</div></section>`; });
-  if(!shown.length&&!(sh&&(sh.loading||sh.missing))) h+=`<div class="dvEmpty">${esc(DV.filt?DVM.emptyFilter:DVM.empty)}</div>`;
+  if(!shown.length&&!(sh&&(sh.loading||sh.missing))) {
+    /* say why the category looks empty, and offer the way out */
+    const masked=sh?0:ITEMS.filter(i=>selCats.has(i.cat)&&!i.hidden&&!i.deleted).length;
+    h+=masked&&!DV.filt&&afList().length?`<div class="dvEmpty">${esc(dvFmt(DVM.maskedN,{n:masked}))} <button type="button" class="dvLink" data-act="clearall">${esc(DVM.showAll)}</button></div>`:`<div class="dvEmpty">${esc(DV.filt?DVM.emptyFilter:DVM.empty)}</div>`;
+  }
   if(hid.length) h+=`<details class="dvTrash"><summary>${esc(hid.length===1?DVM.hiddenOne:dvFmt(DVM.hiddenN,{n:hid.length}))}</summary>${hid.map(i=>`<div class="it">${i.img?`<img src="${esc(i.img)}" alt="" loading="lazy">`:''}<span>${esc(dvPlain(i.name))}</span><button type="button" data-act="restore" data-id="${esc(i.id)}">${esc(DVM.restore)}</button></div>`).join('')}</details>`;
   const open=!!root.querySelector('.dvTrash[open]');
   root.innerHTML=h;
@@ -255,6 +259,7 @@ function dvOnClick(e){
   else if(act==='send') dvSend();
   else if(act==='img'||act==='pdf') dvExport(act);
   else if(act==='board') location.href=cmpBase();
+  else if(act==='clearall'){ DV.sig=''; afClearAll(); }
   else if(act==='view'){ DV.view=a.dataset.v; dvKeep('dvView',DV.view); DV.sig=''; RE(); }
   else if(act==='filters'){ DV.fopen=!DV.fopen; DV.sig=''; dvRender(); }
   else if(act==='filt'){ DV.filt=a.dataset.v; dvRender(); }

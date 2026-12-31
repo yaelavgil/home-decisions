@@ -3406,8 +3406,10 @@ function applyHash(){
   });
   if(found.size){selCats=found;tagf.clear();}
 }
+/* a search typed for one view must not silently empty the category opened next */
+function clearSearch(){ const e=document.getElementById('q'); if(e) e.value=''; }
 function setCat(k){
-  subf.clear(); placef.clear();slotf.clear(); featf=null;
+  clearSearch(); subf.clear(); placef.clear();slotf.clear(); featf=null;
   if(k==='all') selCats.clear();
   else if(selCats.has(k)) selCats.delete(k);
   else selCats.add(k);
@@ -4014,7 +4016,7 @@ function cycleCatPrio(key){
   setCatMeta(key,{prio:nxt}); renderCatMenu();
 }
 function pickCat(key,sub){
-  selCats=key==='all'?new Set():new Set([key]); subf.clear(); if(sub) subf.add(sub); placef.clear();slotf.clear(); tagf.clear();
+  clearSearch(); selCats=key==='all'?new Set():new Set([key]); subf.clear(); if(sub) subf.add(sub); placef.clear();slotf.clear(); tagf.clear();
   const c=CATS.find(x=>x.key===key); if(c&&catState(c)==='done'&&viewMode==='active') setView('all');
   syncHash(); buildChips(); tabsHTML(); RE(true); toggleCatMenu(false); window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -4968,8 +4970,10 @@ function passPerson(i){
 }
 function visible(){
   const q=(document.getElementById('q').value||"").trim();
+  /* the search also matches the category and the kind: product names rarely repeat them */
+  const nq=q?hnorm(q):'', lab={}; CATS.forEach(c=>{ lab[c.key]=c.label; });
   let a=ITEMS.filter(i=>inCats(i)
-    &&(!q||i.name.includes(q))
+    &&(!q||hnorm([i.name,lab[i.cat],i.cat,i.sub].filter(Boolean).join(' ')).includes(nq))
     &&(tagf.size===0||(i.tags||[]).some(t=>tagf.has(t)))
     &&(!subf.size||[...subf].some(k=>k==='__none'?!i.sub:i.sub===k))
     &&(placef.size===0||[...placef].some(p=>p==='__none'?!itemPlaces(i).length:itemPlaces(i).includes(p)))
