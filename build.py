@@ -1564,7 +1564,7 @@ for _d in DATA:
 CATS=[{"key":"all","label":"הכול","icon":"✦","slug":"all"},
       {"key":t(i18n.CATEGORY_PRAGUE_LABEL),"label":t(i18n.CATEGORY_PRAGUE_LABEL),"desc":t(i18n.CATEGORY_PRAGUE_DESC),"icon":"🧳","slug":"prague",
        "group":t(i18n.UI_ABROAD_GROUP),"multi":True,"offBudget":True,"defSort":"sub",
-       "orderByPerShop":{"Zara":"2027-01-03","Zara Home":"2027-01-03","Oysho":"2027-01-03","H&M":"2026-12-31","Marks & Spencer":"2026-12-31","Uniqlo":"2027-01-05"},"sortName":t(i18n.PRAGUE_SORT_WHO),
+       "orderByPerShop":{"Zara":"2027-01-03","Zara Home":"2027-01-03","Oysho":"2027-01-03","Uniqlo":"2027-01-05"},"sortName":t(i18n.PRAGUE_SORT_WHO),
        "subs":[t(x) for x in (i18n.PRAGUE_SUB_ME,i18n.PRAGUE_SUB_SOCKS,i18n.PRAGUE_SUB_LILI,i18n.PRAGUE_SUB_GUR,i18n.PRAGUE_SUB_DANNY,i18n.PRAGUE_SUB_HOME)]},
       {"key":"תאורה","label":"תאורה","icon":"💡","slug":"lighting"},
       {"key":"צבעים","label":"צבעים","icon":"🎨","slug":"colors"},
