@@ -483,7 +483,7 @@ MESSAGES = {
         UI_DV_MASKED_N: '{n} פריטים מוסתרים בגלל חיפוש או סינון.',
         UI_DV_SHOW_ALL: 'להציג את כולם',
         CATEGORY_PRAGUE_LABEL: 'הזמנות לפראג',
-        CATEGORY_PRAGUE_DESC: 'להזמין כך שיגיע לפראג עד 7.1',
+        CATEGORY_PRAGUE_DESC: 'מועד ההזמנה מופיע על כל פריט, כדי שיגיע למלון עד 7.1. זו הערכה של החנויות, לא התחייבות.',
         UI_ABROAD_GROUP: 'הזמנות מחו״ל',
         PRAGUE_SUB_ME: 'לי',
         PRAGUE_SUB_LILI: 'לילי',
