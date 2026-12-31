@@ -3982,5 +3982,339 @@
     "rec": true
    }
   ]
+ },
+ {
+  "id": "PC155",
+  "name": "מעיל פוך עם קפוצ׳ון",
+  "price": 176,
+  "link": "https://www.uniqlo.com/de/en/products/E486624-000/00?colorDisplayCode=38&sizeDisplayCode=120",
+  "img": "img/pzc-1-1.jpg",
+  "imgs": [
+   "img/pzc-1-1.jpg"
+  ],
+  "tags": [
+   "Uniqlo",
+   "מידה 120 ס״מ"
+  ],
+  "store": "Uniqlo",
+  "sub": "לילי",
+  "desc": "🎨 חום כהה\n✔ מעטפת: 100% פוליאמיד ממוחזר; מילוי הגוף: 90% פוך, 10% נוצות; קפוצ׳ון, בטנה וכיסים: 100% פוליאסטר\n👕 מידה מוצעת: 120 ס״מ\n📏 מידה 120 מתאימה לגובה 115-125 ס״מ (116 ו-122); גזרה רפויה.\nבמלאי: 110 ס״מ, 120 ס״מ, 130 ס״מ, 140 ס״מ, 150 ס״מ, 160 ס״מ\n💰 49.90 € באתר האירופי (31.12). המחיר בשקלים לפי שער היום.\n⚠️ אין חנות בצ׳כיה, וכרטיס ישראלי צפוי להידחות",
+  "stores": [
+   {
+    "n": "Uniqlo",
+    "p": 176,
+    "l": "https://www.uniqlo.com/de/en/products/E486624-000/00?colorDisplayCode=38&sizeDisplayCode=120",
+    "rec": true
+   }
+  ]
+ },
+ {
+  "id": "PC156",
+  "name": "מעיל מרופד כביס PUFFERTECH",
+  "price": 141,
+  "link": "https://www.uniqlo.com/de/en/products/E478123-000/00?colorDisplayCode=02&sizeDisplayCode=120",
+  "img": "img/pzc-2-1.jpg",
+  "imgs": [
+   "img/pzc-2-1.jpg"
+  ],
+  "tags": [
+   "Uniqlo",
+   "מידה 120 ס״מ"
+  ],
+  "store": "Uniqlo",
+  "sub": "לילי",
+  "desc": "🎨 אפור בהיר\n✔ מעטפת: 52% פוליאסטר, 48% פוליאסטר ממוחזר; מילוי: 80% פוליאסטר, 20% פוליאסטר ממוחזר; בטנה וכיסים: תערובת פוליאסטר ופוליאסטר ממוחזר (נשלחת אחת משתי גרסאות)\n👕 מידה מוצעת: 120 ס״מ\n📏 מידה 120 מתאימה לגובה 115-125 ס״מ, כלומר גם ל-116 וגם ל-122.\nבמלאי: 110 ס״מ, 120 ס״מ, 130 ס״מ, 140 ס״מ, 150 ס״מ, 160 ס״מ\n💰 39.90 € באתר האירופי (31.12). המחיר בשקלים לפי שער היום.\n⚠️ אין חנות בצ׳כיה, וכרטיס ישראלי צפוי להידחות",
+  "stores": [
+   {
+    "n": "Uniqlo",
+    "p": 141,
+    "l": "https://www.uniqlo.com/de/en/products/E478123-000/00?colorDisplayCode=02&sizeDisplayCode=120",
+    "rec": true
+   }
+  ]
+ },
+ {
+  "id": "PC157",
+  "name": "מעיל קצר מרופד",
+  "price": 70,
+  "link": "https://www.uniqlo.com/de/en/products/E490470-000/00?colorDisplayCode=31&sizeDisplayCode=120",
+  "img": "img/pzc-3-1.jpg",
+  "imgs": [
+   "img/pzc-3-1.jpg",
+   "img/pzc-3-2.jpg",
+   "img/pzc-3-3.jpg"
+  ],
+  "tags": [
+   "Uniqlo",
+   "מידה 120 ס״מ"
+  ],
+  "store": "Uniqlo",
+  "sub": "לילי",
+  "desc": "🎨 בז׳\n✔ מעטפת: 55% פוליאסטר ממוחזר, 29% פוליאסטר, 16% כותנה; מילוי: 80% פוליאסטר, 20% פוליאסטר ממוחזר; בטנה, פרווה מלאכותית וכיסים: 100% פוליאסטר\n👕 מידה מוצעת: 120 ס״מ\n📏 מידה 120 מתאימה לגובה 115-125 ס״מ, כלומר גם ל-116 וגם ל-122.\nבמלאי: 100 ס״מ, 110 ס״מ, 120 ס״מ, 130 ס״מ, 140 ס״מ, 150 ס״מ, 160 ס״מ\n💰 19.90 € באתר האירופי (31.12). המחיר בשקלים לפי שער היום.\n⚠️ אין חנות בצ׳כיה, וכרטיס ישראלי צפוי להידחות",
+  "stores": [
+   {
+    "n": "Uniqlo",
+    "p": 70,
+    "l": "https://www.uniqlo.com/de/en/products/E490470-000/00?colorDisplayCode=31&sizeDisplayCode=120",
+    "rec": true
+   }
+  ]
+ },
+ {
+  "id": "PC158",
+  "name": "מעיל פוך עם קפוצ׳ון",
+  "price": 176,
+  "link": "https://www.uniqlo.com/de/en/products/E486624-000/00?colorDisplayCode=09&sizeDisplayCode=140",
+  "img": "img/pzc-4-1.jpg",
+  "imgs": [
+   "img/pzc-4-1.jpg",
+   "img/pzc-4-2.jpg",
+   "img/pzc-4-3.jpg",
+   "img/pzc-4-4.jpg"
+  ],
+  "tags": [
+   "Uniqlo",
+   "מידה 140 ס״מ"
+  ],
+  "store": "Uniqlo",
+  "sub": "גור",
+  "desc": "🎨 שחור\n✔ מעטפת: 100% פוליאמיד ממוחזר; מילוי הגוף: 90% פוך, 10% נוצות; קפוצ׳ון, בטנה וכיסים: 100% פוליאסטר\n👕 מידה מוצעת: 140 ס״מ\n📏 מידה 140 מתאימה לגובה 135-145 ס״מ; גזרה רפויה ורחבה בגוף ובכתפיים.\nבמלאי: 110 ס״מ, 120 ס״מ, 130 ס״מ, 140 ס״מ, 150 ס״מ, 160 ס״מ\n💰 49.90 € באתר האירופי (31.12). המחיר בשקלים לפי שער היום.\n⚠️ אין חנות בצ׳כיה, וכרטיס ישראלי צפוי להידחות",
+  "stores": [
+   {
+    "n": "Uniqlo",
+    "p": 176,
+    "l": "https://www.uniqlo.com/de/en/products/E486624-000/00?colorDisplayCode=09&sizeDisplayCode=140",
+    "rec": true
+   }
+  ]
+ },
+ {
+  "id": "PC159",
+  "name": "מעיל מרופד כביס PUFFERTECH",
+  "price": 141,
+  "link": "https://www.uniqlo.com/de/en/products/E478123-000/00?colorDisplayCode=69&sizeDisplayCode=140",
+  "img": "img/pzc-5-1.jpg",
+  "imgs": [
+   "img/pzc-5-1.jpg",
+   "img/pzc-5-2.jpg",
+   "img/pzc-5-3.jpg",
+   "img/pzc-5-4.jpg"
+  ],
+  "tags": [
+   "Uniqlo",
+   "מידה 140 ס״מ"
+  ],
+  "store": "Uniqlo",
+  "sub": "גור",
+  "desc": "🎨 כחול נייבי\n✔ מעטפת: 52% פוליאסטר, 48% פוליאסטר ממוחזר; מילוי: 80% פוליאסטר, 20% פוליאסטר ממוחזר; בטנה וכיסים: תערובת פוליאסטר ופוליאסטר ממוחזר (נשלחת אחת משתי גרסאות)\n👕 מידה מוצעת: 140 ס״מ\n📏 מידה 140 מתאימה לגובה 135-145 ס״מ.\nבמלאי: 110 ס״מ, 120 ס״מ, 130 ס״מ, 140 ס״מ, 150 ס״מ, 160 ס״מ\n💰 39.90 € באתר האירופי (31.12). המחיר בשקלים לפי שער היום.\n⚠️ אין חנות בצ׳כיה, וכרטיס ישראלי צפוי להידחות",
+  "stores": [
+   {
+    "n": "Uniqlo",
+    "p": 141,
+    "l": "https://www.uniqlo.com/de/en/products/E478123-000/00?colorDisplayCode=69&sizeDisplayCode=140",
+    "rec": true
+   }
+  ]
+ },
+ {
+  "id": "PC160",
+  "name": "מעיל קצר מרופד",
+  "price": 70,
+  "link": "https://www.uniqlo.com/de/en/products/E490470-000/00?colorDisplayCode=54&sizeDisplayCode=140",
+  "img": "img/pzc-6-1.jpg",
+  "imgs": [
+   "img/pzc-6-1.jpg"
+  ],
+  "tags": [
+   "Uniqlo",
+   "מידה 140 ס״מ"
+  ],
+  "store": "Uniqlo",
+  "sub": "גור",
+  "desc": "🎨 ירוק\n✔ מעטפת: 55% פוליאסטר ממוחזר, 29% פוליאסטר, 16% כותנה; מילוי: 80% פוליאסטר, 20% פוליאסטר ממוחזר; בטנה, פרווה מלאכותית וכיסים: 100% פוליאסטר\n👕 מידה מוצעת: 140 ס״מ\n📏 מידה 140 מתאימה לגובה 135-145 ס״מ.\nבמלאי: 100 ס״מ, 110 ס״מ, 120 ס״מ, 130 ס״מ, 140 ס״מ, 150 ס״מ, 160 ס״מ\n💰 19.90 € באתר האירופי (31.12). המחיר בשקלים לפי שער היום.\n⚠️ אין חנות בצ׳כיה, וכרטיס ישראלי צפוי להידחות",
+  "stores": [
+   {
+    "n": "Uniqlo",
+    "p": 70,
+    "l": "https://www.uniqlo.com/de/en/products/E490470-000/00?colorDisplayCode=54&sizeDisplayCode=140",
+    "rec": true
+   }
+  ]
+ },
+ {
+  "id": "PC161",
+  "name": "חולצה תרמית Extra Warm, צווארון עגול (תערובת קשמיר)",
+  "price": 88,
+  "link": "https://www.uniqlo.com/de/en/products/E469765-000/00?colorDisplayCode=30&sizeDisplayCode=002",
+  "img": "img/pzc-7-1.jpg",
+  "imgs": [
+   "img/pzc-7-1.jpg"
+  ],
+  "tags": [
+   "Uniqlo",
+   "מידה XS"
+  ],
+  "store": "Uniqlo",
+  "sub": "לי",
+  "desc": "🎨 טבעי\n✔ 57% אקריליק, 28% ויסקוזה, 9% קשמיר, 6% אלסטן\n👕 מידה מוצעת: XS\n📏 XS במלאי; הבד נמתח ונצמד לגוף.\nבמלאי: XXS, XS, S, M, L, XL, XXL\n💰 24.90 € באתר האירופי (31.12). המחיר בשקלים לפי שער היום.\n⚠️ אין חנות בצ׳כיה, וכרטיס ישראלי צפוי להידחות",
+  "stores": [
+   {
+    "n": "Uniqlo",
+    "p": 88,
+    "l": "https://www.uniqlo.com/de/en/products/E469765-000/00?colorDisplayCode=30&sizeDisplayCode=002",
+    "rec": true
+   }
+  ]
+ },
+ {
+  "id": "PC162",
+  "name": "חולצה תרמית Ultra Warm, צווארון עגול (הכי חמה)",
+  "price": 106,
+  "link": "https://www.uniqlo.com/de/en/products/E478965-000/00?colorDisplayCode=01&sizeDisplayCode=002",
+  "img": "img/pzc-8-1.jpg",
+  "imgs": [
+   "img/pzc-8-1.jpg",
+   "img/pzc-8-2.jpg"
+  ],
+  "tags": [
+   "Uniqlo",
+   "מידה XS"
+  ],
+  "store": "Uniqlo",
+  "sub": "לי",
+  "desc": "🎨 אוף ווייט\n✔ 35% אקריליק, 34% פוליאסטר ממוחזר, 23% ויסקוזה, 8% אלסטן\n👕 מידה מוצעת: XS\n📏 XS במלאי.\nבמלאי: XXS, XS, S, M, L, XL, XXL\n💰 29.90 € באתר האירופי (31.12). המחיר בשקלים לפי שער היום.\n⚠️ אין חנות בצ׳כיה, וכרטיס ישראלי צפוי להידחות",
+  "stores": [
+   {
+    "n": "Uniqlo",
+    "p": 106,
+    "l": "https://www.uniqlo.com/de/en/products/E478965-000/00?colorDisplayCode=01&sizeDisplayCode=002",
+    "rec": true
+   }
+  ]
+ },
+ {
+  "id": "PC163",
+  "name": "חולצת גולף תרמית Extra Warm (תערובת קשמיר)",
+  "price": 88,
+  "link": "https://www.uniqlo.com/de/en/products/E471601-000/00?colorDisplayCode=31&sizeDisplayCode=002",
+  "img": "img/pzc-9-1.jpg",
+  "imgs": [
+   "img/pzc-9-1.jpg"
+  ],
+  "tags": [
+   "Uniqlo",
+   "מידה XS"
+  ],
+  "store": "Uniqlo",
+  "sub": "לי",
+  "desc": "🎨 בז׳\n✔ 57% אקריליק, 28% ויסקוזה, 9% קשמיר, 6% אלסטן\n👕 מידה מוצעת: XS\n📏 XS במלאי; גולף רך שאינו לוחץ.\nבמלאי: XXS, XS, S, M, L, XL, XXL\n💰 24.90 € באתר האירופי (31.12). המחיר בשקלים לפי שער היום.\n⚠️ אין חנות בצ׳כיה, וכרטיס ישראלי צפוי להידחות",
+  "stores": [
+   {
+    "n": "Uniqlo",
+    "p": 88,
+    "l": "https://www.uniqlo.com/de/en/products/E471601-000/00?colorDisplayCode=31&sizeDisplayCode=002",
+    "rec": true
+   }
+  ]
+ },
+ {
+  "id": "PC164",
+  "name": "טייץ תרמי Extra Warm (תערובת קשמיר)",
+  "price": 88,
+  "link": "https://www.uniqlo.com/de/en/products/E487201-000/00?colorDisplayCode=07&sizeDisplayCode=002",
+  "img": "img/pzc-10-1.jpg",
+  "imgs": [
+   "img/pzc-10-1.jpg"
+  ],
+  "tags": [
+   "Uniqlo",
+   "מידה XS"
+  ],
+  "store": "Uniqlo",
+  "sub": "לי",
+  "desc": "🎨 אפור\n✔ 35% אקריליק, 30% פוליאסטר, 17% ויסקוזה, 12% אלסטן, 6% קשמיר\n👕 מידה מוצעת: XS\n📏 XS במלאי.\nבמלאי: XXS, XS, S, M, L, XL, XXL\n💰 24.90 € באתר האירופי (31.12). המחיר בשקלים לפי שער היום.\n⚠️ אין חנות בצ׳כיה, וכרטיס ישראלי צפוי להידחות",
+  "stores": [
+   {
+    "n": "Uniqlo",
+    "p": 88,
+    "l": "https://www.uniqlo.com/de/en/products/E487201-000/00?colorDisplayCode=07&sizeDisplayCode=002",
+    "rec": true
+   }
+  ]
+ },
+ {
+  "id": "PC165",
+  "name": "טייץ תרמי Ultra Warm",
+  "price": 106,
+  "link": "https://www.uniqlo.com/de/en/products/E480966-000/00?colorDisplayCode=08&sizeDisplayCode=002",
+  "img": "img/pzc-11-1.jpg",
+  "imgs": [
+   "img/pzc-11-1.jpg"
+  ],
+  "tags": [
+   "Uniqlo",
+   "מידה XS"
+  ],
+  "store": "Uniqlo",
+  "sub": "לי",
+  "desc": "🎨 אפור כהה\n✔ 35% אקריליק, 34% פוליאסטר ממוחזר, 23% ויסקוזה, 8% אלסטן\n👕 מידה מוצעת: XS\n📏 XS במלאי; מחמם מהבטן עד הקרסוליים.\nבמלאי: XXS, XS, S, M, L, XL, XXL\n💰 29.90 € באתר האירופי (31.12). המחיר בשקלים לפי שער היום.\n⚠️ אין חנות בצ׳כיה, וכרטיס ישראלי צפוי להידחות",
+  "stores": [
+   {
+    "n": "Uniqlo",
+    "p": 106,
+    "l": "https://www.uniqlo.com/de/en/products/E480966-000/00?colorDisplayCode=08&sizeDisplayCode=002",
+    "rec": true
+   }
+  ]
+ },
+ {
+  "id": "PC166",
+  "name": "חולצה תרמית Extra Warm, צווארון עגול (תערובת קשמיר)",
+  "price": 88,
+  "link": "https://www.uniqlo.com/de/en/products/E469765-000/00?colorDisplayCode=30&sizeDisplayCode=002",
+  "img": "img/pzc-12-1.jpg",
+  "imgs": [
+   "img/pzc-12-1.jpg"
+  ],
+  "tags": [
+   "Uniqlo",
+   "מידה XS"
+  ],
+  "store": "Uniqlo",
+  "sub": "דני",
+  "desc": "🎨 טבעי\n✔ 57% אקריליק, 28% ויסקוזה, 9% קשמיר, 6% אלסטן\n👕 מידה מוצעת: XS\n📏 XS נשים; הבד נמתח ונצמד לגוף.\nבמלאי: XXS, XS, S, M, L, XL, XXL\n💰 24.90 € באתר האירופי (31.12). המחיר בשקלים לפי שער היום.\n⚠️ אין חנות בצ׳כיה, וכרטיס ישראלי צפוי להידחות",
+  "stores": [
+   {
+    "n": "Uniqlo",
+    "p": 88,
+    "l": "https://www.uniqlo.com/de/en/products/E469765-000/00?colorDisplayCode=30&sizeDisplayCode=002",
+    "rec": true
+   }
+  ]
+ },
+ {
+  "id": "PC167",
+  "name": "טייץ תרמי Extra Warm (תערובת קשמיר)",
+  "price": 88,
+  "link": "https://www.uniqlo.com/de/en/products/E487201-000/00?colorDisplayCode=09&sizeDisplayCode=002",
+  "img": "img/pzc-13-1.jpg",
+  "imgs": [
+   "img/pzc-13-1.jpg"
+  ],
+  "tags": [
+   "Uniqlo",
+   "מידה XS"
+  ],
+  "store": "Uniqlo",
+  "sub": "דני",
+  "desc": "🎨 שחור\n✔ 35% אקריליק, 30% פוליאסטר, 17% ויסקוזה, 12% אלסטן, 6% קשמיר\n👕 מידה מוצעת: XS\n📏 XS נשים, במלאי.\nבמלאי: XXS, XS, S, M, L, XL, XXL\n💰 24.90 € באתר האירופי (31.12). המחיר בשקלים לפי שער היום.\n⚠️ אין חנות בצ׳כיה, וכרטיס ישראלי צפוי להידחות",
+  "stores": [
+   {
+    "n": "Uniqlo",
+    "p": 88,
+    "l": "https://www.uniqlo.com/de/en/products/E487201-000/00?colorDisplayCode=09&sizeDisplayCode=002",
+    "rec": true
+   }
+  ]
  }
 ]
