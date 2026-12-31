@@ -225,6 +225,7 @@ UI_DV_OUT_FAIL = "ui.dv.outFail"
 CATEGORY_PRAGUE_LABEL = "category.prague.label"
 CATEGORY_PRAGUE_DESC = "category.prague.desc"
 UI_ABROAD_GROUP = "ui.group.abroad"
+PRAGUE_SORT_WHO = "prague.sort.who"
 PRAGUE_SUB_ME = "prague.sub.me"
 PRAGUE_SUB_LILI = "prague.sub.lili"
 PRAGUE_SUB_GUR = "prague.sub.gur"
@@ -480,6 +481,7 @@ MESSAGES = {
         PRAGUE_SUB_DANNY: 'דני',
         PRAGUE_SUB_HOME: 'לבית',
         UI_ADD_BY_LINK: 'הוספה מקישור',
+        PRAGUE_SORT_WHO: 'למי',
         UI_ADD_DUP_LINK: '⚠️ הקישור הזה כבר בלוח: {name}',
         UI_ADD_PENDING_NAME: 'ממתין לפרטים · {store}',
         UI_ADD_PENDING_TAG: '⏳ ממתין לפרטים',

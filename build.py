@@ -1563,7 +1563,7 @@ for _d in DATA:
 
 CATS=[{"key":"all","label":"הכול","icon":"✦","slug":"all"},
       {"key":t(i18n.CATEGORY_PRAGUE_LABEL),"label":t(i18n.CATEGORY_PRAGUE_LABEL),"desc":t(i18n.CATEGORY_PRAGUE_DESC),"icon":"🧳","slug":"prague",
-       "group":t(i18n.UI_ABROAD_GROUP),"multi":True,"offBudget":True,
+       "group":t(i18n.UI_ABROAD_GROUP),"multi":True,"offBudget":True,"defSort":"sub","sortName":t(i18n.PRAGUE_SORT_WHO),
        "subs":[t(x) for x in (i18n.PRAGUE_SUB_ME,i18n.PRAGUE_SUB_LILI,i18n.PRAGUE_SUB_GUR,i18n.PRAGUE_SUB_DANNY,i18n.PRAGUE_SUB_HOME)]},
       {"key":"תאורה","label":"תאורה","icon":"💡","slug":"lighting"},
       {"key":"צבעים","label":"צבעים","icon":"🎨","slug":"colors"},
@@ -5564,7 +5564,7 @@ function RE(animate){
   if(vis.length===0){const d=document.createElement('div'); d.className="empty";
     const isEmptyCat=selCats.size>0 && ITEMS.filter(inCats).length===0;
     d.innerHTML=isEmptyCat
-      ?`<div class="big">${(CATS.find(c=>c.key===cat)||{}).icon||'✦'}</div><h3>הקטגוריה הזו עדיין ריקה</h3><p>שלחי לי את המקור (לינקים/תמונות/טבלה) ואמלא אותה כאן — עם אותם כלי בחירה, מיון וסינון.</p>`
+      ?`<div class="big">${(CATS.find(c=>selCats.has(c.key))||{}).icon||'✦'}</div><h3>הקטגוריה הזו עדיין ריקה</h3><p>שלחי לי את המקור (לינקים/תמונות/טבלה) ואמלא אותה כאן — עם אותם כלי בחירה, מיון וסינון.</p>`
       :(viewMode==='active'&&ITEMS.some(i=>inCats(i)&&i.ordered)?`<div class="big">📦</div><h3>כל מה שבקטגוריה הזו כבר הוזמן</h3><p>אפשר לראות מה נקנה ומתי תחת "היסטוריית הזמנות" או "הכל".</p>`:`<div class="big">🔍</div><h3>אין תוצאות לסינון הנוכחי</h3><p>נסי לנקות חלק מהמסננים או החיפוש.</p>`);
     grid.appendChild(d);}
   updateSumm(vis);

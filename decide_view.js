@@ -207,6 +207,9 @@ function dvRender(){
     all=groups.flatMap(g=>g.its); live=all;
   } else {
     const base=dvBase(); sorts=dvSorts(base);
+    const own=selCats.size===1?CATS.find(c=>selCats.has(c.key)&&c.defSort):null;
+    if(own){ if(DV.ownKey!==own.key){ if(!DV.ownKey) DV.prevSort=DV.sort; DV.ownKey=own.key; DV.sort=own.defSort; } if(own.sortName) sorts.forEach(x=>{ if(x[0]==='sub') x[1]=own.sortName; }); }
+    else if(DV.ownKey){ DV.ownKey=''; DV.sort=DV.prevSort||''; }
     if(!sorts.some(s=>s[0]===DV.sort)) DV.sort=dvDefaultSort();
     all=dvItems(); live=viewMode==='hidden'?all:all.filter(i=>!i.hidden); hid=viewMode==='hidden'?[]:all.filter(i=>i.hidden);
   }
@@ -273,7 +276,7 @@ function dvOnClick(e){
   else if(act==='note'){ const t=card.querySelector('.dvNote'); t.hidden=!t.hidden; if(!t.hidden) t.focus(); }
 }
 function dvOnSort(e){
-  if(e.target.classList.contains('dvSort')){ DV.sort=e.target.value; dvKeep('dvSort2',DV.sort); e.target.blur(); DV.sig=''; dvRender(); }
+  if(e.target.classList.contains('dvSort')){ DV.sort=e.target.value; if(!DV.ownKey) dvKeep('dvSort2',DV.sort); e.target.blur(); DV.sig=''; dvRender(); }
 }
 ['dvRoot','dvSwitch'].forEach(x=>{ const el=document.getElementById(x); el.addEventListener('click',dvOnClick); el.addEventListener('change',dvOnSort); });
 document.getElementById('dvRoot').addEventListener('focusout',e=>{
