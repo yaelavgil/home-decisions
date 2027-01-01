@@ -239,7 +239,8 @@ UI_ADD_PENDING_NAME = "ui.add.pendingName"
 UI_ADD_PENDING_TAG = "ui.add.pendingTag"
 UI_ADD_LINK_ENOUGH = "ui.add.linkEnough"
 UI_ADD_DUP_LINK = "ui.add.dupLink"
-UI_ADD = {"dupLink": UI_ADD_DUP_LINK, "addByLink": UI_ADD_BY_LINK, "pendingName": UI_ADD_PENDING_NAME, "pendingTag": UI_ADD_PENDING_TAG, "linkEnough": UI_ADD_LINK_ENOUGH}
+UI_ADD_OTHER_CURRENCY = "ui.add.otherCurrency"
+UI_ADD = {"dupLink": UI_ADD_DUP_LINK, "addByLink": UI_ADD_BY_LINK, "pendingName": UI_ADD_PENDING_NAME, "pendingTag": UI_ADD_PENDING_TAG, "linkEnough": UI_ADD_LINK_ENOUGH, "otherCurrency": UI_ADD_OTHER_CURRENCY}
 
 FT_ORDER_BY = "extra.orderBy"
 FT_FROM_CATEGORY = "extra.fromCategory"
@@ -547,6 +548,7 @@ MESSAGES = {
         PRAGUE_SUB_SOCKS: 'גרביים לי',
         PRAGUE_SORT_WHO: 'למי',
         UI_ADD_DUP_LINK: '⚠️ הקישור הזה כבר בלוח: {name}',
+        UI_ADD_OTHER_CURRENCY: 'המחיר באתר הוא {price} {currency} — השלימי אותו בשקלים',
         UI_ADD_PENDING_NAME: 'ממתין לפרטים · {store}',
         UI_ADD_PENDING_TAG: '⏳ ממתין לפרטים',
         UI_ADD_LINK_ENOUGH: 'מספיק להדביק קישור וללחוץ ״הוסף״. שם, מחיר ותמונות יושלמו מהאתר.',

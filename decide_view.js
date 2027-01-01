@@ -129,7 +129,8 @@ const dvNorm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9א-ת]/g,'');
 function dvTitle(it){
   const p=dvPlain(it.name).split(' · '), sn=dvNorm(storeShort(it));
   /* many older names lead with the shop; the shop already has its own tag, so lead with the model */
-  if(p.length>1&&dvNorm(p[0])&&(sn.includes(dvNorm(p[0]))||dvNorm(p[0]).includes(sn))) p.shift();
+  const lead=dvNorm(p.length>1?storeShort({store:p[0]}):p[0]); /* through the aliases, so a Hebrew shop name matches its English tag */
+  if(p.length>1&&lead&&(sn.includes(lead)||lead.includes(sn))) p.shift();
   return [p[0]||'',p.slice(1).join(' · ')];
 }
 function dvStoreTag(it){

@@ -2443,6 +2443,7 @@ select:hover,.tbtn:hover{border-color:var(--faint)}
 .addImgPreview .addImgPh{font-size:11px;color:var(--muted);line-height:1.4}
 .addImgPreview img{width:100%;height:100%;object-fit:contain}
 .addImgPreview.has-img{border-style:solid;border-color:var(--yes)}
+.addImgPreview.has-img .addImgPh{display:none}
 .addImgPreview.broken{border-style:solid;border-color:var(--no)}
 .addImgPreview.broken .addImgPh::after{content:"⚠️ הקישור לא מציג תמונה תקינה";display:block;color:var(--no);margin-top:2px}
 .addPreviewFields{flex:1;display:flex;flex-direction:column;gap:10px;min-width:0}
@@ -5946,11 +5947,21 @@ function startSync(){ fbPoll(); loadMyMarks(); if(!window._pollI) window._pollI=
 /* ---------- smart add: auto-fetch product from any store URL ---------- */
 let fetching=false;
 function setFetchStatus(cls,html){ const s=document.getElementById('a_fstatus'); if(!s)return; if(!cls){s.className='fstatus';s.innerHTML='';return;} s.className='fstatus show '+cls; s.innerHTML=html; }
-async function fetchMeta(){
-  if(fetching)return; const url=document.getElementById('a_url').value.trim();
-  if(!/^https?:\/\//.test(url)){alert('קודם הדביקו קישור למוצר');return;}
-  fetching=true; const btn=document.getElementById('a_fetch'); btn.disabled=true; btn.textContent='⏳ שולף...';
+/* Shopify stores (most of the furniture shops) publish the product as JSON that any page may read,
+   so no proxy is needed and the shop's bot blocking does not apply. null = not such a store. */
+async function fetchShopify(url){
   try{
+    const u=new URL(url), m=u.pathname.match(/\/products\/([^\/]+)/); if(!m) return null;
+    const res=await fetch(u.origin+'/products/'+m[1].replace(/\.(json|js)$/,'')+'.json',{signal:AbortSignal.timeout(8000)});
+    if(!res.ok) return null;
+    const p=(await res.json()).product; if(!p||!p.title) return null;
+    const v=(p.variants||[]).find(x=>String(x.id)===u.searchParams.get('variant'))||(p.variants||[])[0]||{};
+    const currency=v.price_currency||(/\.il$/.test(u.hostname)?'ILS':'?');
+    return {name:p.title.trim().slice(0,80), img:((p.image||(p.images||[])[0])||{}).src||'', price:+v.price>0?String(v.price):'', currency};
+  }catch(e){ return null; }
+}
+/* any other shop: read its page through a public proxy */
+async function fetchScraped(url){
     const proxies=['https://api.allorigins.win/raw?url=','https://api.codetabs.com/v1/proxy?quest=','https://corsproxy.io/?url='];
     let html=null;
     for(let i=0;i<proxies.length;i++){ setFetchStatus('working',`<span class="spinner"></span> שולף פרטים... ניסיון ${i+1}/${proxies.length}`);
@@ -5963,6 +5974,16 @@ async function fetchMeta(){
     const img=og('og:image'); let price=og('product:price:amount')||'';
     if(!price){for(const s of doc.querySelectorAll('script[type="application/ld+json"]')){const m=s.textContent.match(/"price"\s*:\s*"?([\d\.]+)"?/);if(m){price=m[1];break;}}}
     if(!price){const m=(doc.body?.textContent||'').match(/₪\s*([\d,]+(?:\.\d+)?)/);if(m)price=m[1].replace(/,/g,'');}
+    return {name,img,price,currency:'ILS'};
+}
+async function fetchMeta(){
+  if(fetching)return; const url=document.getElementById('a_url').value.trim();
+  if(!/^https?:\/\//.test(url)){alert('קודם הדביקו קישור למוצר');return;}
+  fetching=true; const btn=document.getElementById('a_fetch'); btn.disabled=true; btn.textContent='⏳ שולף...';
+  try{
+    const shop=await fetchShopify(url);
+    let {name,img,price,currency}=shop||await fetchScraped(url);
+    const foreign=price&&currency!=='ILS'?{price,currency}:null; if(foreign) price='';
     const flash=id=>{const el=document.getElementById(id);el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');};
     if(name){document.getElementById('a_name').value=name;flash('a_name');}
     if(img){document.getElementById('a_img').value=img;updateImgPreview();flash('a_img');}
@@ -5973,7 +5994,8 @@ async function fetchMeta(){
       let msg=`✅ נשלפו: ${found.join(', ')}`;
       if(missing.length) msg+=` — <b>${missing.join(' ו')} לא נמצא${missing.length>1?'ו':''}</b>, השלימו ידנית למטה`;
       else msg+=' — בדקו ואשרו';
-      setFetchStatus(missing.length?'partial':'ok',msg);
+      if(foreign) msg+=' · '+MSG.otherCurrency.replace('{price}',esc(foreign.price)).replace('{currency}',esc(foreign.currency));
+      setFetchStatus(missing.length||foreign?'partial':'ok',msg);
     }
     else setFetchStatus('fail','😕 העמוד נטען בלי פרטי מוצר — מלאו ידנית למטה');
   }catch(e){ setFetchStatus('fail','🚫 החנות הזו חוסמת שליפה אוטומטית — מלאו ידנית למטה, או השתמשו בסימנייה "➕ הוסף לבית" (ראו למטה)'); }
