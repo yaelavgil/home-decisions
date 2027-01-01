@@ -8,6 +8,21 @@
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let box=null,timer=0;
 
+  /* the face changes expression by swapping drawings that are cut to the same size and position */
+  const face=x=>'img/brand/face'+(x?'-'+x:'')+'.webp';
+  ['wink','brow','half','closed'].forEach(x=>{ new Image().src=face(x); });
+  const BLINK=[['half',70],['closed',110],['half',70],['',0]], WINK=[['wink',650],['',0]];
+  const ACT={
+    buy:{frames:[['',240],['wink',650],['',260],['wink',900]],still:'wink'},
+    maybe:{frames:[['',350],['brow',2400]],still:'brow'},
+    loading:{frames:[['',500],['half',350],['closed',600],['half',350]],loop:true,still:'half'}
+  };
+  function play(img,frames,loop){
+    clearTimeout(img._t); let i=0;
+    (function step(){ if(!img.isConnected) return; if(i>=frames.length){ if(!loop) return; i=0; }
+      const [x,ms]=frames[i++]; img.src=face(x); img._t=setTimeout(step,ms); })();
+  }
+
   function confetti(){
     const col=['#dca549','#b65934','#7e7a40','#9e603e','#4b2918'];
     for(let i=0;i<46;i++){ const b=document.createElement('span'); b.className='rbBit';
@@ -23,16 +38,25 @@
     if(!IMG[mood]) return;
     close();
     box=document.createElement('div'); box.className='rbPop '+mood; box.setAttribute('role','status'); box.setAttribute('popover','manual');
-    const img=new Image(); img.src=src(mood); img.alt=''; const p=document.createElement('p'); p.textContent=RB.cap[mood]||'';
+    const act=ACT[mood]; const img=new Image(); img.src=act?face(act.still):src(mood); img.alt=''; const p=document.createElement('p'); p.textContent=RB.cap[mood]||'';
     box.append(img,p); box.onclick=close; document.body.appendChild(box);
+    if(act&&!reduced) play(img,act.frames,act.loop);
+    if(mood==='maybe'){ const q=document.createElement('span'); q.className='rbAsk'; q.textContent='?'; box.appendChild(q); }
     try{ box.showPopover(); }catch(e){ box.classList.add('on'); }   // a popover also shows above open dialogs
     if(mood==='buy') sparks();
     if(mood==='arrived'&&!reduced) confetti();
-    timer=setTimeout(close,2600);
+    if(mood==='loading'){ const t0=Date.now(); (function wait(){ if(window._synced||Date.now()-t0>8000) timer=setTimeout(close,500); else timer=setTimeout(wait,200); })(); }
+    else timer=setTimeout(close,2600);
   }
   const seen=new Set();
   const once=mood=>{ if(!seen.has(mood)){ seen.add(mood); react(mood); } };
   window.rakBodeket=react;
+  /* she waits with you while the shared marks arrive, only if that takes a moment */
+  setTimeout(()=>{ if(!window._synced&&!box) react('loading'); },700);
+  /* in the header she blinks now and then, and winks when tapped */
+  const head=document.querySelector('.brandName img');
+  if(head){ head.onclick=()=>play(head,WINK);
+    if(!reduced) (function later(){ setTimeout(()=>{ if(!document.hidden) play(head,BLINK); later(); },4000+Math.random()*5000); })(); }
 
   /* what was just done -> how she answers */
   function after(name,fn){ const old=window[name]; if(typeof old!=='function') return;

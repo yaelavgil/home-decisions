@@ -5882,7 +5882,7 @@ function fbPushOrdered(id,o){ _pendMark(id,o); fetch(`${DB}/picks/_catalog/items
 function fbPushCatalogCat(c){ fetch(catUrl(c.key),{method:'PUT',body:JSON.stringify(c)}).catch(()=>{}); }
 function fbDelCatalogItem(id){ fetch(`${DB}/picks/_catalog/items/${encodeURIComponent(id)}.json`,{method:'DELETE'}).catch(()=>{}); }
 function fbPoll(){ fetch(`${DB}/picks.json`).then(r=>r.json()).then(d=>{
-  d=d||{}; const cat=d._catalog||{items:{},cats:{}}; delete d._catalog; remote=d; cat.cats=catsByName(cat.cats);
+  d=d||{}; const cat=d._catalog||{items:{},cats:{}}; delete d._catalog; remote=d; cat.cats=catsByName(cat.cats); window._synced=1;
   _pendApply(cat); // keep this device's just-made changes on top until the server echoes them back
   const changed=JSON.stringify(cat)!==JSON.stringify(shared); shared=cat;
   // once the server has its own "ordered" value for an id, this device's local

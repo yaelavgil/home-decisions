@@ -36,6 +36,8 @@ body{font-family:"Assistant",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,s
 .rbPop.no img{animation:rbShake .5s .15s 2}
 .rbPop.arrived img,.rbPop.ordered img,.rbPop.love img{animation:rbJump .6s .15s 2}
 .rbPop.sale img{animation:rbStartle .5s .15s}
+.brandName img{cursor:pointer}
+.rbAsk{position:absolute;right:-6px;top:-10px;font-size:34px;font-weight:800;line-height:1;color:#b65934;animation:rbWobble 1s .3s 3}
 .rbPop.loading img,.rbPop.tracking img{animation:rbBob 1.6s .2s infinite}
 .rbBit{position:fixed;width:8px;height:12px;border-radius:2px;pointer-events:none;animation:rbFall 1.4s ease-in forwards}
 .rbSpark{position:absolute;width:12px;height:12px;background:var(--mustard);pointer-events:none;
@@ -55,5 +57,5 @@ body{font-family:"Assistant",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,s
 .rbCap{display:block;text-align:center;font-weight:800;font-size:18px;color:var(--espresso);margin:0 0 4px}
 .rbHasFig .big,.rbHasFig>div[style*="font-size:42px"]{display:none}
 
-@media (prefers-reduced-motion:reduce){.rbPop,.rbPop img{animation:none!important}.rbBit,.rbSpark{display:none}}
+@media (prefers-reduced-motion:reduce){.rbPop,.rbPop img,.rbAsk{animation:none!important}.rbBit,.rbSpark{display:none}}
 @media (max-width:600px){.rbPop img{height:96px}.brandName img{width:44px;height:54px}}
