@@ -1627,6 +1627,7 @@ CATS=[{"key":"all","label":"הכול","icon":"✦","slug":"all"},
       {"key":"בסיס על גלגלים","label":"בסיס על גלגלים","icon":"🛞","slug":"appliance-bases","group":"מטבח","multi":True,"subs":["מקרר גדול","מקרר קטן","מכונת כביסה","מייבש"]},
       {"key":"ריהוט מרפסת עליונה","label":t(i18n.CATEGORY_BALCONY_FURNITURE_LABEL),"desc":t(i18n.CATEGORY_BALCONY_FURNITURE_DESC),"icon":"☕","slug":"upper-balcony","group":"חוץ ופרגולה","multi":True,"subs":["פינת ישיבה (כורסאות + שולחן)","שזלונג / מרבץ / פוף רביצה (להתכרבל)","שולחן עבודה / ברים לליד הלפטופ","ספה / ספסל חוץ","שולחן צד / שרפרף / מאפרה"]},
       {"key":"שולחן אוכל לפרגולה","label":"שולחן אוכל לפרגולה","icon":"🍽️","slug":"pergola-dining","group":"חוץ ופרגולה","multi":True,"subs":["נפתח — עץ","נפתח — אלומיניום","קבוע / מתקפל"]},
+      {"key":t(i18n.CATEGORY_CRAFT_LABEL),"label":t(i18n.CATEGORY_CRAFT_LABEL),"desc":t(i18n.CATEGORY_CRAFT_DESC),"icon":"🧶","slug":"craft-cart","group":"חוץ ופרגולה"},
       {"key":"כסאות לשולחן הפרגולה","label":t(i18n.CATEGORY_PERGOLA_CHAIRS_LABEL),"desc":t(i18n.CATEGORY_PERGOLA_CHAIRS_DESC),"icon":"🪑","slug":"pergola-chairs","group":"חוץ ופרגולה","multi":True,"subs":["זולים — עד ~₪250 לכסא","יקרים יותר — אלומיניום + טיק (₪350+)"]},
       {"key":"מגבים לרצפה","label":"מגבים לרצפה","icon":"🧽","slug":"mops","group":"אחר"},
       {"key":"שמש-ארץ-ירח","label":t(i18n.CATEGORY_ORRERY_LABEL),"desc":t(i18n.CATEGORY_ORRERY_DESC),"icon":"🌍","slug":"orrery","group":"אחר","multi":True,"subs":["לבית — איכותי","מתנה לחנוכה — צעצועי"]},
@@ -6650,6 +6651,12 @@ if os.path.exists(os.path.join(REPO,"prague.json")):
     for _o in json.load(open(os.path.join(REPO,"prague.json"),encoding="utf-8")):
         _o["cat"]=t(i18n.CATEGORY_PRAGUE_LABEL); _o["type"]="product"
         DATA.append(_o)
+# 1.1.2027: closed rolling cabinet for craft supplies, outdoors by the craft table
+_cc=json.load(open(os.path.join(REPO,"enrich","craft-cart.json"),encoding="utf-8"))
+for _o in json.load(open(os.path.join(REPO,"craft-cart.json"),encoding="utf-8")):
+    _o["cat"]=t(i18n.CATEGORY_CRAFT_LABEL); _o["type"]="product"; _o["criteria"]=_cc["criteria"]
+    _o.update(_cc["items"].get(_o["id"],{}))
+    DATA.append(_o)
 # 29.12.2026: accessories Yael sends from other stores (one card per product, sizes listed inside it)
 for _o in json.load(open(os.path.join(REPO,"accessories.json"),encoding="utf-8")):
     _o["cat"]=t(i18n.CATEGORY_KEY_ACCESSORIES); _o["type"]="product"

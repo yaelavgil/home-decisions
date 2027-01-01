@@ -1,0 +1,186 @@
+{
+ "cat": "ארונית יצירה",
+ "criteria": [
+  {
+   "k": "outdoor",
+   "label": "בחוץ",
+   "type": "text",
+   "weight": 5,
+   "filter": true,
+   "scoreMap": {
+    "מוגדר לחוץ": 1,
+    "לכה נגד שמש ומזג אוויר": 0.7,
+    "לא מוגדר לחוץ": 0.1
+   }
+  },
+  {
+   "k": "closed",
+   "label": "אחסון סגור",
+   "type": "text",
+   "weight": 5,
+   "filter": true,
+   "scoreMap": {
+    "ארון נעיל": 1,
+    "ארון סגור": 0.9,
+    "דלתות רשת": 0.5,
+    "מגירה ומדפים פתוחים": 0.3
+   }
+  },
+  {
+   "k": "wheels",
+   "label": "גלגלים",
+   "type": "text",
+   "weight": 4,
+   "scoreMap": {
+    "עם בלם": 1,
+    "ננעלים": 1,
+    "2 גלגלים, בלי בלם": 0.5
+   }
+  },
+  {
+   "k": "width",
+   "label": "רוחב",
+   "unit": "ס״מ",
+   "type": "num",
+   "weight": 2,
+   "higherBetter": false,
+   "sort": true
+  },
+  {
+   "k": "material",
+   "label": "חומר",
+   "type": "text",
+   "weight": 2
+  },
+  {
+   "k": "delivery",
+   "label": "משלוח",
+   "type": "text",
+   "weight": 2
+  }
+ ],
+ "items": {
+  "CC1": {
+   "specs": {
+    "outdoor": "לא מוגדר לחוץ",
+    "closed": "דלתות רשת",
+    "wheels": "ננעלים",
+    "width": 78.7,
+    "material": "פלדה ועץ",
+    "delivery": "איסוף מאיקאה"
+   },
+   "stores": [
+    {
+     "n": "IKEA",
+     "p": 395,
+     "l": "https://www.ikea.com/il/he/p/nalmakare-cabinet-on-castors-dark-green-metal-80595761/",
+     "rec": true,
+     "note": "איסוף עצמי"
+    }
+   ],
+   "points": [
+    "הכי שיקי מהארבעה",
+    "לא מוגדר לחוץ: רק אם הפרגולה מקורה היטב",
+    "דלתות רשת: אבק ולחות נכנסים",
+    "המשטח והמדפים מעץ, יסבלו מגשם",
+    "איסוף מאיקאה"
+   ]
+  },
+  "CC2": {
+   "specs": {
+    "outdoor": "מוגדר לחוץ",
+    "closed": "ארון סגור",
+    "wheels": "2 גלגלים, בלי בלם",
+    "width": 82,
+    "material": "פלסטיק ונירוסטה",
+    "delivery": "₪60"
+   },
+   "stores": [
+    {
+     "n": "Ace",
+     "p": 807,
+     "l": "https://www.ace.co.il/4441482",
+     "rec": true,
+     "note": "מבצע עד 3.1 · משלוח ₪60"
+    },
+    {
+     "n": "רוזנפלד",
+     "p": 799,
+     "l": "https://www.rozenfeld.co.il/product/gan/garden-and-courtyard-furniture/garden-and-yard-storage-solutions/%D7%99%D7%95%D7%A0%D7%99%D7%98%D7%99-unity-%D7%90%D7%A8%D7%95%D7%9F-%D7%91%D7%A8%D7%91%D7%99%D7%A7%D7%99%D7%95-%D7%A2%D7%9D-%D7%9E%D7%A9%D7%98%D7%97-%D7%A0%D7%99%D7%A8%D7%95%D7%A1%D7%98%D7%94/",
+     "note": "משלוח ₪89.90"
+    },
+    {
+     "n": "כתר",
+     "p": 849,
+     "l": "https://www.keter.com/he-il/unity-entertainment-storage-unit-254236.html"
+    }
+   ],
+   "points": [
+    "מוגדר לחוץ ולא דוהה",
+    "ארון סגור לניירות וצבעים",
+    "קומפקטי, 82 ס״מ",
+    "משטח נירוסטה קל לניקוי",
+    "המראה פשוט יחסית"
+   ]
+  },
+  "CC3": {
+   "specs": {
+    "outdoor": "מוגדר לחוץ",
+    "closed": "ארון נעיל",
+    "wheels": "2 גלגלים, בלי בלם",
+    "width": 134,
+    "material": "פלסטיק ונירוסטה",
+    "delivery": "₪220"
+   },
+   "stores": [
+    {
+     "n": "Ace",
+     "p": 1044,
+     "l": "https://www.ace.co.il/4494677",
+     "rec": true,
+     "note": "מבצע עד 3.1 · משלוח ₪220"
+    },
+    {
+     "n": "כתר",
+     "p": 1099,
+     "l": "https://www.keter.com/he-il/accessories/unity-271635.html"
+    }
+   ],
+   "points": [
+    "מוגדר לכל מזג אוויר",
+    "שתי דלתות ונעילה (המנעול לא כלול)",
+    "נראה כמו עץ, בלי תחזוקה של עץ",
+    "הכי הרבה מקום אחסון",
+    "134 ס״מ: למדוד ליד השולחן"
+   ],
+   "pick": true,
+   "pickWhy": "היחיד שגם מוגדר לחוץ, גם סגור ונעיל וגם נראה טוב. אם אין מקום ל־134 ס״מ, לקחת את הקטן"
+  },
+  "CC4": {
+   "specs": {
+    "outdoor": "לכה נגד שמש ומזג אוויר",
+    "closed": "מגירה ומדפים פתוחים",
+    "wheels": "עם בלם",
+    "width": 70,
+    "material": "טיק ואלומיניום",
+    "delivery": "חינם"
+   },
+   "stores": [
+    {
+     "n": "Toolman",
+     "p": 2500,
+     "l": "https://www.toolman.co.il/product/%D7%91%D7%95%D7%A6%E2%80%99%D7%A8-%D7%A2%D7%92%D7%9C%D7%94-%D7%9E%D7%A2%D7%A5-%D7%98%D7%99%D7%A7-%D7%98%D7%A8%D7%9E%D7%95%D7%98%D7%99%D7%A0%D7%94-tramontina",
+     "rec": true,
+     "note": "משלוח חינם לפי התקנון"
+    }
+   ],
+   "points": [
+    "חומר טבעי ואיכותי",
+    "היחיד עם בלם לפי המוכר",
+    "מדפים פתוחים: צריך קופסאות אטומות",
+    "טיק דורש שימון מדי פעם",
+    "מלאי לא ודאי"
+   ]
+  }
+ }
+}

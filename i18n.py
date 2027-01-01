@@ -226,6 +226,8 @@ CATEGORY_PRAGUE_LABEL = "category.prague.label"
 CATEGORY_PRAGUE_DESC = "category.prague.desc"
 UI_ABROAD_GROUP = "ui.group.abroad"
 PRAGUE_SORT_WHO = "prague.sort.who"
+CATEGORY_CRAFT_LABEL = "category.craft.label"
+CATEGORY_CRAFT_DESC = "category.craft.desc"
 PRAGUE_SUB_ME = "prague.sub.me"
 PRAGUE_SUB_SOCKS = "prague.sub.socks"
 PRAGUE_SUB_LILI = "prague.sub.lili"
@@ -505,6 +507,8 @@ MESSAGES = {
         UI_DV_MASKED_N: '{n} פריטים מוסתרים בגלל חיפוש או סינון.',
         UI_DV_SHOW_ALL: 'להציג את כולם',
         CATEGORY_PRAGUE_LABEL: 'הזמנות לפראג',
+        CATEGORY_CRAFT_LABEL: 'ארונית יצירה',
+        CATEGORY_CRAFT_DESC: 'על גלגלים, לחומרי יצירה, ליד שולחן היצירה בפרגולה',
         CATEGORY_PRAGUE_DESC: 'מועד ההזמנה מופיע על כל פריט, כדי שיגיע למלון עד 7.1. זו הערכה של החנויות, לא התחייבות.',
         UI_ABROAD_GROUP: 'הזמנות מחו״ל',
         PRAGUE_SUB_ME: 'לי',
